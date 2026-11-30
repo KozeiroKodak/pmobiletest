@@ -1,0 +1,39 @@
+/* Ranking de NFs — aditivo, sem sobrescrever os temas CBA, mono e ciano. */
+#clientes [hidden]{display:none!important}
+#clientes .clientes-subabas{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+#clientes .clientes-subabas button{min-height:44px;border-radius:11px;border:1px solid var(--borda-clara,#5d5d5d);
+  background:var(--fundo-card,#242424);color:var(--texto,#eee);padding:10px 16px;font-weight:650;cursor:pointer}
+#clientes .clientes-subabas button.ativo{border-color:var(--pm-acento,#ccc);background:var(--fundo-ativo,#3b3b3b)}
+#clientes .clientes-ranking-ajuda{color:var(--texto-secundario,#bbb);font-size:13px;max-width:75ch}
+#clientes .clientes-ranking-filtros{display:grid;grid-template-columns:2fr repeat(3,minmax(140px,1fr));gap:10px;margin:16px 0}
+#clientes .clientes-ranking-campo{display:flex;flex-direction:column;gap:6px;min-width:0}
+#clientes .clientes-ranking-campo label{font-size:12px;color:var(--texto-secundario,#bbb);font-weight:650}
+#clientes .clientes-ranking-campo input,#clientes .clientes-ranking-campo select{min-width:0;width:100%;min-height:44px;padding:10px;
+  border-radius:10px;background:var(--fundo-card,#242424);color:var(--texto,#eee);border:1px solid var(--borda-clara,#555)}
+#clientes .clientes-ranking-linha{border:1px solid var(--borda,#474747);border-radius:13px;
+  background:var(--fundo-card,#252525);margin:10px 0;padding:13px;min-width:0}
+#clientes .clientes-ranking-cabecalho{display:flex;gap:12px;align-items:center}
+#clientes .clientes-ranking-posicao{display:flex;justify-content:center;align-items:center;flex:0 0 auto;
+  width:36px;height:36px;border-radius:50%;border:1px solid var(--borda-clara,#777);
+  background:var(--fundo-ativo,#393939);font-size:13px;font-weight:800}
+#clientes .clientes-ranking-identidade{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+#clientes .clientes-ranking-identidade strong{font-size:14px;overflow-wrap:anywhere}
+#clientes .clientes-ranking-identidade small,#clientes .clientes-ranking-contagem small{font-size:12px;color:var(--texto-secundario,#bbb)}
+#clientes .clientes-ranking-contagem{flex:0 0 auto;display:flex;flex-direction:column;gap:2px;text-align:right}
+#clientes .clientes-ranking-contagem strong{font-size:21px}
+#clientes .clientes-ranking-ultima{display:flex;gap:10px 25px;flex-wrap:wrap;border-top:1px solid var(--borda,#444);
+  padding-top:10px;margin-top:12px;font-size:12px;color:var(--texto-secundario,#bbb)}
+#clientes .clientes-ranking-ultima strong{color:var(--texto,#eee)}
+#clientes .clientes-ranking-detalhe{margin-top:12px;font-size:13px}
+#clientes .clientes-ranking-detalhe>summary{cursor:pointer;padding:8px 0;font-weight:650}
+#clientes .clientes-ranking-detalhe ul{padding-left:20px;max-height:340px;overflow-y:auto}
+#clientes .clientes-ranking-detalhe li{margin:6px 0;overflow-wrap:anywhere}
+#clientes .clientes-ranking-detalhe li small{color:var(--texto-secundario,#bbb)}
+#clientes .clientes-ranking-mais{margin:12px 0;width:100%;min-height:44px;background:var(--fundo-ativo,#333);
+  color:var(--texto,#eee);border:1px solid var(--borda-clara,#666);border-radius:10px}
+#clientes .clientes-ranking-status{font-size:12px;color:var(--texto-secundario,#bbb);margin-top:10px}
+@media(max-width:760px){#clientes .clientes-ranking-filtros{grid-template-columns:1fr 1fr}
+  #clientes .clientes-ranking-campo:first-child{grid-column:1/-1}}
+@media(max-width:430px){#clientes .clientes-ranking-filtros{grid-template-columns:1fr}
+  #clientes .clientes-ranking-campo:first-child{grid-column:auto}
+  #clientes .clientes-ranking-identidade strong{font-size:13px}}
