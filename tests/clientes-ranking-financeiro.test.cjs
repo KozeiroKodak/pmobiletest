@@ -104,14 +104,23 @@ test("Data de envio filtra também os totais financeiros; evita lucro inventado"
  assert.equal(x.quantidade,1);
 });
 
-test("Interface substituiu o rótulo e detalha valores por NF sem mudar Rastreios",()=>{
- const ui=ler("clientes-ranking-ui.js"),calc=ler("clientes-ranking.js");
+test("Interface financeira agora espelha os seis indicadores de Valores Totais",()=>{
+ const ui=ler("clientes-ranking-ui.js"),financeiro=ler("clientes-financeiro.js"),
+   visao=ler("clientes-financeiro-ui.js"),sql=ler("sql/pmobile_clientes_financeiro_detalhe.sql");
  assert.match(ui,/Informações financeiras das NFs/);
  assert.doesNotMatch(ui,/Ver notas deste cliente/);
- for(const label of ["Valor da NF","Frete transporte","Frete embutido","Índice custo/NF","Subtotal de NFs sem divergência"])
-   assert.ok(ui.includes(label),label);
- assert.match(ui,/Não equivale ao faturamento fiscal confirmado/);
- assert.doesNotMatch(calc,/\.insert\(|\.update\(|\.delete\(|\.rpc\(/);
- for(const file of ["clientes-ranking.js","clientes-ranking-ui.js","clientes-ranking.css","clientes.js","index.html"])
-   assert.equal(ler(file),ler("www/"+file),file);
+ for(const titulo of [
+  "Total das notas fiscais","Fretes embutidos (cliente paga)","Total dos fretes",
+  "Custo do frete Nunes","Custo final","% Final"
+ ])assert.ok(financeiro.includes(titulo),titulo);
+ for(const titulo of ["Ano","Mês","Transportadora"])assert.ok(visao.includes(titulo),titulo);
+ assert.match(visao,/Não equivale ao faturamento fiscal conciliado/);
+ assert.match(sql,/private\.pmobile_validar_usuario/);
+ assert.match(sql,/v\.nivel <> 'ADMIN'/);
+ assert.doesNotMatch(financeiro,/\.insert\(|\.update\(|\.delete\(|\.rpc\(/);
+ for(const file of [
+  "clientes-ranking.js","clientes-ranking-ui.js","clientes-ranking.css",
+  "clientes-financeiro.js","clientes-financeiro-ui.js","clientes-financeiro.css",
+  "clientes.js","index.html"
+ ])assert.equal(ler(file),ler("www/"+file),file);
 });
