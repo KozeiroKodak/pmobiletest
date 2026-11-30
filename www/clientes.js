@@ -7,7 +7,12 @@
  if(!A)throw Error("Motor de análise de Clientes não carregado.");
  const $=id=>document.getElementById(id);
  const html=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
- const estado={grupos:[],decisoes:new Map(),banco:false,carregando:false,ultima:0,geracao:0,limite:20,pares:new Map()};
+ const estado={grupos:[],linhas:[],decisoes:new Map(),banco:false,carregando:false,ultima:0,geracao:0,limite:20,pares:new Map()};
+ function emitirDados(){
+   window.dispatchEvent(new CustomEvent("pmobile:clientes-dados",{detail:{
+     linhas:estado.linhas,decisoes:new Map(estado.decisoes),pronto:estado.ultima>0
+   }}));
+ }
  function mensagem(txt,erro=false){
    const el=$("clientesStatus");if(!el)return;
    el.textContent=txt;el.classList.toggle("erro",erro);
@@ -146,7 +151,7 @@
    try{
      sessao();
      if(!forcar&&estado.grupos.length&&Date.now()-estado.ultima<300000){
-       renderizar();return;
+       renderizar();emitirDados();return;
      }
      estado.carregando=true;
      const geracao=++estado.geracao,botao=$("clientesAtualizar");
@@ -157,8 +162,8 @@
      const grupos=A.agrupar(linhas);
      await obterDecisoes();
      if(geracao!==estado.geracao)return;
-     estado.grupos=grupos;estado.ultima=Date.now();estado.limite=20;
-     preencherCidades();renderizar();
+     estado.linhas=linhas;estado.grupos=grupos;estado.ultima=Date.now();estado.limite=20;
+     preencherCidades();renderizar();emitirDados();
      mensagem(linhas.length.toLocaleString("pt-BR")+" registros analisados. "+
        (estado.banco?"Decisões sincronizadas no Supabase.":
        "Modo consulta: decisões indisponíveis até ativar o banco de auditoria."));
@@ -178,7 +183,7 @@
      });
      if(r.error)throw r.error;
      estado.decisoes.set(pair.chave,valor);
-     renderizar();mensagem("Conferência registrada no Supabase. Nenhuma NF foi modificada.");
+     renderizar();emitirDados();mensagem("Conferência registrada no Supabase. Nenhuma NF foi modificada.");
    }catch(e){mensagem("Falha ao salvar a conferência: "+(e.message||e),true);}
    finally{el.disabled=false;}
  }
@@ -213,7 +218,7 @@
  window.abrirClientesPmobile=abrir;
  window.addEventListener("pmobile:rastreio-atualizado",()=>{estado.ultima=0;});
  window.addEventListener("pmobile:sessao-alterada",()=>{
-   if(!window.usuarioPmobileAtual){estado.grupos=[];estado.decisoes.clear();estado.ultima=0;}
+   if(!window.usuarioPmobileAtual){estado.grupos=[];estado.linhas=[];estado.decisoes.clear();estado.ultima=0;emitirDados();}
  });
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",iniciar);
  else iniciar();

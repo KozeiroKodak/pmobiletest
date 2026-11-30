@@ -65,6 +65,7 @@
 <link rel="stylesheet" href="cotacoes-historico.css?v=0.0.433">
 <link rel="stylesheet" href="cotacoes-pesquisa-importada.css?v=0.0.435">
 <link rel="stylesheet" href="clientes.css?v=0.0.439">
+<link rel="stylesheet" href="clientes-ranking.css?v=0.0.440">
 <link rel="stylesheet" href="cba-theme.css?v=cba-1.0">
 </head>
 
@@ -357,7 +358,11 @@
                 <h1>Clientes</h1>
                 <p class="clientes-introducao">Encontre nomes semelhantes por cidade e confira as notas fiscais antes de decidir. Os nomes e as NFs originais nunca serão modificados por esta tela.</p>
             </div>
-            <div class="painel">
+            <div id="clientesSubabas" class="clientes-subabas" role="tablist" aria-label="Área de clientes">
+                <button type="button" role="tab" data-clientes-tab="conferencia" aria-selected="true">Conferência de nomes</button>
+                <button type="button" role="tab" data-clientes-tab="ranking" aria-selected="false">Ranking de NFs</button>
+            </div>
+            <div id="clientesConferencia" class="painel">
                 <div class="clientes-filtros">
                     <div class="clientes-campo"><label for="clientesBusca">Cliente, cidade ou número da NF</label>
                         <input id="clientesBusca" type="search" autocomplete="off" placeholder="Pesquisar nomes ou NF"></div>
@@ -373,6 +378,42 @@
                 <p id="clientesResumo" class="clientes-resumo"></p>
                 <div id="clientesResultados" aria-label="Grupos de nomes semelhantes"></div>
                 <button id="clientesMais" type="button" class="clientes-mais" hidden>Mostrar mais</button>
+            </div>
+
+            <div id="clientesRankingPainel" class="painel" hidden>
+                <h2>Ranking de clientes por NFs</h2>
+                <p class="clientes-ranking-ajuda">Classificação por quantidade de notas fiscais distintas, agrupadas por nome e cidade/região. Grafias diferentes só entram juntas após confirmação administrativa. A última data é de <strong>envio</strong>, não de venda ou emissão fiscal.</p>
+                <div class="clientes-ranking-filtros">
+                    <div class="clientes-ranking-campo">
+                        <label for="clientesRankingBusca">Pesquisar cliente, cidade ou NF</label>
+                        <input id="clientesRankingBusca" type="search" autocomplete="off" placeholder="Nome ou número da nota">
+                    </div>
+                    <div class="clientes-ranking-campo">
+                        <label for="clientesRankingCidade">Cidade / região</label>
+                        <select id="clientesRankingCidade"><option value="">Todas as cidades / regiões</option></select>
+                    </div>
+                    <div class="clientes-ranking-campo">
+                        <label for="clientesRankingPeriodo">Período de envios</label>
+                        <select id="clientesRankingPeriodo">
+                            <option value="todos">Todo o histórico disponível</option>
+                            <option value="30">Últimos 30 dias</option>
+                            <option value="90">Últimos 90 dias</option>
+                            <option value="365">Últimos 365 dias</option>
+                        </select>
+                    </div>
+                    <div class="clientes-ranking-campo">
+                        <label for="clientesRankingOrdem">Ordenação</label>
+                        <select id="clientesRankingOrdem">
+                            <option value="quantidade">Mais NFs primeiro</option>
+                            <option value="recentes">Último envio mais recente</option>
+                            <option value="antigos">Último envio mais antigo</option>
+                        </select>
+                    </div>
+                </div>
+                <p id="clientesRankingStatus" class="clientes-ranking-status" role="status" aria-live="polite"></p>
+                <p id="clientesRankingResumo" class="clientes-resumo"></p>
+                <div id="clientesRankingResultados" aria-label="Ranking de NFs por cliente"></div>
+                <button id="clientesRankingMais" class="clientes-ranking-mais" type="button" hidden>Mostrar mais</button>
             </div>
         </section>
 
@@ -1461,6 +1502,8 @@
 <script src="dados-locais.js?v=9.1-icones"></script>
 <script src="clientes-analise.js?v=0.0.439"></script>
 <script src="clientes.js?v=0.0.439"></script>
+<script src="clientes-ranking.js?v=0.0.440"></script>
+<script src="clientes-ranking-ui.js?v=0.0.440"></script>
 <script src="reorganizacao-pmobile.js?v=3.1"></script>
 <script src="rmexpress.js"></script></body>
 
