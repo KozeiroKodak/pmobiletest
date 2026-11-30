@@ -110,7 +110,7 @@ test("Interface substituiu o rótulo e detalha valores por NF sem mudar Rastreio
  assert.doesNotMatch(ui,/Ver notas deste cliente/);
  for(const label of ["Valor da NF","Frete transporte","Frete embutido","Índice custo/NF","Subtotal de NFs sem divergência"])
    assert.ok(ui.includes(label),label);
- assert.match(ui,/não equivale ao faturamento fiscal confirmado/);
+ assert.match(ui,/Não equivale ao faturamento fiscal confirmado/);
  assert.doesNotMatch(calc,/\.insert\(|\.update\(|\.delete\(|\.rpc\(/);
  for(const file of ["clientes-ranking.js","clientes-ranking-ui.js","clientes-ranking.css","clientes.js","index.html"])
    assert.equal(ler(file),ler("www/"+file),file);
