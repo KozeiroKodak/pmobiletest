@@ -1,8 +1,9 @@
-PMobile — Ranking de clientes por notas fiscais.
-- A aba Transportes → Clientes agora possui "Conferência de nomes" e "Ranking de NFs", preservando as funcionalidades anteriores.
-- Ranking por quantidade de NFs distintas, nome e cidade/região, com pesquisa e filtros para todo o histórico disponível, últimos 30, 90 ou 365 dias.
-- Exibição da última NF e da data de último ENVIO, com opção de consultar os números das notas relacionadas. A data de envio não representa data da venda nem de emissão fiscal.
-- Grafias idênticas após normalização são agrupadas. Nomes diferentes só são unidos quando a equivalência foi confirmada administrativamente; decisões "Clientes diferentes" são respeitadas.
-- NFs repetidas não são contadas duas vezes por cliente, e sufixos operacionais E/P/R são preservados.
-- Nenhuma alteração nas fontes OneDrive, no banco de rastreios, nos clientes originais, nas permissões ou no histórico de entregas.
-- Atualização Web distribuída via OTA, com compatibilidade entre root e /www e testes de regressão.
+PMobile — informações financeiras das NFs no Ranking de Clientes.
+- Em Transportes → Clientes → Ranking de NFs, "Ver notas deste cliente" foi substituído por "Informações financeiras das NFs".
+- Ao expandir um cliente, cada NF mostra o valor da nota, frete de transporte, frete embutido, índice de custo/NF e a data de envio.
+- Inclui subtotal estimado por cliente de NFs sem conflitos, deduplicadas por número dentro do cliente e cidade. Usa centavos inteiros para precisão monetária.
+- NFs com valores conflitantes, números inválidos, valores ausentes/não positivos e identificadores operacionais E/P/R ficam identificadas e fora do subtotal; os números originais continuam visíveis.
+- Fretes não são acrescentados ao valor das NFs e índices de custo não são tratados como margem/lucro.
+- O subtotal não representa faturamento fiscal confirmado: o PMobile ainda não possui validação fiscal de cancelamentos e devoluções.
+- A interface permanece exclusiva para administradores; nenhuma alteração no OneDrive, rastreios, PMEntregas ou banco Supabase.
+- Publicação de arquivos Web por OTA, sincronizados com /www e protegidos por testes automatizados.
