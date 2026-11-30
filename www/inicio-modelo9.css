@@ -97,6 +97,41 @@
   margin:6px auto 0;
   max-width:340px;
 }
+/* Independente da skin: anteriormente o display:flex da identificação
+ * existia APENAS em cba-theme.css. Quando o administrador escolhia
+ * mono/ciano, nome e badge se tornavam elementos inline lado a lado.
+ * Manter a geometria SEM depender do arquivo de cores CBA. */
+#inicio .inicio-identidade {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  width:100%;
+  min-width:0;
+  max-width:360px;
+  margin:22px auto 6px;
+  text-align:center;
+}
+#inicio .inicio-identidade > #inicioBoasVindas,
+#inicio .inicio-identidade > #inicioUsuarioNome,
+#inicio .inicio-identidade > #inicioUsuarioStatus {
+  box-sizing:border-box;
+  max-width:100%;
+  min-width:0;
+  overflow-wrap:anywhere;
+  white-space:normal;
+  text-align:center;
+}
+#inicio .inicio-identidade > #inicioUsuarioNome {
+  display:block;
+  width:100%;
+  line-height:1.28;
+}
+#inicio .inicio-identidade > #inicioUsuarioStatus {
+  align-self:center;
+  max-width:100%;
+}
 #inicio.inicio-modelo9 .inicio-identidade {
   gap:9px;
   margin:20px auto 16px;
