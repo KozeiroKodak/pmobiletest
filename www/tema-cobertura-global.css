@@ -97,6 +97,13 @@ html:is([data-pm-tema="mono"],[data-pm-tema="cyan"]) #dadosLocais
  :is(.pesquisa-tipos button.ativo,.contagem-tipos button.ativo){
  background:var(--pm-acento)!important;color:var(--fundo)!important;
  border-color:var(--pm-acento)!important}
+/* A versão local do mesmo formulário usa .contagem-salvar em outra árvore. */
+html:is([data-pm-tema="mono"],[data-pm-tema="cyan"]) #dadosLocais
+ :is(.contagem-salvar,.botao-buscar-contagem-manual){
+ background:var(--pm-acento)!important;
+ border-color:var(--pm-acento)!important;
+ color:var(--fundo)!important;
+}
 /* Pesquisa e Contagem manual: a skin altera ações de marca, não o estado das NFs. */
 html:is([data-pm-tema="mono"],[data-pm-tema="cyan"]) #contagemManual :is(
  .contagem,.contagem-campo,.contagem-resultados,.contagem-registro
