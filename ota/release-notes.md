@@ -1,7 +1,8 @@
-PMobile — nova aba Clientes (auditoria de nomes e NFs).
-- Em Transportes → Clientes, administradores podem pesquisar nomes semelhantes, filtrar por cidade/região e localizar as notas fiscais relacionadas a cada grafia.
-- Comparação de acentos, pontuação, abreviações e ordem das palavras, com sugestões que exigem conferência humana do CNPJ.
-- Registrar no Supabase as decisões Mesmo cliente, Clientes diferentes ou Pendente, em tabela independente e protegida por validação ADMIN.
-- A integração OneDrive, os nomes de origem, o histórico das NFs e os vínculos de entregas permanecem inalterados.
-- Interface responsiva e compatível com os temas CSS globais, com arquivos espelhados em /www para Android.
-- Testes de regressão incluem exemplos STUMPF, JOAO H C NUNES, M A MECANICA e MOLAS RIO GRANDENSE.
+PMobile — Ranking de clientes por notas fiscais.
+- A aba Transportes → Clientes agora possui "Conferência de nomes" e "Ranking de NFs", preservando as funcionalidades anteriores.
+- Ranking por quantidade de NFs distintas, nome e cidade/região, com pesquisa e filtros para todo o histórico disponível, últimos 30, 90 ou 365 dias.
+- Exibição da última NF e da data de último ENVIO, com opção de consultar os números das notas relacionadas. A data de envio não representa data da venda nem de emissão fiscal.
+- Grafias idênticas após normalização são agrupadas. Nomes diferentes só são unidos quando a equivalência foi confirmada administrativamente; decisões "Clientes diferentes" são respeitadas.
+- NFs repetidas não são contadas duas vezes por cliente, e sufixos operacionais E/P/R são preservados.
+- Nenhuma alteração nas fontes OneDrive, no banco de rastreios, nos clientes originais, nas permissões ou no histórico de entregas.
+- Atualização Web distribuída via OTA, com compatibilidade entre root e /www e testes de regressão.
