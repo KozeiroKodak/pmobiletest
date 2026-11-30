@@ -29,13 +29,52 @@
    for(const [chave,nome] of [...nomes].sort((a,b)=>a[1].localeCompare(b[1],"pt-BR")))el.add(new Option(nome,chave));
    el.value=nomes.has(atual)?atual:"";
  }
+ const reais=c=>Number.isSafeInteger(c)?
+   new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"}).format(c/100):"—";
+ const percentual=v=>typeof v==="number"&&Number.isFinite(v)?
+   new Intl.NumberFormat("pt-BR",{minimumFractionDigits:0,maximumFractionDigits:2}).format(v*100)+"%":"—";
+ function notaFinanceira(n){
+   const avisos=[];
+   if(n.operacional)avisos.push("Identificador operacional E/P/R: não somado ao subtotal.");
+   if(n.numeroInvalido)avisos.push("Identificador de NF inválido: não somado ao subtotal.");
+   if(n.conflitoValor)avisos.push("Valores da NF divergentes: excluída do subtotal até conferência.");
+   if(n.valorCentavos===null&&!n.conflitoValor)avisos.push("Valor da NF não informado.");
+   if(n.valorCentavos!==null&&n.valorCentavos<=0)avisos.push("Valor não positivo: não somado.");
+   if(n.conflitoFrete)avisos.push("Fretes divergentes para a mesma NF.");
+   if(n.conflitoEmbutido)avisos.push("Fretes embutidos divergentes para a mesma NF.");
+   if(n.conflitoIndice)avisos.push("Índices de custo divergentes para a mesma NF.");
+   const valores=n.conflitoValor?
+     '<p class="clientes-financeiro-conflito">Valores encontrados: '+
+     n.valoresOriginais.map(reais).map(html).join(" / ")+"</p>":"";
+   return '<li class="clientes-financeiro-nf">'+
+     '<div class="clientes-financeiro-nf-titulo"><strong>NF '+html(n.nota)+'</strong>'+
+     '<span>Envio: '+html(dataBR(n.data))+'</span></div>'+
+     '<dl class="clientes-financeiro-campos">'+
+     '<div><dt>Valor da NF</dt><dd>'+html(n.conflitoValor?"Divergente":reais(n.valorCentavos))+'</dd></div>'+
+     '<div><dt>Frete transporte</dt><dd>'+html(n.conflitoFrete?"Divergente":reais(n.freteCentavos))+'</dd></div>'+
+     '<div><dt>Frete embutido</dt><dd>'+html(n.conflitoEmbutido?"Divergente":reais(n.embutidoCentavos))+'</dd></div>'+
+     '<div><dt>Índice custo/NF</dt><dd>'+html(n.conflitoIndice?"Divergente":percentual(n.indiceCusto))+'</dd></div></dl>'+
+     valores+(avisos.length?'<p class="clientes-financeiro-aviso">'+avisos.map(html).join(" ")+"</p>":"")+
+     "</li>";
+ }
  function criarLinha(cliente,i){
    const data=cliente.ultimoEnvio?dataBR(cliente.ultimoEnvio):"Não informada";
-   const notas=cliente.notas.slice(0,8).map(n=>'<li>NF <strong>'+html(n.nota)+
-     '</strong><small> · '+dataBR(n.data)+'</small></li>').join("");
-   const extras=cliente.notas.length>8?'<details><summary>Exibir todas as '+cliente.notas.length+
-     ' NFs</summary><ul>'+cliente.notas.slice(8).map(n=>'<li>NF <strong>'+html(n.nota)+
-     '</strong><small> · '+dataBR(n.data)+'</small></li>').join("")+'</ul></details>':"";
+   const f=cliente.financeiro||{};
+   const alertas=[
+     f.notasComConflito?f.notasComConflito+" NF(s) com valores divergentes":null,
+     f.notasOperacionais?f.notasOperacionais+" identificação(ões) E/P/R":null,
+     f.notasSemValor?f.notasSemValor+" NF(s) sem valor válido":null,
+     f.notasNumeroInvalido?f.notasNumeroInvalido+" NF(s) sem número válido":null
+   ].filter(Boolean);
+   const resumo='<div class="clientes-financeiro-resumo">'+
+     '<div><small>Subtotal de NFs sem divergência</small><strong>'+html(reais(f.subtotalCentavos))+'</strong></div>'+
+     '<div><small>Notas incluídas</small><strong>'+Number(f.notasIncluidas||0).toLocaleString("pt-BR")+
+     " de "+cliente.quantidade.toLocaleString("pt-BR")+'</strong></div></div>';
+   const notaLista=arr=>'<ul class="clientes-financeiro-notas">'+arr.map(notaFinanceira).join("")+"</ul>";
+   const notas=notaLista(cliente.notas.slice(0,8));
+   const extras=cliente.notas.length>8?
+     '<details class="clientes-financeiro-mais"><summary>Ver outras '+(cliente.notas.length-8)+
+     ' NF(s)</summary>'+notaLista(cliente.notas.slice(8))+"</details>":"";
    return '<article class="clientes-ranking-linha">'+
      '<div class="clientes-ranking-cabecalho"><span class="clientes-ranking-posicao">'+(i+1)+'º</span>'+
      '<div class="clientes-ranking-identidade"><strong>'+html(cliente.cliente)+'</strong>'+
@@ -43,8 +82,12 @@
      '<div class="clientes-ranking-contagem"><strong>'+cliente.quantidade.toLocaleString("pt-BR")+'</strong><small>NFs distintas</small></div></div>'+
      '<div class="clientes-ranking-ultima"><span>Último envio: <strong>'+data+'</strong></span>'+
      '<span>NF: <strong>'+html(cliente.ultimaNF||"—")+'</strong></span></div>'+
-     '<details class="clientes-ranking-detalhe"><summary>Ver notas deste cliente</summary><ul>'+
-       notas+'</ul>'+extras+'</details></article>';
+     '<details class="clientes-ranking-detalhe"><summary>Informações financeiras das NFs</summary>'+
+     resumo+(alertas.length?'<p class="clientes-financeiro-aviso">'+alertas.map(html).join(" · ")+"</p>":"")+
+     '<p class="clientes-financeiro-nota">Subtotal estimado dos valores de NF, sem duplicar registros idênticos. '+
+     'Exclui notas com valores conflitantes, números inválidos e identificadores operacionais E/P/R. '+
+     'Fretes são exibidos separadamente e não adicionados ao subtotal. Não equivale ao faturamento fiscal confirmado.</p>'+
+     notas+extras+'</details></article>';
  }
  function desenhar(reconstituirCidades=false){
    const status=$("clientesRankingStatus"),lista=$("clientesRankingResultados"),
