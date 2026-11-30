@@ -45,3 +45,42 @@ html[data-pm-tema="cyan"] #clientes .clientes-vt-cartao .clientes-vt-legenda,
 html[data-pm-tema="mono"] #clientes .clientes-vt-aviso,
 html[data-pm-tema="cyan"] #clientes .clientes-vt-aviso{color:var(--texto-secundario,#bbb)}
 @media(max-width:650px){#pmTemaGlobalPainel .pm-tema-escolhas{grid-template-columns:1fr}}
+
+
+/* Contagem manual e Conferências locais compartilhadas: o legado misturava
+ * verde na primeira tela e ciano na segunda quando o tema CBA era desativado.
+ * Aplicar a MESMA pele mono/ciano a ambas sem mudar as cores de status ERP.
+ * :not([data-pm-tema="cba"]) também cobre fixtures sem JS pré-carregado.
+ */
+html:not([data-pm-tema="cba"]) :is(#contagemManual,#dadosLocais) .contagem {
+ background:var(--fundo-painel,#1b1b1b)!important;border-color:var(--borda,#303030)!important;
+}
+html:not([data-pm-tema="cba"]) :is(#contagemManual,#dadosLocais) .contagem-topo{
+ border-bottom-color:var(--borda,#303030)!important;
+}
+html:not([data-pm-tema="cba"]) :is(#contagemManual,#dadosLocais) .contagem-icone{
+ background:var(--fundo-ativo,#303030)!important;color:var(--pm-acento,#ddd)!important;
+}
+html:not([data-pm-tema="cba"]) :is(#contagemManual,#dadosLocais) .contagem-selo{
+ background:var(--fundo-ativo,#303030)!important;color:var(--pm-acento,#ddd)!important;
+}
+html:not([data-pm-tema="cba"]) :is(#contagemManual,#dadosLocais) .contagem-campo{
+ background:var(--fundo-painel,#1b1b1b)!important;border-color:var(--borda-clara,#555)!important;
+}
+html:not([data-pm-tema="cba"]) :is(#contagemManual,#dadosLocais) .contagem-campo span{
+ color:var(--pm-acento,#ddd)!important;
+}
+html:not([data-pm-tema="cba"]) :is(#contagemManual,#dadosLocais) .contagem-tipos button.ativo{
+ background:var(--pm-acento,#ddd)!important;
+ color:var(--fundo,#111)!important;
+ border-color:var(--pm-acento,#ddd)!important;
+}
+html:not([data-pm-tema="cba"]) :is(#contagemManual,#dadosLocais) .botao-buscar-contagem-manual{
+ background:var(--pm-acento,#ddd)!important;color:var(--fundo,#111)!important;
+}
+html:not([data-pm-tema="cba"]) :is(#contagemManual,#dadosLocais) .botao-config-contagem-manual{
+ background:var(--fundo-ativo,#303030)!important;color:var(--pm-acento,#ddd)!important;
+}
+html:not([data-pm-tema="cba"]) :is(#contagemManual,#dadosLocais) .contagem-lista{
+ border-top-color:var(--borda,#303030)!important;
+}
