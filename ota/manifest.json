@@ -1,10 +1,10 @@
 {
-  "webVersion": "0.0.440",
+  "webVersion": "0.0.441",
   "nativeMinVersion": "1.05",
-  "package": "https://github.com/KozeiroKodak/pmobiletest/releases/download/ota-web-0.0.440/pmobile-web-0.0.440.zip",
-  "sha256": "e119bff0c5ba30948a42f2ffc454dc250ad4b9bbfe4ab0150c356ea6c0708d52",
+  "package": "https://github.com/KozeiroKodak/pmobiletest/releases/download/ota-web-0.0.441/pmobile-web-0.0.441.zip",
+  "sha256": "b9edbece7482f294168f72703f6e872dd595ae34f3e1787430485f637cc80989",
   "mandatory": false,
-  "sizeBytes": 684181,
-  "publishedAt": "2026-11-30T16:09:25.861503+00:00",
-  "releaseNotes": "PMobile — Ranking de clientes por notas fiscais.\n- A aba Transportes → Clientes agora possui \"Conferência de nomes\" e \"Ranking de NFs\", preservando as funcionalidades anteriores.\n- Ranking por quantidade de NFs distintas, nome e cidade/região, com pesquisa e filtros para todo o histórico disponível, últimos 30, 90 ou 365 dias.\n- Exibição da última NF e da data de último ENVIO, com opção de consultar os números das notas relacionadas. A data de envio não representa data da venda nem de emissão fiscal.\n- Grafias idênticas após normalização são agrupadas. Nomes diferentes só são unidos quando a equivalência foi confirmada administrativamente; decisões \"Clientes diferentes\" são respeitadas.\n- NFs repetidas não são contadas duas vezes por cliente, e sufixos operacionais E/P/R são preservados.\n- Nenhuma alteração nas fontes OneDrive, no banco de rastreios, nos clientes originais, nas permissões ou no histórico de entregas.\n- Atualização Web distribuída via OTA, com compatibilidade entre root e /www e testes de regressão."
+  "sizeBytes": 686302,
+  "publishedAt": "2026-11-30T16:18:56.987922+00:00",
+  "releaseNotes": "PMobile — informações financeiras das NFs no Ranking de Clientes.\n- Em Transportes → Clientes → Ranking de NFs, \"Ver notas deste cliente\" foi substituído por \"Informações financeiras das NFs\".\n- Ao expandir um cliente, cada NF mostra o valor da nota, frete de transporte, frete embutido, índice de custo/NF e a data de envio.\n- Inclui subtotal estimado por cliente de NFs sem conflitos, deduplicadas por número dentro do cliente e cidade. Usa centavos inteiros para precisão monetária.\n- NFs com valores conflitantes, números inválidos, valores ausentes/não positivos e identificadores operacionais E/P/R ficam identificadas e fora do subtotal; os números originais continuam visíveis.\n- Fretes não são acrescentados ao valor das NFs e índices de custo não são tratados como margem/lucro.\n- O subtotal não representa faturamento fiscal confirmado: o PMobile ainda não possui validação fiscal de cancelamentos e devoluções.\n- A interface permanece exclusiva para administradores; nenhuma alteração no OneDrive, rastreios, PMEntregas ou banco Supabase.\n- Publicação de arquivos Web por OTA, sincronizados com /www e protegidos por testes automatizados."
 }
