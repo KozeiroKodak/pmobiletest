@@ -1,9 +1,8 @@
-PMobile — Clientes: informações financeiras iguais à tela Valores Totais.
-- Em Transportes → Clientes → Ranking de NFs → Informações financeiras das NFs, a consulta passa a reproduzir a apresentação de Valores Totais, filtrada pelo cliente e cidade selecionados.
-- Cartões: Total das notas fiscais, Fretes embutidos (cliente paga), Total dos fretes, Custo do frete Nunes, Custo final e % Final.
-- Opções de visualização Ano, Mês e Transportadora, com períodos expansíveis e contagem de lançamentos; o mês mais recente aparece expandido inicialmente.
-- Fonte e fórmulas equivalentes às RPCs de Valores Totais: lançamentos ativos do Rastreio; percentual final = custo final dividido pelo valor das NFs.
-- Carregamento sob demanda por IDs de rastreio, somente ADMIN, via RPC read-only com verificação no Supabase. Não edita notas ou base financeira.
-- Mantém a conferência de nomes, o ranking por NF distinta, a pesquisa por cidade e período e as decisões de equivalência existentes.
-- Atenção: a visualização usa lançamentos ativos e pode incluir NFs repetidas/reenvios; não representa faturamento fiscal conciliado nem lucro.
-- Tema visual de referência: cartões escuros, destaques dourados e responsividade para telas pequenas; arquivos Web sincronizados em /www e publicados via OTA.
+PMobile — chave seletora de skins GLOBAIS (somente ADMIN).
+- Monocromático é o padrão inicial obrigatório, independente de usuário, inclusive antes do login.
+- Em Configurações → Administração → Skin global do PMobile, o administrador pode selecionar Monocromático, Ciano Industrial ou CBA Original e aplicar para todos.
+- Uma única escolha fica no Supabase do PMobile: leitura de tema pública (somente o identificador da skin) e escrita condicionada à autenticação administrativa, com tabela RLS sem permissões diretas.
+- Usuários conectados sincronizam o tema automaticamente a cada ~45 segundos, ao abrir o app, ao retomar a janela ou recuperar a conexão; offline mantém a última skin global confirmada.
+- Camadas CSS são selecionadas sem descarregar o tema monocromático base: mono, mono+ciano ou composição original mono+ciano+CBA; a identidade visual CBA e os ícones do aplicativo não são alterados.
+- Ajustes de cores na área financeira de Clientes acompanham a skin global; todas as funcionalidades e cores semânticas operacionais permanecem preservadas.
+- Sem mudanças na sincronização OneDrive, Rastreios, notas fiscais, PMEntregas ou outros aplicativos. Arquivos espelhados para Android e publicação pelo fluxo OTA oficial.
