@@ -1,0 +1,204 @@
+/* PMobile — cobertura visual global das skins.
+ * Revisão dos 34 CSS importados pelo index.html: regras de identidade
+ * (fundos, cartões, controles e bordas) obedecem ao tema mono/ciano.
+ * NÃO recolorir status ERP, alertas, prioridades, entregas, imagem/logo CBA.
+ * Carregar após CSS dos módulos e antes do cba-theme.css (intacto).
+ */
+html[data-pm-tema="mono"]{
+ --pm-acento-rgb:215,215,215;
+ --pm-painel-tom:var(--fundo-painel,#1b1b1b);
+ --pm-superficie-ativa:var(--fundo-ativo,#303030);
+ --pm-destaque-suave:var(--pm-acento-suave,rgba(215,215,215,.09));
+}
+html[data-pm-tema="cyan"]{
+ --pm-acento-rgb:87,220,235;
+ --pm-painel-tom:var(--fundo-painel,#14252b);
+ --pm-superficie-ativa:var(--fundo-ativo,#20414a);
+ --pm-destaque-suave:var(--pm-acento-suave,rgba(87,220,235,.12));
+}
+/* Compatibilidade de módulos antigos com variáveis --cba-*.
+ * São aliases apenas nas skins alternativas: CBA Original continua intacto. */
+html:is([data-pm-tema="mono"],[data-pm-tema="cyan"]){
+ --cba-ouro:var(--pm-acento);
+ --cba-ouro-claro:var(--texto);
+ --cba-cartao:var(--fundo-ativo);
+ --cba-borda:var(--borda-clara);
+ --cba-texto:var(--texto);
+ --cba-secundario:var(--texto-secundario);
+ --cba-painel:var(--fundo-painel);
+ --cba-botao-texto:var(--fundo);
+}
+/* Superfícies base de funções, inclusive módulos carregados dinamicamente. */
+html:is([data-pm-tema="mono"],[data-pm-tema="cyan"]) :is(
+ #pesquisa,#rastreio,#reservas,#conferencias,#configuracoes,
+ #contagemManual,#dadosLocais,#locais,#solicitacoes,#importacaoNF,
+ #valoresTotal,#clientes,#opcoesCotacoes,#cotacoesRegiao,#cotacoesDetalhe
+){background-color:var(--fundo)!important;color:var(--texto)}
+html:is([data-pm-tema="mono"],[data-pm-tema="cyan"]) :is(
+ .botao-principal,.botao-aba,.botao-secundario,
+ input:not([type=radio]):not([type=checkbox]),select,textarea
+){accent-color:var(--pm-acento)}
+/* Configurações — cartões, listas, ícones e subáreas.
+ * Os tons cianos fixos estavam vindo de implementacoes/configuracoes.css. */
+html:is([data-pm-tema="mono"],[data-pm-tema="cyan"]) #configuracoes :is(
+ .configuracoes-card,.configuracoes-linhas,.configuracoes-admin,
+ .configuracoes-modulos>.configuracoes-modulo,
+ .configuracoes-modulos>.configuracoes-painel-importacao,
+ .configuracoes-modulos>.configuracoes-painel-admin,
+ .configuracoes-info,.ota-painel,.ota-novidades,
+ .credenciais-admin-item
+){background:var(--fundo-painel)!important;border-color:var(--borda)!important}
+html:is([data-pm-tema="mono"],[data-pm-tema="cyan"]) #configuracoes :is(
+ .configuracoes-icone,.configuracoes-linha .configuracoes-icone,
+ .configuracoes-modulos .configuracoes-accordion .home-app-icone,
+ .configuracoes-avatar,.configuracoes-perfil .pm-perfil-conta-botao
+){background:var(--fundo-ativo)!important;border-color:var(--borda-clara)!important;
+ color:var(--pm-acento)!important}
+html:is([data-pm-tema="mono"],[data-pm-tema="cyan"]) #configuracoes :is(
+ .configuracoes-card:hover,.configuracoes-linha:hover,
+ .configuracoes-modulos .configuracoes-accordion>summary:hover
+){background:var(--fundo-hover)!important}
+html:is([data-pm-tema="mono"],[data-pm-tema="cyan"]) #configuracoes.configuracoes-detalhe
+ .configuracoes-modulos>.configuracoes-modulo.config-visivel,
+html:is([data-pm-tema="mono"],[data-pm-tema="cyan"]) #configuracoes .configuracoes-modulos
+ .configuracoes-accordion[open]>summary{background:var(--fundo-painel)!important;
+ border-color:var(--borda)!important}
+html:is([data-pm-tema="mono"],[data-pm-tema="cyan"]) #configuracoes.configuracoes-detalhe
+ #painelConfiguracoesAdmin .configuracoes-acoes button:not(.botao-perigo){
+ background:var(--fundo-ativo)!important;border-color:var(--borda-clara)!important;
+ color:var(--texto)!important}
+html:is([data-pm-tema="mono"],[data-pm-tema="cyan"]) #configuracoes .configuracoes-modulos
+ .configuracoes-accordion[open]>summary{box-shadow:none!important}
+html:is([data-pm-tema="mono"],[data-pm-tema="cyan"]) #configuracoes :is(
+ .configuracoes-canto,.configuracoes-seta,.configuracoes-etiqueta,
+ .configuracoes-caminho,.configuracoes-voltar,.configuracoes-modulos .home-app-seta
+){color:var(--pm-acento)!important}
+html:is([data-pm-tema="mono"],[data-pm-tema="cyan"]) #configuracoes .ota-painel :is(
+ button:not(.botao-perigo):not([data-estado=error]),.ota-primario
+){border-color:var(--borda-clara)}
+/* Ferramenta Dados locais: mesmo tema nos oito submódulos nativos. */
+html:is([data-pm-tema="mono"],[data-pm-tema="cyan"]) #dadosLocais :is(
+ .configuracoes-card,.configuracoes-linhas,.dl-vazio,.dl-divergencias-resumo,
+ .registro-divergencia,.pesquisa,.reserva-item,.painel-locais,.painel-reservas,
+ .local-vazio-area-card,.local-derivado-card,.locais-cartao
+){background:var(--fundo-painel)!important;border-color:var(--borda)!important}
+html:is([data-pm-tema="mono"],[data-pm-tema="cyan"]) #dadosLocais :is(
+ .configuracoes-icone,.pesquisa-icone,.contagem-icone,.pesquisa-aba-icone
+){background:var(--fundo-ativo)!important;border-color:var(--borda-clara)!important;
+ color:var(--pm-acento)!important}
+html:is([data-pm-tema="mono"],[data-pm-tema="cyan"]) #dadosLocais :is(
+ .pesquisa-campo,.contagem-campo,.dl-busca-original,.locais-ferramentas input
+){background:var(--fundo-painel)!important;border-color:var(--borda-clara)!important}
+html:is([data-pm-tema="mono"],[data-pm-tema="cyan"]) #dadosLocais :is(
+ .configuracoes-canto,.configuracoes-etiqueta,.pesquisa-campo>span,
+ .contagem-campo>span,.locais-rotulo
+){color:var(--pm-acento)!important}
+html:is([data-pm-tema="mono"],[data-pm-tema="cyan"]) #dadosLocais
+ :is(.pesquisa-tipos button.ativo,.contagem-tipos button.ativo){
+ background:var(--pm-acento)!important;color:var(--fundo)!important;
+ border-color:var(--pm-acento)!important}
+/* Pesquisa e Contagem manual: a skin altera ações de marca, não o estado das NFs. */
+html:is([data-pm-tema="mono"],[data-pm-tema="cyan"]) #contagemManual :is(
+ .contagem,.contagem-campo,.contagem-resultados,.contagem-registro
+){background:var(--fundo-painel)!important;border-color:var(--borda)!important}
+html:is([data-pm-tema="mono"],[data-pm-tema="cyan"]) #contagemManual :is(
+ .contagem-icone,.contagem-selo,.contagem-lista-titulo>span
+){background:var(--fundo-ativo)!important;color:var(--pm-acento)!important}
+html:is([data-pm-tema="mono"],[data-pm-tema="cyan"]) #contagemManual :is(
+ .contagem-tipos button.ativo,.contagem-salvar,.botao-buscar-contagem-manual
+){background:var(--pm-acento)!important;border-color:var(--pm-acento)!important;
+ color:var(--fundo)!important}
+html:is([data-pm-tema="mono"],[data-pm-tema="cyan"]) #pesquisa :is(
+ .pesquisa,.pesquisa-campo,.pesquisa-card,.pesquisa-item
+){background-color:var(--fundo-painel)!important;border-color:var(--borda)!important}
+/* Locais: somente cartões decorativos, não as etiquetas semânticas
+ * "pendente", "confirmado", "divergente" ou as prioridades. */
+html:is([data-pm-tema="mono"],[data-pm-tema="cyan"]) #locais :is(
+ .painel-locais,.abas-locais,.locais-cartao,.local-vazio-area-card,
+ .local-alterado-card,.local-derivado-card,.local-vazio-area-info,
+ .local-vazio-metrica,.locais-trajeto,.locais-cartao .locais-detalhes
+){background:var(--fundo-painel)!important;border-color:var(--borda)!important}
+html:is([data-pm-tema="mono"],[data-pm-tema="cyan"]) #locais :is(
+ .locais-cartao:hover,.local-vazio-area-card:hover,.local-derivado-card:hover
+){background:var(--fundo-hover)!important;border-color:var(--borda-clara)!important}
+html:is([data-pm-tema="mono"],[data-pm-tema="cyan"]) #locais :is(
+ .aba-locais.ativo,.locais-cartao[open]
+){border-color:var(--pm-acento)!important}
+html:is([data-pm-tema="mono"],[data-pm-tema="cyan"]) :is(
+ #detalhesLocaisVazios .local-vazio-endereco,
+ #locais .botao-lupa-local
+){background:var(--fundo-ativo)!important;border-color:var(--borda-clara)!important}
+/* Valores Totais — indicadores e análise por transportadora. Não mudar cálculo. */
+html:is([data-pm-tema="mono"],[data-pm-tema="cyan"]) #valoresTotal :is(
+ .valores-hero,.valores-painel,.valores-kpi,.valores-kpi.destaque,
+ .frete-analise,.frete-item,.frete-detalhes,.frete-detalhes-grade>div
+){background:var(--fundo-painel)!important;border-color:var(--borda)!important}
+html:is([data-pm-tema="mono"],[data-pm-tema="cyan"]) #valoresTotal :is(
+ .valores-kpi.destaque,.frete-item[open],
+ #valoresTotalMensais details[open]
+){border-color:var(--pm-acento)!important}
+html:is([data-pm-tema="mono"],[data-pm-tema="cyan"]) #valoresTotal :is(
+ .valores-eyebrow,.valores-kpi.destaque strong,.valores-kpi.percentual strong,
+ #valoresTotalMensais>h3,.frete-detalhes>p
+){color:var(--pm-acento)!important}
+html:is([data-pm-tema="mono"],[data-pm-tema="cyan"]) #valoresTotal :is(
+ .valores-kpi-label,.valores-hero p,.frete-detalhes-grade span
+){color:var(--texto-secundario)!important}
+html:is([data-pm-tema="mono"],[data-pm-tema="cyan"]) #valoresTotal :is(
+ .valores-atualizar,.frete-filtros-linha input,.frete-filtros-linha select
+){background:var(--fundo-ativo)!important;border-color:var(--borda-clara)!important;
+ color:var(--texto)!important}
+/* Perfil e editor — só molduras e botões. O bitmap CBA e fotos não são tocados. */
+html:is([data-pm-tema="mono"],[data-pm-tema="cyan"]) #pmPerfilFotoDialog{
+ background:var(--fundo-painel)!important;border-color:var(--borda-clara)!important;
+ color:var(--texto)!important}
+html:is([data-pm-tema="mono"],[data-pm-tema="cyan"]) #pmPerfilFotoDialog :is(
+ .pm-editor-abas,.pm-editor-frame,.pm-profile-modal-avatar
+){background:var(--fundo-ativo)!important;border-color:var(--borda-clara)!important}
+html:is([data-pm-tema="mono"],[data-pm-tema="cyan"]) #pmPerfilFotoDialog :is(
+ .pm-editor-abas button.ativo,.pm-editor-frame.pm-editor-perfil
+){background:var(--fundo-ativo)!important;border-color:var(--pm-acento)!important;
+ color:var(--pm-acento)!important}
+html:is([data-pm-tema="mono"],[data-pm-tema="cyan"]) #pmPerfilFotoDialog :is(
+ .pm-editor-layout h2,.pm-editor-layout label,.pm-editor-campo>span,
+ .pm-editor-campo input[type=range]
+){accent-color:var(--pm-acento);color:var(--texto)}
+html:is([data-pm-tema="mono"],[data-pm-tema="cyan"]) #pmPerfilFotoDialog
+ :is(#pmEditorSalvar,#pmEditorSelecionar,#pmPerfilFotoEscolher){
+ background:var(--fundo-ativo)!important;border-color:var(--pm-acento)!important;
+ color:var(--pm-acento)!important}
+/* Tela de boas-vindas: foto/logomarca originais preservadas. Molduras e
+ * botões acompanham a skin, sem filtros sobre os arquivos originais. */
+html:is([data-pm-tema="mono"],[data-pm-tema="cyan"]) #inicio.inicio-modelo9{
+ background-color:var(--fundo)!important;color:var(--texto)!important}
+html:is([data-pm-tema="mono"],[data-pm-tema="cyan"]) #inicio.inicio-modelo9
+ :is(#inicioPerfilAvatar,#inicioBotaoIniciar,#inicioTrocarUsuario){
+ border-color:var(--pm-acento)!important;color:var(--pm-acento)!important}
+html:is([data-pm-tema="mono"],[data-pm-tema="cyan"]) #inicio.inicio-modelo9
+ :is(#inicioUsuarioNome,#inicioUsuarioStatus){
+ color:var(--texto)!important}
+/* Cotações: bordas e acentos não ficam dourados quando CBA está desativado. */
+html:is([data-pm-tema="mono"],[data-pm-tema="cyan"]) :is(
+ #cotacoesImportadas,#cotacoesPesquisaImportadas,.cot-importacao,
+ .cot-historico-navegacao button,.cot-historico-botao,
+ .cot-pesq-import-mais,.cot-importacao-confirmar
+){border-color:var(--borda-clara)!important}
+html:is([data-pm-tema="mono"],[data-pm-tema="cyan"]) :is(
+ #cotacoesImportadas,#cotacoesPesquisaImportadas
+){background:var(--fundo-painel)!important}
+html:is([data-pm-tema="mono"],[data-pm-tema="cyan"]) :is(
+ .cot-importacao-confirmar,.cot-pesq-import-mais
+){color:var(--pm-acento)!important}
+/* RMExpress: apenas contêiner nativo; iframe conserva identidade própria. */
+html:is([data-pm-tema="mono"],[data-pm-tema="cyan"]) #rmexpress :is(
+ .rmexpress-cabecalho button,#rmexpressTentar
+){border-color:var(--borda-clara);background:var(--fundo-ativo);color:var(--texto)}
+html:is([data-pm-tema="mono"],[data-pm-tema="cyan"]) #rmexpressFrame{
+ border-color:var(--borda)!important;
+}
+@media(max-width:640px){
+ html:is([data-pm-tema="mono"],[data-pm-tema="cyan"]) #configuracoes .configuracoes-grade,
+ html:is([data-pm-tema="mono"],[data-pm-tema="cyan"]) #dadosLocais .configuracoes-grade{
+   min-width:0;
+ }
+}
