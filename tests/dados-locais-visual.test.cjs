@@ -138,7 +138,10 @@ test("CSS inclui tema Ciano Industrial efetivo e não adiciona espaçamento dupl
   const css=fs.readFileSync(path.join(raiz,"implementacoes/dados-locais.css"),"utf8");
   const theme=fs.readFileSync(path.join(raiz,"cyan-theme.css"),"utf8");
   assert.ok(theme.includes('#contagemManual .contagem-tipos button.ativo'));
-  assert.ok(css.includes('background:#126776'));
+  assert.ok(css.includes('background:var(--fundo-ativo,#126776)'));
+  const cobertura=fs.readFileSync(path.join(raiz,"tema-cobertura-global.css"),"utf8");
+  assert.match(cobertura,/#dadosLocais/);
+  assert.match(cobertura,/var\(--pm-acento\)!important/);
   assert.ok(css.includes('#dadosLocais .dl-app{'));
   assert.ok(css.includes('max-width:none;'));
   assert.ok(css.includes('padding:0;'));
