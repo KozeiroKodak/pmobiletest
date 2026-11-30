@@ -1,10 +1,10 @@
 {
-  "webVersion": "0.0.439",
+  "webVersion": "0.0.440",
   "nativeMinVersion": "1.05",
-  "package": "https://github.com/KozeiroKodak/pmobiletest/releases/download/ota-web-0.0.439/pmobile-web-0.0.439.zip",
-  "sha256": "a44291ceee27d7e2735a85e1cc070d9fe13c967ab2638f5bd8b035a67a629215",
+  "package": "https://github.com/KozeiroKodak/pmobiletest/releases/download/ota-web-0.0.440/pmobile-web-0.0.440.zip",
+  "sha256": "e119bff0c5ba30948a42f2ffc454dc250ad4b9bbfe4ab0150c356ea6c0708d52",
   "mandatory": false,
-  "sizeBytes": 677579,
-  "publishedAt": "2026-11-27T17:29:06.147186+00:00",
-  "releaseNotes": "PMobile — nova aba Clientes (auditoria de nomes e NFs).\n- Em Transportes → Clientes, administradores podem pesquisar nomes semelhantes, filtrar por cidade/região e localizar as notas fiscais relacionadas a cada grafia.\n- Comparação de acentos, pontuação, abreviações e ordem das palavras, com sugestões que exigem conferência humana do CNPJ.\n- Registrar no Supabase as decisões Mesmo cliente, Clientes diferentes ou Pendente, em tabela independente e protegida por validação ADMIN.\n- A integração OneDrive, os nomes de origem, o histórico das NFs e os vínculos de entregas permanecem inalterados.\n- Interface responsiva e compatível com os temas CSS globais, com arquivos espelhados em /www para Android.\n- Testes de regressão incluem exemplos STUMPF, JOAO H C NUNES, M A MECANICA e MOLAS RIO GRANDENSE."
+  "sizeBytes": 684181,
+  "publishedAt": "2026-11-30T16:09:25.861503+00:00",
+  "releaseNotes": "PMobile — Ranking de clientes por notas fiscais.\n- A aba Transportes → Clientes agora possui \"Conferência de nomes\" e \"Ranking de NFs\", preservando as funcionalidades anteriores.\n- Ranking por quantidade de NFs distintas, nome e cidade/região, com pesquisa e filtros para todo o histórico disponível, últimos 30, 90 ou 365 dias.\n- Exibição da última NF e da data de último ENVIO, com opção de consultar os números das notas relacionadas. A data de envio não representa data da venda nem de emissão fiscal.\n- Grafias idênticas após normalização são agrupadas. Nomes diferentes só são unidos quando a equivalência foi confirmada administrativamente; decisões \"Clientes diferentes\" são respeitadas.\n- NFs repetidas não são contadas duas vezes por cliente, e sufixos operacionais E/P/R são preservados.\n- Nenhuma alteração nas fontes OneDrive, no banco de rastreios, nos clientes originais, nas permissões ou no histórico de entregas.\n- Atualização Web distribuída via OTA, com compatibilidade entre root e /www e testes de regressão."
 }
