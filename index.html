@@ -52,8 +52,8 @@
     <link rel="stylesheet" href="implementacoes/rastreioimportacao.css?v=mono-2.2">
 
 <link rel="stylesheet" href="sync-center.css?v=mono-3.0">
-<link rel="stylesheet" href="cotacoes.css?v=mono-2.2"><link rel="stylesheet" href="cotacoes-importacao.css?v=0.0.432"><link rel="stylesheet" href="monochrome.css?v=3.0">
-<link rel="stylesheet" href="cyan-theme.css?v=1.1">
+<link rel="stylesheet" href="cotacoes.css?v=mono-2.2"><link rel="stylesheet" href="cotacoes-importacao.css?v=0.0.432"><link rel="stylesheet" href="monochrome.css?v=3.0" id="pmobileSkinMono">
+<link rel="stylesheet" href="cyan-theme.css?v=1.1" id="pmobileSkinCyan" disabled>
 <link rel="stylesheet" href="implementacoes/configuracoes.css?v=1.0">
 <link rel="stylesheet" href="implementacoes/locais.css?v=1.0">
 <link rel="stylesheet" href="implementacoes/dados-locais.css?v=5.0">
@@ -67,7 +67,9 @@
 <link rel="stylesheet" href="clientes.css?v=0.0.439">
 <link rel="stylesheet" href="clientes-ranking.css?v=0.0.440">
 <link rel="stylesheet" href="clientes-financeiro.css?v=0.0.442">
-<link rel="stylesheet" href="cba-theme.css?v=cba-1.0">
+<link rel="stylesheet" href="tema-global.css?v=0.0.443">
+<link rel="stylesheet" href="cba-theme.css?v=cba-1.0" id="pmobileSkinCba" disabled>
+<script src="tema-global-preload.js?v=0.0.443"></script>
 </head>
 
 <body>
@@ -1043,6 +1045,19 @@
                     <button class="botao-aba" onclick="abrirSubareaConfiguracoes('divergencias')">⚠️ Divergências</button>
                 </div>
 
+                <section id="pmTemaGlobalPainel" aria-labelledby="pmTemaGlobalTitulo">
+                    <h3 id="pmTemaGlobalTitulo">Skin global do PMobile</h3>
+                    <p>Uma única skin para todos os usuários, inclusive antes do login. Somente administradores podem alterar. O padrão inicial é Monocromático.</p>
+                    <fieldset class="pm-tema-escolhas" aria-label="Escolher a skin para todos os usuários">
+                        <label class="pm-tema-opcao"><input type="radio" name="pmTemaGlobal" value="mono" checked><span class="pm-tema-amostra mono" aria-hidden="true"></span>Monocromático</label>
+                        <label class="pm-tema-opcao"><input type="radio" name="pmTemaGlobal" value="cyan"><span class="pm-tema-amostra cyan" aria-hidden="true"></span>Ciano Industrial</label>
+                        <label class="pm-tema-opcao"><input type="radio" name="pmTemaGlobal" value="cba"><span class="pm-tema-amostra cba" aria-hidden="true"></span>CBA Original</label>
+                    </fieldset>
+                    <p>Skin atual: <strong id="pmTemaGlobalAtual">Monocromático</strong></p>
+                    <button type="button" class="pm-tema-salvar" id="pmTemaGlobalSalvar">Aplicar skin para todos os usuários</button>
+                    <p id="pmTemaGlobalStatus" role="status" aria-live="polite">Verificando a configuração global no Supabase...</p>
+                </section>
+
                 </div></details>
             </div>
 
@@ -1433,6 +1448,7 @@
      ========================================================= -->
 
 <script src="script.js?v=0.0.438-ultimo-acesso"></script>
+<script src="tema-global.js?v=0.0.443"></script>
 
 <!-- Foto de perfil individual; dados salvos apenas no dispositivo por enquanto. -->
 <dialog id="pmPerfilFotoDialog" aria-labelledby="pmPerfilFotoTitulo">
