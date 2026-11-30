@@ -45,7 +45,7 @@
        if(!porCidade.has(cidade))porCidade.set(cidade,new Map());
        porCidade.get(cidade).set(nome,key);
      }
-     item.linhas.push({nota,data:dataISO(r.data_envio),nome:String(r.cliente).trim(),
+     item.linhas.push({nota,id:typeof r.id==="string"?r.id:"",data:dataISO(r.data_envio),nome:String(r.cliente).trim(),
        cidadeOriginal:String(r.regiao).trim(),valorCentavos:centavos(r.valor_nf),
        freteCentavos:centavos(r.valor_frete),embutidoCentavos:centavos(r.valor_frete_embutido),
        indiceCusto:indice(r.percentual_final)});
@@ -77,10 +77,11 @@
    for(const item of dados.values()){
      const root=achar(item.key);
      let grupo=grupos.get(root);
-     if(!grupo){grupo={cidade:item.cidade,nomes:new Map(),cidades:new Map(),nfs:new Map()};grupos.set(root,grupo);}
+     if(!grupo){grupo={cidade:item.cidade,nomes:new Map(),cidades:new Map(),nfs:new Map(),ids:new Set()};grupos.set(root,grupo);}
      for(const l of item.linhas){
        if(inicio&&(!l.data||l.data<inicio||l.data>fim))continue;
        if(l.data&&fim&&l.data>fim)continue;
+       if(l.id)grupo.ids.add(l.id);
        grupo.nomes.set(l.nome,(grupo.nomes.get(l.nome)||0)+1);
        grupo.cidades.set(l.cidadeOriginal,(grupo.cidades.get(l.cidadeOriginal)||0)+1);
        let nota=grupo.nfs.get(l.nota);
@@ -125,7 +126,7 @@
      resultado.push({cliente:entradaMaior(grupo.nomes),cidade:entradaMaior(grupo.cidades),
        cidadeChave:grupo.cidade,quantidade:grupo.nfs.size,ultimoEnvio:ultimas[0]?.data||"",
        ultimaNF:ultimas[0]?.nota||"",variacoes:grupo.nomes.size,
-       notas:ultimas,financeiro});
+       notas:ultimas,financeiro,ids:[...grupo.ids]});
    }
    resultado.sort((a,b)=>b.quantidade-a.quantidade||b.ultimoEnvio.localeCompare(a.ultimoEnvio)||
      a.cliente.localeCompare(b.cliente,"pt-BR"));
