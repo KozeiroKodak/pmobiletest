@@ -1,8 +1,8 @@
-PMobile — chave seletora de skins GLOBAIS (somente ADMIN).
-- Monocromático é o padrão inicial obrigatório, independente de usuário, inclusive antes do login.
-- Em Configurações → Administração → Skin global do PMobile, o administrador pode selecionar Monocromático, Ciano Industrial ou CBA Original e aplicar para todos.
-- Uma única escolha fica no Supabase do PMobile: leitura de tema pública (somente o identificador da skin) e escrita condicionada à autenticação administrativa, com tabela RLS sem permissões diretas.
-- Usuários conectados sincronizam o tema automaticamente a cada ~45 segundos, ao abrir o app, ao retomar a janela ou recuperar a conexão; offline mantém a última skin global confirmada.
-- Camadas CSS são selecionadas sem descarregar o tema monocromático base: mono, mono+ciano ou composição original mono+ciano+CBA; a identidade visual CBA e os ícones do aplicativo não são alterados.
-- Ajustes de cores na área financeira de Clientes acompanham a skin global; todas as funcionalidades e cores semânticas operacionais permanecem preservadas.
-- Sem mudanças na sincronização OneDrive, Rastreios, notas fiscais, PMEntregas ou outros aplicativos. Arquivos espelhados para Android e publicação pelo fluxo OTA oficial.
+PMobile — correção global da aplicação de skins (CSS).
+- Identificados e auditados os 34 estilos CSS ativos do PMobile: algumas telas continuavam com cores ciano/verde/roxo fixas após selecionar Monocromático.
+- Configurações, Dados locais, Locais e Contagem manual agora usam tokens de cor global em vez dos antigos valores fixos, com fontes espelhadas no Android.
+- Camada complementar de cobertura global para Pesquisa, Reservas, Valores Totais, Clientes, Cotações, Perfil, Editor de fotos, Boas-vindas e menus. Preservei a geometria e as funções.
+- A skin Monocromática define agora também --fundo-card, --pm-acento-rgb e tons auxiliares; Ciano usa seus valores ciano e CBA Original permanece a identidade visual aprovada (cba-theme.css inalterado).
+- Avisos de status, pendências, confirmações, divergências, prioridade, erro e sucesso não foram recoloridos; a imagem e a logomarca CBA não foram modificadas.
+- Atualização dos query strings de CSS para evitar cache obsoleto no Android após a OTA.
+- Nova regressão de computed styles com Chrome em 390 e 430px para as três skins, sem alterar o Supabase, Rastreios, OneDrive ou outros aplicativos.

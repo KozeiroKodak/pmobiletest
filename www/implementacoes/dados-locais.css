@@ -22,7 +22,7 @@
 #dadosLocais .configuracoes-grupo { margin-bottom: 24px; }
 #dadosLocais .configuracoes-etiqueta {
     margin: 0 0 10px;
-    color: var(--pm-acento, #57dceb);
+    color: var(--pm-acento,#57dceb);
     font-size: 11px;
     font-weight: 750;
     letter-spacing: .11em;
@@ -47,18 +47,18 @@
     padding: 17px;
     text-align: left;
     font: inherit;
-    color: var(--texto, #f1f7f8);
-    border: 1px solid var(--borda, #29434b);
+    color: var(--texto,#f1f7f8);
+    border: 1px solid var(--borda,#29434b);
     border-radius: 18px;
-    background: #142a32;
+    background: var(--fundo-painel,#142a32);
     cursor: pointer;
 }
 #dadosLocais .configuracoes-card:hover {
-    border-color: #3d8997;
-    background: #17333d;
+    border-color: var(--borda-clara,#3d8997);
+    background: var(--fundo-painel,#17333d);
 }
 #dadosLocais .configuracoes-card:focus-visible {
-    outline: 2px solid var(--pm-acento, #57dceb);
+    outline: 2px solid var(--pm-acento,#57dceb);
     outline-offset: 3px;
 }
 #dadosLocais .configuracoes-icone {
@@ -67,10 +67,10 @@
     flex: 0 0 46px;
     width: 46px;
     height: 46px;
-    border: 1px solid #337481;
+    border: 1px solid var(--borda-clara,#337481);
     border-radius: 13px;
-    background: #1c424c;
-    color: var(--pm-acento, #57dceb);
+    background: var(--fundo-ativo,#1c424c);
+    color: var(--pm-acento,#57dceb);
 }
 #dadosLocais .configuracoes-icone svg {
     width: 24px;
@@ -86,21 +86,21 @@
 #dadosLocais .configuracoes-textos strong {
     font-size: 14px;
     line-height: 1.34;
-    color: var(--texto, #f1f7f8);
+    color: var(--texto,#f1f7f8);
     overflow-wrap: anywhere;
 }
 #dadosLocais .configuracoes-textos small {
     font-size: 11px;
     font-weight: 400;
     line-height: 1.45;
-    color: var(--texto-secundario, #a3bbc2);
+    color: var(--texto-secundario,#a3bbc2);
     overflow-wrap: anywhere;
 }
 #dadosLocais .configuracoes-canto {
     position: absolute;
     right: 14px;
     top: 18px;
-    color: var(--pm-acento, #57dceb);
+    color: var(--pm-acento,#57dceb);
     font-size: 18px;
 }
 
@@ -196,7 +196,7 @@
 
 #dadosLocais .painel-locais {
   max-width: 1180px;
-  border: 1px solid var(--borda, #29434b);
+  border: 1px solid var(--borda,#29434b);
   border-radius: 16px;
   background: var(--fundo-painel,#14252b);
   overflow: hidden;
@@ -208,7 +208,7 @@
   margin: 0;
   padding: 12px 12px 0;
   border-bottom: 1px solid var(--borda,#29434b);
-  background: #14252b;
+  background: var(--fundo-painel,#14252b);
   overflow-x: visible;
 }
 #dadosLocais .aba-locais {
@@ -216,7 +216,7 @@
   min-width: 0;
   min-height: 46px;
   padding: 9px 6px;
-  border: 1px solid #35535b;
+  border: 1px solid var(--borda-clara,#35535b);
   border-radius: 10px 10px 0 0;
   background: #1c272b;
   color: #c3d0d1;
@@ -226,13 +226,13 @@
 }
 #dadosLocais .aba-locais.ativo {
   background: #19505b !important;
-  border-color: #57dceb !important;
+  border-color: var(--pm-acento,#57dceb) !important;
   color: #b3f6fc !important;
-  box-shadow: inset 0 -3px 0 #57dceb;
+  box-shadow: inset 0 -3px 0 var(--pm-acento,#57dceb);
 }
 #dadosLocais .aba-locais:hover { border-color: #3e8290; }
 #dadosLocais .aba-locais:focus-visible {
-  outline: 2px solid #57dceb;
+  outline: 2px solid var(--pm-acento,#57dceb);
   outline-offset: 2px;
 }
 #dadosLocais #painelLocaisAlterados,
@@ -276,7 +276,7 @@
 #dadosLocais .locais-ferramentas label {
   display: block;
   margin: 0 0 7px;
-  color: #b9cdd2;
+  color: var(--texto-secundario,#b9cdd2);
   font-size: 12px;
   font-weight: 650;
 }
@@ -295,8 +295,8 @@
 }
 #dadosLocais .locais-ferramentas input::placeholder {color: #9fb5bb;}
 #dadosLocais .locais-ferramentas input:focus {
-  border-color: #57dceb;
-  outline: 2px solid rgba(87,220,235,.22);
+  border-color: var(--pm-acento,#57dceb);
+  outline: 2px solid rgba(var(--pm-acento-rgb,87,220,235),.22);
 }
 #dadosLocais .locais-filtros {
   display: grid;
@@ -318,12 +318,12 @@
   cursor: pointer;
 }
 #dadosLocais .locais-filtros button.ativo {
-  background: #57dceb;
-  border-color: #57dceb;
+  background: var(--pm-acento,#57dceb);
+  border-color: var(--pm-acento,#57dceb);
   color: #06212a;
 }
 #dadosLocais .locais-filtros button:focus-visible {
-  outline: 2px solid #57dceb;
+  outline: 2px solid var(--pm-acento,#57dceb);
   outline-offset: 2px;
 }
 #dadosLocais .locais-ajuda {
@@ -352,7 +352,7 @@
   min-width: 0;
   padding: 0;
   margin: 0 0 11px;
-  border: 1px solid #35525c !important;
+  border: 1px solid var(--borda-clara,#35525c) !important;
   border-radius: 15px;
   background: #1d2324 !important;
   box-shadow: none;
@@ -360,7 +360,7 @@
   overflow: hidden;
 }
 #dadosLocais .locais-cartao:hover {
-  border-color: #46747e !important;
+  border-color: var(--borda-clara,#46747e) !important;
   background: #202a2c !important;
 }
 #dadosLocais .locais-cartao[open] { border-color: #468d99 !important; }
@@ -373,7 +373,7 @@
 #dadosLocais .locais-resumo-cartao::-webkit-details-marker { display: none; }
 #dadosLocais .locais-resumo-cartao::marker { content: ""; }
 #dadosLocais .locais-resumo-cartao:focus-visible {
-  outline: 2px solid #57dceb;
+  outline: 2px solid var(--pm-acento,#57dceb);
   outline-offset: -3px;
 }
 #dadosLocais .locais-topo {
@@ -452,13 +452,13 @@
 #dadosLocais .locais-endereco strong {
   display: block;
   margin-top: 5px;
-  color: #f1f7f8;
+  color: var(--texto,#f1f7f8);
   font-size: 14px;
   font-weight: 750;
   overflow-wrap: anywhere;
 }
 #dadosLocais .locais-seta {
-  color: #57dceb;
+  color: var(--pm-acento,#57dceb);
   font-size: 20px;
   text-align: center;
 }
@@ -498,7 +498,7 @@
   background: #18343d;
   border: 1px solid #3f616a;
   border-radius: 50%;
-  color: #57dceb;
+  color: var(--pm-acento,#57dceb);
 }
 #dadosLocais .locais-avatar svg {
   width: 19px;
@@ -577,7 +577,7 @@
   cursor: pointer;
 }
 #dadosLocais .locais-confirmacao button:hover { background: #1a4a55; }
-#dadosLocais .locais-confirmacao button:focus-visible {outline: 2px solid #57dceb;}
+#dadosLocais .locais-confirmacao button:focus-visible {outline: 2px solid var(--pm-acento,#57dceb);}
 
 /* Derivados: apenas o local cadastrado (não há movimentação nesta RPC). */
 #dadosLocais .locais-derivado-tag {
@@ -613,19 +613,19 @@
   align-items: center;
   padding: 14px;
   margin: 0 0 11px;
-  border: 1px solid #35525c !important;
+  border: 1px solid var(--borda-clara,#35525c) !important;
   border-radius: 15px;
   background: #1d2324 !important;
   box-shadow: none;
 }
 #dadosLocais .local-vazio-area-card:hover {
   background: #202a2c !important;
-  border-color: #46747e !important;
+  border-color: var(--borda-clara,#46747e) !important;
 }
-#dadosLocais .local-vazio-area-info strong {color: #f1f7f8; font-size: 18px;}
+#dadosLocais .local-vazio-area-info strong {color: var(--texto,#f1f7f8); font-size: 18px;}
 #dadosLocais .local-vazio-area-legenda,
-#dadosLocais .local-vazio-metrica span {color: #b1c4c8;font-size: 10px;}
-#dadosLocais .local-vazio-metrica strong {color: #f1f7f8;font-size: 16px;}
+#dadosLocais .local-vazio-metrica span {color: var(--texto-secundario,#b1c4c8);font-size: 10px;}
+#dadosLocais .local-vazio-metrica strong {color: var(--texto,#f1f7f8);font-size: 16px;}
 #dadosLocais .local-vazio-metrica.destaque strong {color: #80e5b0;}
 #dadosLocais .botao-lupa-local {
   min-width: 44px;
@@ -634,13 +634,13 @@
   background: #183b45;
   border: 1px solid #47808d;
   border-radius: 10px;
-  color: #57dceb;
+  color: var(--pm-acento,#57dceb);
   font-size: 21px;
 }
 #dadosLocais .botao-lupa-local:hover {background: #1d4b56;}
 #detalhesLocaisVazios .local-vazio-endereco {
   background: #1c343c;
-  border-color: #35535b;
+  border-color: var(--borda-clara,#35535b);
   border-radius: 10px;
   color: #e2f7f8;
 }
@@ -649,7 +649,7 @@
   border-color: #44838f;
 }
 #dadosLocais .locais-paginacao-derivados {
-  border-top-color: #36525a;
+  border-top-color: var(--borda-clara,#36525a);
   background: transparent;
 }
 
@@ -1101,17 +1101,17 @@
 #dadosLocais .locais-cartao .locais-detalhes span{display:block;color:#abc1c5;font-size:11px}
 #dadosLocais .locais-cartao .locais-detalhes strong{display:block;font-size:13px;margin-top:4px}
 #dadosLocais .dl-compat-fonte{font-size:12px;color:var(--texto-secundario)}
-#dadosLocais .pesquisa-buscar{background:var(--pm-acento,#57dceb);color:#061b21}
-#dadosLocais .contagem{background:#0c1d23;border-color:var(--borda,#29434b)}
+#dadosLocais .pesquisa-buscar{background:var(--pm-acento,#57dceb);color:var(--fundo,#061b21)}
+#dadosLocais .contagem{background:var(--fundo-painel,#0c1d23);border-color:var(--borda,#29434b)}
 /* O painel principal da Contagem usa a superfície nativa do PMobile. */
 #dadosLocais [data-dl-panel="estoque"] > .painel.contagem{background-color:var(--fundo-painel,#14252b)}
-#dadosLocais .contagem-icone{background:#16414c;color:var(--pm-acento,#57dceb)}
+#dadosLocais .contagem-icone{background:var(--fundo-ativo,#16414c);color:var(--pm-acento,#57dceb)}
 #dadosLocais .contagem-selo{background:#173941;color:var(--pm-acento,#57dceb)}
-#dadosLocais .contagem-campo{background:#122930;border-color:var(--borda-clara)}
+#dadosLocais .contagem-campo{background:var(--fundo-painel,#122930);border-color:var(--borda-clara)}
 #dadosLocais .contagem-campo span{color:var(--pm-acento,#57dceb)}
 #dadosLocais .contagem-tipos button.ativo{background:var(--pm-acento,#57dceb);color:#071c21;border-color:var(--pm-acento,#57dceb)}
 #dadosLocais .contagem-salvar,
-#dadosLocais .botao-buscar-contagem-manual{background:var(--pm-acento,#57dceb);color:#061b21}
+#dadosLocais .botao-buscar-contagem-manual{background:var(--pm-acento,#57dceb);color:var(--fundo,#061b21)}
 #dadosLocais .pesquisa-resultados .pesquisa-contagem{margin-bottom:9px}
 #dadosLocais .pesquisa-card .pesquisa-disponivel{float:none;display:inline-block;margin-left:8px}
 #dadosLocais .dl-busca-original .pesquisa-tipos,
@@ -1129,31 +1129,31 @@
 /* Paridade visual efetiva: estes estilos vêm da camada Ciano Industrial,
    CARREGADA APÓS as folhas originais. Copiar apenas pesquisa.css e
    contagemmanual.css não reproduzia a aparência atual do PMobile. */
-#dadosLocais .pesquisa-buscar { background: var(--pm-acento); color: #061b21; }
+#dadosLocais .pesquisa-buscar { background: var(--pm-acento); color: var(--fundo,#061b21); }
 #dadosLocais .pesquisa-vazio span { color: var(--pm-acento); }
 #dadosLocais .aba-locais.ativo { border-color: var(--pm-acento) !important; }
 #dadosLocais .aba-locais:focus-visible { outline-color: var(--pm-acento) !important; }
 
 /* Contagem manual: trocar acentos de marca, manter ERP OK e avisos semânticos. */
-#dadosLocais .contagem { background: #0c1d23; border-color: var(--borda); }
+#dadosLocais .contagem { background: var(--fundo-painel,#0c1d23); border-color: var(--borda); }
 #dadosLocais .contagem-topo,
 #dadosLocais .contagem-resultados { border-color: var(--borda); }
-#dadosLocais .contagem-icone { background: #16414c; color: var(--pm-acento); }
+#dadosLocais .contagem-icone { background: var(--fundo-ativo,#16414c); color: var(--pm-acento); }
 #dadosLocais .contagem-selo { background: #173941; color: var(--pm-acento); }
-#dadosLocais .contagem-campo { background: #122930; border-color: var(--borda-clara); }
+#dadosLocais .contagem-campo { background: var(--fundo-painel,#122930); border-color: var(--borda-clara); }
 #dadosLocais .contagem-campo span { color: var(--pm-acento); }
 #dadosLocais .contagem-tipos button.ativo {
-  background: #126776; border-color: var(--pm-acento); color: #f6ffff;
+  background: var(--fundo-ativo,#126776); border-color: var(--pm-acento); color: var(--texto,#f6ffff);
 }
 #dadosLocais .linha-contagem-manual-busca .botao-buscar-contagem-manual,
 #dadosLocais .contagem-salvar {
-  background: var(--pm-acento); color: #061b21;
+  background: var(--pm-acento); color: var(--fundo,#061b21);
 }
 #dadosLocais .linha-contagem-manual-busca .botao-config-contagem-manual {
-  background: #173943; color: var(--pm-acento);
+  background: var(--fundo-ativo,#173943); color: var(--pm-acento);
 }
 #dadosLocais .contagem-lista-titulo > span {
-  background: #173943; color: var(--pm-acento);
+  background: var(--fundo-ativo,#173943); color: var(--pm-acento);
 }
 /* Etiquetas .erp-ok/.erp-analise: cores de estado mantidas. */
 
@@ -1169,7 +1169,7 @@
   outline-color: var(--pm-acento);
 }
 #dadosLocais #dlHistorico .conferencias-filtros button.ativo {
-  background: var(--pm-acento); border-color: var(--pm-acento); color: #061b21;
+  background: var(--pm-acento); border-color: var(--pm-acento); color: var(--fundo,#061b21);
 }
 #dadosLocais #dlHistorico .registro-conferencia-endereco {
   background: #1a343c;
@@ -1194,9 +1194,9 @@
   margin-top:0;
 }
 #dadosLocais .contagem-tipos button.ativo{
-  background:#126776;
+  background:var(--fundo-ativo,#126776);
   border-color:var(--pm-acento,#57dceb);
-  color:#f6ffff;
+  color:var(--texto,#f6ffff);
 }
 /* Os cartões de Configurações mudam de dimensões no celular pequeno;
    a cópia anterior truncava essa media query. */
@@ -1251,25 +1251,25 @@
 @media(max-width:700px){#dadosLocais .contagem{padding:15px;border-radius:19px}#dadosLocais .contagem-intro h2{font-size:22px}#dadosLocais .contagem-selo{font-size:10px}#dadosLocais .contagem-tipos button{padding:9px 13px}}
 
 /* Camada ciano original aplicada depois do CSS nativo */
-#dadosLocais .contagem { background: #0c1d23; border-color: var(--borda); }
+#dadosLocais .contagem { background: var(--fundo-painel,#0c1d23); border-color: var(--borda); }
 #dadosLocais .contagem-topo,
 #dadosLocais .contagem-resultados { border-color: var(--borda); }
-#dadosLocais .contagem-icone { background: #16414c; color: var(--pm-acento); }
+#dadosLocais .contagem-icone { background: var(--fundo-ativo,#16414c); color: var(--pm-acento); }
 #dadosLocais .contagem-selo { background: #173941; color: var(--pm-acento); }
-#dadosLocais .contagem-campo { background: #122930; border-color: var(--borda-clara); }
+#dadosLocais .contagem-campo { background: var(--fundo-painel,#122930); border-color: var(--borda-clara); }
 #dadosLocais .contagem-campo span { color: var(--pm-acento); }
 #dadosLocais .contagem-tipos button.ativo {
-  background: #126776; border-color: var(--pm-acento); color: #f6ffff;
+  background: var(--fundo-ativo,#126776); border-color: var(--pm-acento); color: var(--texto,#f6ffff);
 }
 #dadosLocais .linha-contagem-manual-busca .botao-buscar-contagem-manual,
 #dadosLocais .contagem-salvar {
-  background: var(--pm-acento); color: #061b21;
+  background: var(--pm-acento); color: var(--fundo,#061b21);
 }
 #dadosLocais .linha-contagem-manual-busca .botao-config-contagem-manual {
-  background: #173943; color: var(--pm-acento);
+  background: var(--fundo-ativo,#173943); color: var(--pm-acento);
 }
 #dadosLocais .contagem-lista-titulo > span {
-  background: #173943; color: var(--pm-acento);
+  background: var(--fundo-ativo,#173943); color: var(--pm-acento);
 }
 
 
@@ -1284,7 +1284,7 @@
   margin:0 auto 16px;
   border-radius:23px;
   border:1px solid rgba(215,215,215,.18);
-  background:linear-gradient(180deg,rgba(87,220,235,.055),transparent 58%),var(--fundo-painel,#10252a);
+  background:linear-gradient(180deg,rgba(var(--pm-acento-rgb,87,220,235),.055),transparent 58%),var(--fundo-painel,#10252a);
   overflow:visible;
 }
 #dadosLocais [data-dl-panel="conferencias"] > .contagem-registro,
@@ -1357,7 +1357,7 @@
   border-radius:13px;
   border:0;
   background:var(--pm-acento,#57dceb);
-  color:#061b21;
+  color:var(--fundo,#061b21);
   font-weight:700;
 }
 #dadosLocais [data-dl-panel="conferencias"] .dl-material-selecionado{
@@ -1365,7 +1365,7 @@
   border-left:3px solid var(--pm-acento,#57dceb);
   border-radius:0 8px 8px 0;
   margin-bottom:14px;
-  background:rgba(87,220,235,.06);
+  background:rgba(var(--pm-acento-rgb,87,220,235),.06);
   color:var(--texto,#f5f7f7);
   font-size:13px;
 }
@@ -1427,7 +1427,7 @@
 #dadosLocais .dl-divergencias-resumo{
   margin:0 0 15px;
   padding:12px 14px;
-  border-bottom:1px solid var(--borda,#36545c);
+  border-bottom:1px solid var(--borda,var(--borda-clara,#36545c));
 }
 #dadosLocais .dl-divergencias-resumo p{
   margin:6px 0;
@@ -1437,7 +1437,7 @@
 #dadosLocais .registro-divergencia{
   margin:10px 0;
   padding:14px;
-  border:1px solid var(--borda,#36545c);
+  border:1px solid var(--borda,var(--borda-clara,#36545c));
   border-radius:12px;
   background:var(--fundo-painel,#172b31);
 }

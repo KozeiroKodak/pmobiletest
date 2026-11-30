@@ -827,7 +827,7 @@
 
 #locais .painel-locais {
   max-width: 1180px;
-  border: 1px solid var(--borda, #29434b);
+  border: 1px solid var(--borda,#29434b);
   border-radius: 16px;
   background: var(--fundo-painel,#14252b);
   overflow: hidden;
@@ -839,7 +839,7 @@
   margin: 0;
   padding: 12px 12px 0;
   border-bottom: 1px solid var(--borda,#29434b);
-  background: #14252b;
+  background: var(--fundo-painel,#14252b);
   overflow-x: visible;
 }
 #locais .aba-locais {
@@ -847,7 +847,7 @@
   min-width: 0;
   min-height: 46px;
   padding: 9px 6px;
-  border: 1px solid #35535b;
+  border: 1px solid var(--borda-clara,#35535b);
   border-radius: 10px 10px 0 0;
   background: #1c272b;
   color: #c3d0d1;
@@ -857,13 +857,13 @@
 }
 #locais .aba-locais.ativo {
   background: #19505b !important;
-  border-color: #57dceb !important;
+  border-color: var(--pm-acento,#57dceb) !important;
   color: #b3f6fc !important;
-  box-shadow: inset 0 -3px 0 #57dceb;
+  box-shadow: inset 0 -3px 0 var(--pm-acento,#57dceb);
 }
 #locais .aba-locais:hover { border-color: #3e8290; }
 #locais .aba-locais:focus-visible {
-  outline: 2px solid #57dceb;
+  outline: 2px solid var(--pm-acento,#57dceb);
   outline-offset: 2px;
 }
 #locais #painelLocaisAlterados,
@@ -907,7 +907,7 @@
 #locais .locais-ferramentas label {
   display: block;
   margin: 0 0 7px;
-  color: #b9cdd2;
+  color: var(--texto-secundario,#b9cdd2);
   font-size: 12px;
   font-weight: 650;
 }
@@ -926,8 +926,8 @@
 }
 #locais .locais-ferramentas input::placeholder {color: #9fb5bb;}
 #locais .locais-ferramentas input:focus {
-  border-color: #57dceb;
-  outline: 2px solid rgba(87,220,235,.22);
+  border-color: var(--pm-acento,#57dceb);
+  outline: 2px solid rgba(var(--pm-acento-rgb,87,220,235),.22);
 }
 #locais .locais-filtros {
   display: grid;
@@ -949,12 +949,12 @@
   cursor: pointer;
 }
 #locais .locais-filtros button.ativo {
-  background: #57dceb;
-  border-color: #57dceb;
+  background: var(--pm-acento,#57dceb);
+  border-color: var(--pm-acento,#57dceb);
   color: #06212a;
 }
 #locais .locais-filtros button:focus-visible {
-  outline: 2px solid #57dceb;
+  outline: 2px solid var(--pm-acento,#57dceb);
   outline-offset: 2px;
 }
 #locais .locais-ajuda {
@@ -983,7 +983,7 @@
   min-width: 0;
   padding: 0;
   margin: 0 0 11px;
-  border: 1px solid #35525c !important;
+  border: 1px solid var(--borda-clara,#35525c) !important;
   border-radius: 15px;
   background: #1d2324 !important;
   box-shadow: none;
@@ -991,7 +991,7 @@
   overflow: hidden;
 }
 #locais .locais-cartao:hover {
-  border-color: #46747e !important;
+  border-color: var(--borda-clara,#46747e) !important;
   background: #202a2c !important;
 }
 #locais .locais-cartao[open] { border-color: #468d99 !important; }
@@ -1004,7 +1004,7 @@
 #locais .locais-resumo-cartao::-webkit-details-marker { display: none; }
 #locais .locais-resumo-cartao::marker { content: ""; }
 #locais .locais-resumo-cartao:focus-visible {
-  outline: 2px solid #57dceb;
+  outline: 2px solid var(--pm-acento,#57dceb);
   outline-offset: -3px;
 }
 #locais .locais-topo {
@@ -1083,13 +1083,13 @@
 #locais .locais-endereco strong {
   display: block;
   margin-top: 5px;
-  color: #f1f7f8;
+  color: var(--texto,#f1f7f8);
   font-size: 14px;
   font-weight: 750;
   overflow-wrap: anywhere;
 }
 #locais .locais-seta {
-  color: #57dceb;
+  color: var(--pm-acento,#57dceb);
   font-size: 20px;
   text-align: center;
 }
@@ -1129,7 +1129,7 @@
   background: #18343d;
   border: 1px solid #3f616a;
   border-radius: 50%;
-  color: #57dceb;
+  color: var(--pm-acento,#57dceb);
 }
 #locais .locais-avatar svg {
   width: 19px;
@@ -1208,7 +1208,7 @@
   cursor: pointer;
 }
 #locais .locais-confirmacao button:hover { background: #1a4a55; }
-#locais .locais-confirmacao button:focus-visible {outline: 2px solid #57dceb;}
+#locais .locais-confirmacao button:focus-visible {outline: 2px solid var(--pm-acento,#57dceb);}
 
 /* Derivados: apenas o local cadastrado (não há movimentação nesta RPC). */
 #locais .locais-derivado-tag {
@@ -1244,19 +1244,19 @@
   align-items: center;
   padding: 14px;
   margin: 0 0 11px;
-  border: 1px solid #35525c !important;
+  border: 1px solid var(--borda-clara,#35525c) !important;
   border-radius: 15px;
   background: #1d2324 !important;
   box-shadow: none;
 }
 #locais .local-vazio-area-card:hover {
   background: #202a2c !important;
-  border-color: #46747e !important;
+  border-color: var(--borda-clara,#46747e) !important;
 }
-#locais .local-vazio-area-info strong {color: #f1f7f8; font-size: 18px;}
+#locais .local-vazio-area-info strong {color: var(--texto,#f1f7f8); font-size: 18px;}
 #locais .local-vazio-area-legenda,
-#locais .local-vazio-metrica span {color: #b1c4c8;font-size: 10px;}
-#locais .local-vazio-metrica strong {color: #f1f7f8;font-size: 16px;}
+#locais .local-vazio-metrica span {color: var(--texto-secundario,#b1c4c8);font-size: 10px;}
+#locais .local-vazio-metrica strong {color: var(--texto,#f1f7f8);font-size: 16px;}
 #locais .local-vazio-metrica.destaque strong {color: #80e5b0;}
 #locais .botao-lupa-local {
   min-width: 44px;
@@ -1265,13 +1265,13 @@
   background: #183b45;
   border: 1px solid #47808d;
   border-radius: 10px;
-  color: #57dceb;
+  color: var(--pm-acento,#57dceb);
   font-size: 21px;
 }
 #locais .botao-lupa-local:hover {background: #1d4b56;}
 #detalhesLocaisVazios .local-vazio-endereco {
   background: #1c343c;
-  border-color: #35535b;
+  border-color: var(--borda-clara,#35535b);
   border-radius: 10px;
   color: #e2f7f8;
 }
@@ -1280,7 +1280,7 @@
   border-color: #44838f;
 }
 #locais .locais-paginacao-derivados {
-  border-top-color: #36525a;
+  border-top-color: var(--borda-clara,#36525a);
   background: transparent;
 }
 
