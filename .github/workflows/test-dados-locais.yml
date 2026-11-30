@@ -26,6 +26,8 @@ on:
       - 'valorestotal.js'
       - 'implementacoes/**'
       - 'tests/build-bughunter-conferencias.cjs'
+      - 'tests/build-inicio-skins.cjs'
+      - 'inicio-modelo9.css'
       - 'tests/build-skin-coverage.cjs'
       - 'tema-cobertura-global.css'
       - 'monochrome.css'
@@ -56,6 +58,8 @@ on:
       - 'tests/build-ota.cjs'
       - 'tests/build-unificacao.cjs'
       - 'tests/build-bughunter-conferencias.cjs'
+      - 'tests/build-inicio-skins.cjs'
+      - 'inicio-modelo9.css'
       - 'tests/build-skin-coverage.cjs'
       - 'tema-cobertura-global.css'
       - 'monochrome.css'
@@ -127,6 +131,22 @@ jobs:
                 exit 1
               fi
               "$CHROME" --headless=new --no-sandbox --disable-dev-shm-usage --disable-gpu --window-size="${WIDTH},1300" --virtual-time-budget=1500 --screenshot="$PWD/artefatos-ui/skin-${TEMA}-${WIDTH}.png" "file://$PWD/tests/fixtures/skin-global-${TEMA}.html"
+            done
+          done
+      - name: Validar layout do Início no Chrome — 3 skins e nomes longos
+        run: |
+          node tests/build-inicio-skins.cjs
+          CHROME="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          test -n "$CHROME"
+          mkdir -p artefatos-ui
+          for TEMA in mono cyan cba; do
+            for WIDTH in 360 390 430; do
+              "$CHROME" --headless=new --no-sandbox --disable-dev-shm-usage --disable-gpu --window-size="${WIDTH},844" --virtual-time-budget=1500 --dump-dom "file://$PWD/tests/fixtures/inicio-skin-${TEMA}.html" > "artefatos-ui/inicio-${TEMA}-${WIDTH}.html"
+              if ! grep -q 'data-qa-fail="0"' "artefatos-ui/inicio-${TEMA}-${WIDTH}.html"; then
+                grep -A130 'id="qa-status"' "artefatos-ui/inicio-${TEMA}-${WIDTH}.html" || true
+                exit 1
+              fi
+              "$CHROME" --headless=new --no-sandbox --disable-dev-shm-usage --disable-gpu --window-size="${WIDTH},844" --virtual-time-budget=1500 --screenshot="$PWD/artefatos-ui/inicio-${TEMA}-${WIDTH}.png" "file://$PWD/tests/fixtures/inicio-skin-${TEMA}.html"
             done
           done
       - uses: actions/upload-artifact@v4
