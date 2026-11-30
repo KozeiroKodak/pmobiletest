@@ -1,10 +1,10 @@
 {
-  "webVersion": "0.0.441",
+  "webVersion": "0.0.442",
   "nativeMinVersion": "1.05",
-  "package": "https://github.com/KozeiroKodak/pmobiletest/releases/download/ota-web-0.0.441/pmobile-web-0.0.441.zip",
-  "sha256": "b9edbece7482f294168f72703f6e872dd595ae34f3e1787430485f637cc80989",
+  "package": "https://github.com/KozeiroKodak/pmobiletest/releases/download/ota-web-0.0.442/pmobile-web-0.0.442.zip",
+  "sha256": "fddc4a5596f308af9a50efaf939e1b1fc95e812bc1e6f79ff539b29796c3a4fe",
   "mandatory": false,
-  "sizeBytes": 686302,
-  "publishedAt": "2026-11-30T16:18:56.987922+00:00",
-  "releaseNotes": "PMobile — informações financeiras das NFs no Ranking de Clientes.\n- Em Transportes → Clientes → Ranking de NFs, \"Ver notas deste cliente\" foi substituído por \"Informações financeiras das NFs\".\n- Ao expandir um cliente, cada NF mostra o valor da nota, frete de transporte, frete embutido, índice de custo/NF e a data de envio.\n- Inclui subtotal estimado por cliente de NFs sem conflitos, deduplicadas por número dentro do cliente e cidade. Usa centavos inteiros para precisão monetária.\n- NFs com valores conflitantes, números inválidos, valores ausentes/não positivos e identificadores operacionais E/P/R ficam identificadas e fora do subtotal; os números originais continuam visíveis.\n- Fretes não são acrescentados ao valor das NFs e índices de custo não são tratados como margem/lucro.\n- O subtotal não representa faturamento fiscal confirmado: o PMobile ainda não possui validação fiscal de cancelamentos e devoluções.\n- A interface permanece exclusiva para administradores; nenhuma alteração no OneDrive, rastreios, PMEntregas ou banco Supabase.\n- Publicação de arquivos Web por OTA, sincronizados com /www e protegidos por testes automatizados."
+  "sizeBytes": 690841,
+  "publishedAt": "2026-11-30T16:28:10.910909+00:00",
+  "releaseNotes": "PMobile — Clientes: informações financeiras iguais à tela Valores Totais.\n- Em Transportes → Clientes → Ranking de NFs → Informações financeiras das NFs, a consulta passa a reproduzir a apresentação de Valores Totais, filtrada pelo cliente e cidade selecionados.\n- Cartões: Total das notas fiscais, Fretes embutidos (cliente paga), Total dos fretes, Custo do frete Nunes, Custo final e % Final.\n- Opções de visualização Ano, Mês e Transportadora, com períodos expansíveis e contagem de lançamentos; o mês mais recente aparece expandido inicialmente.\n- Fonte e fórmulas equivalentes às RPCs de Valores Totais: lançamentos ativos do Rastreio; percentual final = custo final dividido pelo valor das NFs.\n- Carregamento sob demanda por IDs de rastreio, somente ADMIN, via RPC read-only com verificação no Supabase. Não edita notas ou base financeira.\n- Mantém a conferência de nomes, o ranking por NF distinta, a pesquisa por cidade e período e as decisões de equivalência existentes.\n- Atenção: a visualização usa lançamentos ativos e pode incluir NFs repetidas/reenvios; não representa faturamento fiscal conciliado nem lucro.\n- Tema visual de referência: cartões escuros, destaques dourados e responsividade para telas pequenas; arquivos Web sincronizados em /www e publicados via OTA."
 }
