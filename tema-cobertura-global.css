@@ -104,6 +104,16 @@ html:is([data-pm-tema="mono"],[data-pm-tema="cyan"]) #dadosLocais
  border-color:var(--pm-acento)!important;
  color:var(--fundo)!important;
 }
+/* Paridade visual entre Pesquisa/Reservas nativas e as cópias de Dados locais. */
+html:is([data-pm-tema="mono"],[data-pm-tema="cyan"]) :is(
+ #pesquisa .pesquisa-tipos button.ativo,
+ #dadosLocais .pesquisa-tipos button.ativo
+){background:var(--pm-acento)!important;border-color:var(--pm-acento)!important;
+ color:var(--fundo)!important}
+html:is([data-pm-tema="mono"],[data-pm-tema="cyan"]) :is(
+ #pesquisa .pesquisa-card,#dadosLocais .pesquisa-card,
+ #reservas .reserva-item,#dadosLocais .reserva-item
+){background:var(--fundo-painel)!important;border-color:var(--borda)!important}
 /* Pesquisa e Contagem manual: a skin altera ações de marca, não o estado das NFs. */
 html:is([data-pm-tema="mono"],[data-pm-tema="cyan"]) #contagemManual :is(
  .contagem,.contagem-campo,.contagem-resultados,.contagem-registro
