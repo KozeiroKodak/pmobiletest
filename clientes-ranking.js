@@ -17,6 +17,20 @@
    return d.toISOString().slice(0,10);
  };
  const chaveNota=v=>String(v??"").trim().toUpperCase().replace(/\s+/g,"");
+ // Valores monetários em centavos inteiros para evitar erros de soma binária.
+ function centavos(v){
+   if(v===null||v===undefined||String(v).trim()==="")return null;
+   const m=String(v).trim().match(/^(-?)(\d+)(?:\.(\d{1,2}))?$/);
+   if(!m)return null;
+   const n=Number(m[2])*100+Number((m[3]||"").padEnd(2,"0"));
+   return Number.isSafeInteger(n)?(m[1]?-n:n):null;
+ }
+ const indice=v=>{
+   if(v===null||v===undefined||String(v).trim()==="")return null;
+   const n=Number(v);return Number.isFinite(n)?n:null;
+ };
+ const operacao=v=>/^\d+[- ]?[EPR]$/i.test(v);
+ const notaInvalida=v=>!v||v==="0"||/^0+$/.test(v);
  function calcular(registros,decisoes=new Map(),opcoes={}){
    const periodo=String(opcoes.periodo||"todos"),hoje=String(opcoes.hoje||new Date().toISOString().slice(0,10));
    const inicio=inicioPeriodo(periodo,hoje),fim=dataISO(hoje),dados=new Map(),porCidade=new Map();
@@ -31,7 +45,10 @@
        if(!porCidade.has(cidade))porCidade.set(cidade,new Map());
        porCidade.get(cidade).set(nome,key);
      }
-     item.linhas.push({nota,data:dataISO(r.data_envio),nome:String(r.cliente).trim(),cidadeOriginal:String(r.regiao).trim()});
+     item.linhas.push({nota,data:dataISO(r.data_envio),nome:String(r.cliente).trim(),
+       cidadeOriginal:String(r.regiao).trim(),valorCentavos:centavos(r.valor_nf),
+       freteCentavos:centavos(r.valor_frete),embutidoCentavos:centavos(r.valor_frete_embutido),
+       indiceCusto:indice(r.percentual_final)});
      item.labels.set(r.cliente,(item.labels.get(r.cliente)||0)+1);
      item.cidades.set(r.regiao,(item.cidades.get(r.regiao)||0)+1);
    }
@@ -66,20 +83,49 @@
        if(l.data&&fim&&l.data>fim)continue;
        grupo.nomes.set(l.nome,(grupo.nomes.get(l.nome)||0)+1);
        grupo.cidades.set(l.cidadeOriginal,(grupo.cidades.get(l.cidadeOriginal)||0)+1);
-       const nota=grupo.nfs.get(l.nota);
-       if(!nota||(!nota.data&&l.data)||(l.data&&nota.data&&l.data>nota.data))
-         grupo.nfs.set(l.nota,{nota:l.nota,data:l.data});
+       let nota=grupo.nfs.get(l.nota);
+       if(!nota){
+         nota={nota:l.nota,data:l.data,valorOrigem:new Set(),freteOrigem:new Set(),
+           embutidoOrigem:new Set(),indiceOrigem:new Set(),ocorrencias:0};
+         grupo.nfs.set(l.nota,nota);
+       }
+       nota.ocorrencias++;
+       nota.valorOrigem.add(l.valorCentavos);
+       nota.freteOrigem.add(l.freteCentavos);
+       nota.embutidoOrigem.add(l.embutidoCentavos);
+       nota.indiceOrigem.add(l.indiceCusto);
+       if(!nota.data&&l.data||l.data&&nota.data&&l.data>nota.data)nota.data=l.data;
      }
    }
    const entradaMaior=m=>[...m].sort((a,b)=>b[1]-a[1]||String(a[0]).localeCompare(String(b[0]),"pt-BR"))[0]?.[0]||"";
    const resultado=[];
    for(const grupo of grupos.values()){
      if(!grupo.nfs.size)continue;
-     const ultimas=[...grupo.nfs.values()].sort((a,b)=>b.data.localeCompare(a.data)||a.nota.localeCompare(b.nota,"pt-BR"));
+     const unico=set=>set.size===1?[...set][0]:null;
+     const ultimas=[...grupo.nfs.values()].map(n=>{
+       const valorCentavos=unico(n.valorOrigem),freteCentavos=unico(n.freteOrigem),
+         embutidoCentavos=unico(n.embutidoOrigem);
+       return {nota:n.nota,data:n.data,valorCentavos,freteCentavos,embutidoCentavos,
+         indiceCusto:unico(n.indiceOrigem),ocorrencias:n.ocorrencias,
+         conflitoValor:n.valorOrigem.size>1,conflitoFrete:n.freteOrigem.size>1,
+         conflitoEmbutido:n.embutidoOrigem.size>1,conflitoIndice:n.indiceOrigem.size>1,
+         valoresOriginais:[...n.valorOrigem].sort((a,b)=>(a??-Infinity)-(b??-Infinity)),
+         operacional:operacao(n.nota),numeroInvalido:notaInvalida(n.nota)};
+     }).sort((a,b)=>b.data.localeCompare(a.data)||a.nota.localeCompare(b.nota,"pt-BR"));
+     const financeiro={subtotalCentavos:0,notasIncluidas:0,notasComConflito:0,
+       notasOperacionais:0,notasSemValor:0,notasNumeroInvalido:0};
+     for(const n of ultimas){
+       if(n.operacional){financeiro.notasOperacionais++;continue;}
+       if(n.numeroInvalido){financeiro.notasNumeroInvalido++;continue;}
+       if(n.conflitoValor){financeiro.notasComConflito++;continue;}
+       if(n.valorCentavos===null||n.valorCentavos<=0){financeiro.notasSemValor++;continue;}
+       financeiro.subtotalCentavos+=n.valorCentavos;
+       financeiro.notasIncluidas++;
+     }
      resultado.push({cliente:entradaMaior(grupo.nomes),cidade:entradaMaior(grupo.cidades),
        cidadeChave:grupo.cidade,quantidade:grupo.nfs.size,ultimoEnvio:ultimas[0]?.data||"",
        ultimaNF:ultimas[0]?.nota||"",variacoes:grupo.nomes.size,
-       notas:ultimas});
+       notas:ultimas,financeiro});
    }
    resultado.sort((a,b)=>b.quantidade-a.quantidade||b.ultimoEnvio.localeCompare(a.ultimoEnvio)||
      a.cliente.localeCompare(b.cliente,"pt-BR"));
@@ -93,7 +139,7 @@
    return {clientes:filtrado,total:resultado.length,totalNotas:resultado.reduce((s,r)=>s+r.quantidade,0),
      cidades:[...new Set(resultado.map(r=>r.cidadeChave))].sort(),inicio,fim};
  }
- const api=Object.freeze({calcular,normalizar,inicioPeriodo,chaveNota});
+ const api=Object.freeze({calcular,normalizar,inicioPeriodo,chaveNota,centavos,operacao});
  if(typeof module!=="undefined"&&module.exports)module.exports=api;
  if(root)root.PMobileClientesRanking=api;
 })(typeof window!=="undefined"?window:null);
