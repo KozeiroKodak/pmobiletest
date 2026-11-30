@@ -1,0 +1,42 @@
+/* Painel de Clientes — espelho visual dos Valores Totais (cartões e agrupamentos).
+ * Aparência CBA de referência: cartões escuros, bordas douradas, destaque % final.
+ * Os cartões quebram em novas linhas no Android, sem rolagem horizontal obrigatória.
+ */
+#clientes .clientes-vt-painel{margin-top:15px;min-width:0}
+#clientes .clientes-vt-grade{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:14px 0 20px}
+#clientes .clientes-vt-cartao{background:#211c25;color:#eee;border:1px solid #746675;border-radius:13px;
+  padding:16px 13px;min-width:0;min-height:104px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+#clientes .clientes-vt-legenda{font-size:12px;font-weight:500;color:#c7b9bb;line-height:1.4}
+#clientes .clientes-vt-cartao strong{font-size:19px;font-weight:750;color:#f7f2ef;overflow-wrap:anywhere}
+#clientes .clientes-vt-cartao.destaque{border-color:#c7a26e;background:#322735}
+#clientes .clientes-vt-cartao.destaque strong{color:#f0c18d}
+#clientes .clientes-vt-cartao.porcentagem{border-color:#927c64}
+#clientes .clientes-vt-cartao.porcentagem.medio{background:#392d20;border-color:#d3a459}
+#clientes .clientes-vt-cartao.porcentagem.medio strong{color:#f1bf70}
+#clientes .clientes-vt-cartao.porcentagem.alto{background:#392525;border-color:#d88b76}
+#clientes .clientes-vt-cartao.porcentagem.alto strong{color:#f29b8b}
+#clientes .clientes-vt-cartao.porcentagem.baixo strong{color:#9cc5d3}
+#clientes .clientes-vt-resumo{background:#261e2c;border:1px solid #876e76;border-radius:14px;padding:12px 14px}
+#clientes .clientes-vt-resumo .clientes-vt-grade{margin:0}
+#clientes .clientes-vt-legenda-secao{font-size:12px;letter-spacing:.14em;font-weight:750;color:#dfb58b;margin:22px 0 12px}
+#clientes .clientes-vt-botoes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:0 0 18px}
+#clientes .clientes-vt-botoes button{min-height:45px;padding:10px;background:#27212c;color:#ddd;border:1px solid #7e6d74;
+  border-radius:9px;font-weight:650;cursor:pointer}
+#clientes .clientes-vt-botoes button.ativo{background:#f1ebec;color:#29232a;border-color:#fff}
+#clientes .clientes-vt-conteudo>h4{font-size:18px;font-weight:750;margin:8px 0 14px;color:#f1eded}
+#clientes .clientes-vt-periodo{background:linear-gradient(110deg,#241d2a,#342a37);border:1px solid #78697c;
+  border-radius:14px;margin:10px 0;padding:15px 16px;color:#f5eff1}
+#clientes .clientes-vt-periodo[open]{border-color:#d3ae7f;box-shadow:0 0 0 1px rgba(210,171,115,.22)}
+#clientes .clientes-vt-periodo>summary{font-size:14px;font-weight:750;cursor:pointer;min-height:32px;
+  display:list-item;line-height:1.55}
+#clientes .clientes-vt-periodo .clientes-vt-grade{margin-top:16px;margin-bottom:8px}
+#clientes .clientes-vt-aviso{font-size:12px;line-height:1.5;color:#bdb0c2;margin:13px 0 0}
+@media(max-width:1220px){#clientes .clientes-vt-grade{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){#clientes .clientes-vt-grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#clientes .clientes-vt-cartao{padding:12px 10px;min-height:92px}
+#clientes .clientes-vt-cartao strong{font-size:16px}
+#clientes .clientes-vt-periodo{padding:12px}
+#clientes .clientes-vt-resumo{padding:9px}
+#clientes .clientes-vt-botoes{gap:5px}
+#clientes .clientes-vt-botoes button{padding:8px 3px;font-size:12px}}
+@media(max-width:330px){#clientes .clientes-vt-grade{grid-template-columns:1fr}}
