@@ -785,7 +785,7 @@
 #contagemManual .registro-contagem-resumo::-webkit-details-marker { display: none; }
 #contagemManual .registro-contagem-resumo::marker { content: ""; }
 #contagemManual .registro-contagem-resumo:focus-visible {
-    outline: 2px solid #55d6e4;
+    outline: 2px solid var(--pm-acento,#55d6e4);
     outline-offset: 4px;
     border-radius: 6px;
 }
@@ -799,7 +799,7 @@
     right: 0;
     font-size: 22px;
     line-height: 1;
-    color: #75dbe7;
+    color: var(--pm-acento,#75dbe7);
     transition: transform .18s ease;
 }
 #contagemManual details.registro-contagem-manual[open] .registro-contagem-indicador {
@@ -823,9 +823,9 @@
     justify-content: center;
     padding: 12px 14px;
     min-height: 46px;
-    border: 1px solid #61d6e3;
+    border: 1px solid var(--pm-acento,#61d6e3);
     border-radius: 11px;
-    background: #50d5e2;
+    background: var(--pm-acento,#50d5e2);
     color: #09252a;
     font-size: 13px;
     font-weight: 700;
@@ -833,7 +833,7 @@
 }
 #contagemManual .botao-editar-contagem-manual:focus-visible,
 #contagemManual .botao-cancelar-edicao-contagem:focus-visible {
-    outline: 2px solid #55d6e4;
+    outline: 2px solid var(--pm-acento,#55d6e4);
     outline-offset: 2px;
 }
 #contagemManual .registro-contagem-acoes p.registro-contagem-bloqueado {
