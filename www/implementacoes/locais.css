@@ -827,9 +827,9 @@
 
 #locais .painel-locais {
   max-width: 1180px;
-  border: 1px solid var(--borda, var(--borda,#29434b));
+  border: 1px solid var(--borda,#29434b);
   border-radius: 16px;
-  background: var(--fundo-painel,var(--fundo-painel,#14252b));
+  background: var(--fundo-painel,#14252b);
   overflow: hidden;
 }
 #locais .abas-locais {
@@ -838,7 +838,7 @@
   gap: 8px;
   margin: 0;
   padding: 12px 12px 0;
-  border-bottom: 1px solid var(--borda,var(--borda,#29434b));
+  border-bottom: 1px solid var(--borda,#29434b);
   background: var(--fundo-painel,#14252b);
   overflow-x: visible;
 }
