@@ -1,0 +1,20 @@
+/* Validação das 3 skins em Chrome, carregando todos os CSS do PMobile. */
+const fs=require("node:fs"),path=require("node:path");
+const root=path.resolve(__dirname,".."),index=fs.readFileSync(path.join(root,"index.html"),"utf8");
+const links=Array.from(index.matchAll(/<link[^>]+rel="stylesheet"[^>]+>/g),x=>x[0]);
+if(links.length<34||!index.includes("tema-cobertura-global.css"))throw Error("CSS incompletos");
+const markup="<section id=\"configuracoes\"><div class=\"configuracoes-hub\"><div class=\"configuracoes-grade\"><button class=\"configuracoes-card\"><span class=\"configuracoes-icone\">⚙️</span>Configurações</button></div><div class=\"configuracoes-linhas\">Conta</div></div></section><section id=\"dadosLocais\"><div class=\"configuracoes-grade\"><button class=\"configuracoes-card\"><span class=\"configuracoes-icone\">📦</span>Dados locais</button></div><div class=\"contagem\">Conferência</div></section><section id=\"contagemManual\"><div class=\"contagem\">Contagem manual</div></section><section id=\"locais\"><details class=\"locais-cartao\" open><summary>Locais</summary></details><span class=\"local-alterado-status pendente\">Pendente</span><span class=\"local-alterado-status confirmado\">Confirmado</span></section><section id=\"valoresTotal\"><div class=\"valores-painel\"><div class=\"valores-kpi\">R$ 100</div></div></section><section id=\"clientes\"><div class=\"clientes-vt-cartao\">R$ 100</div></section><dialog open id=\"pmPerfilFotoDialog\">Perfil</dialog><pre id=\"qa-status\" data-qa-fail=\"pending\"></pre>";
+const checks="(function(){\nvar el=document.createElement(\"div\");el.style.background=\"var(--fundo-painel)\";document.body.append(el);\nvar panel=getComputedStyle(el).backgroundColor;el.style.background=\"var(--fundo-ativo)\";\nvar active=getComputedStyle(el).backgroundColor;\nvar selectors=[\n[\"Configurações cartão\",\"#configuracoes .configuracoes-card\",panel],\n[\"Configurações ícone\",\"#configuracoes .configuracoes-icone\",active],\n[\"Configurações linhas\",\"#configuracoes .configuracoes-linhas\",panel],\n[\"Dados locais cartão\",\"#dadosLocais .configuracoes-card\",panel],\n[\"Dados locais ícone\",\"#dadosLocais .configuracoes-icone\",active],\n[\"Dados locais conferência\",\"#dadosLocais .contagem\",panel],\n[\"Contagem manual\",\"#contagemManual .contagem\",panel],\n[\"Locais\",\"#locais .locais-cartao\",panel],\n[\"Valores Totais\",\"#valoresTotal .valores-kpi\",panel],\n[\"Clientes\",\"#clientes .clientes-vt-cartao\",panel],\n[\"Perfil\",\"#pmPerfilFotoDialog\",panel]\n];\nvar tema=document.documentElement.dataset.pmTema;\nvar result=selectors.map(function(s){var x=document.querySelector(s[1]);var got=x&&getComputedStyle(x).backgroundColor;return {name:s[0],got:got,expect:s[2],error:!x?\"Faltou seletor\":tema!==\"cba\"&&got!==s[2]?\"Cor fora da skin\":null}});\nvar pending=getComputedStyle(document.querySelector(\"#locais .pendente\")).backgroundColor;\nvar confirmed=getComputedStyle(document.querySelector(\"#locais .confirmado\")).backgroundColor;\nif(pending===confirmed)result.push({error:\"Status pendente/confirmado perderam distinção\"});\ndocument.querySelector(\"#qa-status\").dataset.qaFail=String(result.filter(function(x){return x.error}).length);\ndocument.querySelector(\"#qa-status\").textContent=JSON.stringify({tema:tema,panel:panel,active:active,result:result},null,2);\n})();";
+const dir=path.join(root,"tests","fixtures");fs.mkdirSync(dir,{recursive:true});
+for(const theme of ["mono","cyan","cba"]){
+ const tags=links.map(function(input){
+  let t=input.replace('href="','href="../../').replace(' disabled','');
+  if(t.includes('id="pmobileSkinCyan"')&&theme==="mono"||t.includes('id="pmobileSkinCba"')&&theme!=="cba")
+   t=t.replace(/>$/," disabled>");
+  return t;
+ }).join("\n");
+ const html='<!doctype html><html lang="pt-BR" data-pm-tema="'+theme+'"><head><meta charset="utf-8">'+
+ '<meta name="viewport" content="width=device-width,initial-scale=1">'+tags+'</head><body>'+
+ markup+'<script>'+checks+'</script></body></html>';
+ const out=path.join(dir,"skin-global-"+theme+".html");fs.writeFileSync(out,html);console.log(out);
+}
