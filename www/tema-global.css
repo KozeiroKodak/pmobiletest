@@ -1,0 +1,47 @@
+/* PMobile: skin global administrativa, sem alterar a logomarca CBA.
+ * Este arquivo fica imediatamente ANTES de cba-theme.css, preservando a composição original.
+ */
+#pmTemaGlobalPainel{margin-top:18px;border:1px solid var(--borda-clara,#555);
+ border-radius:14px;padding:16px;background:var(--fundo-painel,#202020)}
+#pmTemaGlobalPainel h3{font-size:18px;margin:0 0 8px}
+#pmTemaGlobalPainel p{color:var(--texto-secundario,#bbb);line-height:1.5;font-size:13px}
+#pmTemaGlobalPainel .pm-tema-escolhas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+#pmTemaGlobalPainel .pm-tema-opcao{cursor:pointer;min-width:0;display:flex;align-items:center;
+ gap:9px;padding:13px 10px;border-radius:11px;border:1px solid var(--borda-clara,#666);
+ background:var(--fundo-hover,#2a2a2a);color:var(--texto,#eee);font-weight:650;font-size:13px}
+#pmTemaGlobalPainel .pm-tema-opcao:has(input:checked){outline:2px solid var(--pm-acento,#dedede);outline-offset:1px}
+#pmTemaGlobalPainel .pm-tema-opcao input{flex:0 0 auto;accent-color:var(--pm-acento,#d7d7d7);width:17px;height:17px;margin:0}
+#pmTemaGlobalPainel .pm-tema-amostra{flex:0 0 auto;width:20px;height:20px;border:1px solid #888;border-radius:5px}
+#pmTemaGlobalPainel .pm-tema-amostra.mono{background:linear-gradient(135deg,#111 0 50%,#ccc 50% 100%)}
+#pmTemaGlobalPainel .pm-tema-amostra.cyan{background:linear-gradient(135deg,#14252b 0 50%,#57dceb 50% 100%)}
+#pmTemaGlobalPainel .pm-tema-amostra.cba{background:linear-gradient(135deg,#140e1f 0 50%,#e8c47c 50% 100%)}
+#pmTemaGlobalPainel .pm-tema-salvar{border:1px solid var(--borda-clara,#777);border-radius:10px;
+ padding:12px 16px;background:var(--fundo-ativo,#383838);color:var(--texto,#eee);
+ cursor:pointer;min-height:44px}
+#pmTemaGlobalPainel .pm-tema-salvar:disabled{opacity:.4;cursor:not-allowed}
+#pmTemaGlobalPainel .pm-tema-salvar:focus-visible{outline:2px solid var(--pm-acento,#ddd);outline-offset:3px}
+#pmTemaGlobalPainel #pmTemaGlobalStatus.erro{color:#f09898}
+/* Módulos financeiros recém-criados: cartões antes eram sempre roxo/dourado. */
+html[data-pm-tema="mono"] #clientes .clientes-vt-resumo,
+html[data-pm-tema="mono"] #clientes .clientes-vt-periodo,
+html[data-pm-tema="mono"] #clientes .clientes-vt-cartao{background:var(--fundo-painel,#191919);border-color:var(--borda-clara,#555);color:var(--texto,#eee)}
+html[data-pm-tema="cyan"] #clientes .clientes-vt-resumo,
+html[data-pm-tema="cyan"] #clientes .clientes-vt-periodo,
+html[data-pm-tema="cyan"] #clientes .clientes-vt-cartao{background:var(--fundo-painel,#14252b);border-color:var(--borda-clara,#39606a);color:var(--texto,#eee)}
+html[data-pm-tema="mono"] #clientes .clientes-vt-cartao.destaque,
+html[data-pm-tema="cyan"] #clientes .clientes-vt-cartao.destaque{background:var(--fundo-ativo,#2c2c2c);border-color:var(--pm-acento,#ddd)}
+html[data-pm-tema="mono"] #clientes .clientes-vt-cartao.destaque strong,
+html[data-pm-tema="cyan"] #clientes .clientes-vt-cartao.destaque strong,
+html[data-pm-tema="mono"] #clientes .clientes-vt-legenda-secao,
+html[data-pm-tema="cyan"] #clientes .clientes-vt-legenda-secao{color:var(--pm-acento,#ddd)}
+html[data-pm-tema="mono"] #clientes .clientes-vt-botoes button,
+html[data-pm-tema="cyan"] #clientes .clientes-vt-botoes button{background:var(--fundo-ativo,#333);border-color:var(--borda-clara,#666);color:var(--texto,#eee)}
+html[data-pm-tema="mono"] #clientes .clientes-vt-botoes button.ativo,
+html[data-pm-tema="cyan"] #clientes .clientes-vt-botoes button.ativo{background:var(--pm-acento,#ddd);color:var(--fundo,#111)}
+html[data-pm-tema="mono"] #clientes .clientes-vt-conteudo>h4,
+html[data-pm-tema="cyan"] #clientes .clientes-vt-conteudo>h4{color:var(--texto,#eee)}
+html[data-pm-tema="mono"] #clientes .clientes-vt-cartao .clientes-vt-legenda,
+html[data-pm-tema="cyan"] #clientes .clientes-vt-cartao .clientes-vt-legenda,
+html[data-pm-tema="mono"] #clientes .clientes-vt-aviso,
+html[data-pm-tema="cyan"] #clientes .clientes-vt-aviso{color:var(--texto-secundario,#bbb)}
+@media(max-width:650px){#pmTemaGlobalPainel .pm-tema-escolhas{grid-template-columns:1fr}}
