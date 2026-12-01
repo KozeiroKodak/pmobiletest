@@ -50,3 +50,9 @@ no manifesto sem primeiro publicar e validar o APK assinado.
 - O pipeline OTA web existente e seus dados/rollback não são modificados.
 - Uma atualização APK só pode ser validada por completo no dispositivo Android
   com a assinatura que estiver de fato instalada; CI verde não substitui esse teste.
+
+## Ícone PMOBILE fixo (versão nativa 1.08 / versionCode 127)
+
+O launcher padrão (ícones normal e redondo) utiliza a arte monocromática preta/prata aprovada, em `android/app/src/main/res/drawable-nodpi/pmobile_launcher_monochrome.webp`. **Não** usa mais a arte CBA DIESEL LOGÍSTICA para o ícone do Android. A logomarca CBA continua disponível apenas dentro do aplicativo, sem modificação das imagens originais. A skin global (Monocromático, Ciano, CBA Original) não altera o ícone do launcher.
+
+**Distribuição:** alterar um recurso nativo Android exige um novo APK; a OTA Web não consegue trocar esse ícone por si só. O build principal `android-main-build.yml` gera a versão 1.08 **não assinada**. No Termux que detém a chave original do PMobile, executar `bash scripts/publicar-ota-apk-termux.sh ID_DO_WORKFLOW` após o build estar aprovado. Essa rotina assina, valida e publica `pmobile-native-127`, atualizando o manifesto nativo somente depois da release existir. Não criar nova chave e não desinstalar a versão existente.
