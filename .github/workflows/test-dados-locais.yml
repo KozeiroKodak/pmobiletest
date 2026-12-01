@@ -32,6 +32,9 @@ on:
       - 'tema-cobertura-global.css'
       - 'monochrome.css'
       - 'tests/fixtures/dados-locais-paridade.html'
+      - 'android/app/src/main/res/**'
+      - 'android/app/build.gradle'
+      - 'tests/android-launcher-icon.test.cjs'
       - '.github/workflows/test-dados-locais.yml'
   pull_request:
     paths:
@@ -64,6 +67,9 @@ on:
       - 'tema-cobertura-global.css'
       - 'monochrome.css'
       - 'tests/fixtures/dados-locais-paridade.html'
+      - 'android/app/src/main/res/**'
+      - 'android/app/build.gradle'
+      - 'tests/android-launcher-icon.test.cjs'
       - '.github/workflows/test-dados-locais.yml'
   workflow_dispatch:
 permissions:

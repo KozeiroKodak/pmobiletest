@@ -54,16 +54,18 @@ jobs:
           JS
       - name: Usar AAPT2 do runner Linux
         run: sed -i '/aapt2FromMavenOverride/d' android/gradle.properties
-      - name: Validar identidade e icone original
+      - name: Validar identidade PMobile e ícone monocromático fixo
         run: |
           set -euo pipefail
+          # O logo CBA permanece na tela interna, mas NÃO é o ícone instalado.
           test -f android/app/src/main/res/drawable-nodpi/pmobile_identity.webp
+          test -f android/app/src/main/res/drawable-nodpi/pmobile_launcher_monochrome.webp
+          test -f android/app/src/main/res/drawable/pmobile_launcher_foreground.xml
           grep -qF 'android:icon="@mipmap/pmobile_launcher"' android/app/src/main/AndroidManifest.xml
           grep -qF 'android:roundIcon="@mipmap/pmobile_launcher_round"' android/app/src/main/AndroidManifest.xml
-          test -f android/app/src/main/res/mipmap-anydpi-v26/pmobile_launcher.xml
-          test -f android/app/src/main/res/mipmap-anydpi-v26/pmobile_launcher_round.xml
-          grep -qF 'background android:drawable="@drawable/pmobile_identity"' android/app/src/main/res/mipmap-anydpi-v26/pmobile_launcher.xml
-          grep -qF 'foreground android:drawable="@android:color/transparent"' android/app/src/main/res/mipmap-anydpi-v26/pmobile_launcher.xml
+          grep -qF 'background android:drawable="@android:color/black"' android/app/src/main/res/mipmap-anydpi-v26/pmobile_launcher.xml
+          grep -qF 'foreground android:drawable="@drawable/pmobile_launcher_foreground"' android/app/src/main/res/mipmap-anydpi-v26/pmobile_launcher.xml
+          grep -qF 'android:src="@drawable/pmobile_launcher_monochrome"' android/app/src/main/res/mipmap-anydpi/pmobile_launcher.xml
       - name: Testar icone adaptativo
         run: node --test tests/android-launcher-icon.test.cjs
       - name: Compilar APK principal nao assinado
@@ -80,7 +82,7 @@ jobs:
           if metadata.get('applicationId') != 'com.pmobile.app':
               raise SystemExit('Aplicativo diferente de com.pmobile.app.')
           element = metadata['elements'][0]
-          if element.get('versionCode', 0) < 126:
+          if element.get('versionCode', 0) < 127:
               raise SystemExit('VersionCode insuficiente.')
           apk = folder / element['outputFile']
           if not apk.is_file() or apk.stat().st_size == 0:
