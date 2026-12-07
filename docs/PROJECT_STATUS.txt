@@ -1,0 +1,300 @@
+PMOBILE — REGISTRO MESTRE VIVO / CONTINUIDADE SEM DEPENDÊNCIA DOS CHATS
+Auditoria integral consolidada: 07/12/2026
+Responsável: ChatGPT
+Fontes reconciliadas: histórico/ramificações de chats PMobile, GitHub KozeiroKodak/pmobiletest, KozeiroKodak/pmobile-bridge e Supabase de produção.
+Política: este arquivo registra o estado corrente, decisões permanentes e histórico necessário para continuar o PMobile mesmo se chats antigos forem excluídos. Atualizar após mudanças relevantes. Não substituir evidência histórica dos commits/PRs/OTA.
+
+======================================================================
+1. IDENTIDADE E ESCOPO
+======================================================================
+- PMobile é o projeto principal; historicamente usado no computador via MAIN/web e no Android via APK.
+- PMColetas/PMEntregas e PMRomaneios surgiram como versões especializadas/fracionadas; funcionalidades melhores podem ser incorporadas ao PMobile sem destruir comportamento aprovado.
+- Repositório principal confirmado: KozeiroKodak/pmobiletest, branch main.
+- Repositório auxiliar confirmado: KozeiroKodak/pmobile-bridge, branch main.
+- Supabase de produção confirmado: rxyvllbebtgbfbqoimwe, região us-east-1, ACTIVE_HEALTHY em 07/12/2026.
+- Prioridade histórica: funcionalidade antes de estética; testar cada etapa; preservar dados e funções aprovadas.
+- Alterações devem atingir o aplicativo principal, não apenas um APK/app de teste.
+- Preservar OTA existente e preferir OTA para HTML/CSS/JS; recursos Android nativos exigem APK.
+- Não alterar partes aprovadas sem necessidade.
+- A planilha empresarial continua obrigatoriamente no Excel instalado no PC da empresa. Não instalar software nem depender de permissões extras da TI.
+- Microsoft Graph/OneDrive é integração opcional; não transformar isso em requisito para a planilha funcionar.
+- Dados de produção não devem ser apagados/recriados para implementar melhorias.
+
+======================================================================
+2. ESTADO ATUAL DO GITHUB
+======================================================================
+- Último commit observado em main: ed718f8b1c0b8256981617a37786e10e5619b602, 01/12/2026.
+- Esse commit fixa o ícone monocromático aprovado no APK principal 1.08 e inclui regressão/CI específica.
+- Última OTA web observada: 0.0.445, commit 005bbfc8cd4c59f9ec4d6363d5c6e5a08a8ebd33, 30/11/2026.
+- Correção de layout da tela Início em todas as skins: 756f88df..., seguida da OTA 0.0.445.
+- Correção global de temas em módulos CSS: 3d478c9f..., seguida da OTA 0.0.444.
+- Skin global ADMIN, monocromática como padrão: 5308cafc..., seguida da OTA 0.0.443.
+- Clientes financeiro equivalente à tela Valores Totais: 8a82e6fb..., seguida da OTA 0.0.442.
+- Clientes com detalhamento financeiro de NFs: ab9dfbb4..., seguida da OTA 0.0.441.
+- Ranking de NFs/último envio: 2a772dac..., seguida da OTA 0.0.440.
+- Auditoria administrativa de nomes/NFs de clientes: f53c5f8c..., seguida pela evolução até OTA 0.0.439.
+- PR #47 continua OPEN na auditoria atual; é auditoria antiga de importação/offline/pipeline OTA e não deve ser mesclada automaticamente sem reconciliar com main atual.
+- PRs #50–#57 e muitas posteriores foram integradas historicamente; preservar a arquitetura modular resultante.
+
+======================================================================
+3. IDENTIDADE VISUAL
+======================================================================
+Identidade corporativa histórica:
+- CBA DIESEL LOGÍSTICA.
+- Houve identidade roxo escuro/dourado/prateado com caminhão estilizado.
+- Em fase posterior, usuário pediu ícone exclusivamente PMOBILE e monocromático, independente do tema.
+- Estado atual confirmado por commit ed718f8: ícone monocromático PMOBILE fixo no APK principal 1.08.
+- Não reintroduzir ícone esportivo/aleatório ou alterar identidade sem autorização.
+
+Temas/skins:
+- Existiu Ciano Industrial #57DCEB.
+- Configurações adotou modelo em grade de módulos.
+- Evolução posterior criou três skins globais com controle ADMIN.
+- Monocromático é o padrão global aprovado.
+- Tema deve ser aplicado globalmente a TODOS os módulos/CSS, não apenas tela principal.
+- Cores de estado/semânticas podem permanecer específicas quando necessárias.
+- Correção global auditou aproximadamente 35 folhas CSS.
+- A tela Início quebrou após uma aplicação global de tema e foi corrigida via OTA 0.0.445.
+- Regra: mudanças de skin não podem quebrar geometria, navegação ou identidade CBA/PMobile.
+
+======================================================================
+4. TELA INICIAL / LOGIN
+======================================================================
+- Fluxo solicitado: sempre abrir tela inicial com foto/nome e botão "Iniciar".
+- Materiais históricos mostram login/início com CBA DIESEL LOGÍSTICA, "Manter login", "Trocar usuário" e contexto de estoque CBA Diesel RS.
+- Preservar autenticação e níveis existentes.
+- Não confundir identidade visual da empresa com o ícone monocromático PMOBILE do launcher.
+- Layout de boas-vindas deve permanecer vertical/estável em todas as skins; correção já publicada em 0.0.445.
+
+======================================================================
+5. ESTOQUE, DOGO E DADOS LOCAIS
+======================================================================
+Fundação histórica:
+- PMobile nasceu como inventário/conferência de estoque da CBA Diesel RS.
+- Supabase é fonte central; IndexedDB/offline foi usado para continuidade.
+- Importação Excel DOGo.
+- Pesquisa por código, descrição e referência.
+- Conferência: estoque esperado, físico e diferença.
+- Histórico e divergências FALTANTE/SOBRA.
+- Limpeza/importação deve preservar conferências quando especificado.
+
+Dados locais:
+- PR #50 criou hub Dados locais independente e aditivo.
+- Tabelas atuais confirmadas no Supabase:
+  public.pmobile_local_materiais
+  public.pmobile_local_conferencias
+- Funções: Pesquisa local, Estoque manual, Reservas locais, Conferências locais, Comparar/verificar, Divergências locais, Locais do estoque local, Importar catálogo Dogo.
+- Importação cadastral cumulativa não deve sobrescrever quantidade/reservas/locais manuais.
+- Comparação com Dogo cobre quantidade, reservas e locais.
+- PR #55 dividiu Dados locais em oito módulos independentes.
+- PR #56 estabilizou concorrência/consultas Supabase.
+- PR #57 criou contratos explícitos e tolerância a módulo ausente/inválido, mantendo PMobile/Dogo funcionando.
+- Preservar isolamento entre catálogo local e dados Dogo.
+- Não fazer DELETE destrutivo em public.materiais para importar planilha; staging/transação é a direção segura histórica.
+
+======================================================================
+6. SUPABASE — ESTADO AUDITADO
+======================================================================
+Projeto: rxyvllbebtgbfbqoimwe.
+Tabelas public confirmadas em 07/12/2026, todas reportadas com RLS=true:
+conferencias
+contagens_manuais
+contagens_manuais_sync_meta
+materiais
+materiais_importacao_temporaria
+materiais_sync_meta
+nf_importacao_linhas
+nf_importacoes
+pmobile_arquivos_teste
+pmobile_clientes_decisoes
+pmobile_cotacoes_destinos
+pmobile_cotacoes_importacoes
+pmobile_fotos_perfil
+pmobile_fundos_perfil
+pmobile_local_conferencias
+pmobile_local_materiais
+pmobile_rastreio_config
+pmobile_tema_global
+pmobile_valores_total
+rastreio_fontes
+rastreio_historico
+rastreio_importacoes
+rastreios
+rmexpress_entregas
+solicitacoes_cadastro_usuario
+usuarios
+
+Regras:
+- RLS habilitado não prova sozinho que as policies estão corretas; não declarar segurança total sem auditoria de policies/RPCs.
+- Preservar tabelas e dados existentes.
+- Mudanças de schema devem ser aditivas/migradas com rollback e teste.
+- Não expor service_role no cliente.
+- RPCs administrativas devem continuar respeitando ADMIN/NIVEL2 conforme contrato atual.
+- Tema global é armazenado em pmobile_tema_global.
+- Clientes/decisões usam pmobile_clientes_decisoes.
+- Cotações têm tabelas separadas pmobile_cotacoes_destinos/importacoes.
+- Importação NF usa nf_importacoes/nf_importacao_linhas.
+- Rastreio usa rastreios, rastreio_historico, rastreio_fontes/importacoes/config.
+
+======================================================================
+7. CLIENTES / NFs / FINANCEIRO
+======================================================================
+Requisitos do usuário:
+- Clientes com nomes parecidos devem ser diferenciados também por cidade.
+- Não fundir automaticamente clientes parecidos sem evidência/decisão administrativa.
+- Exibir NFs para conferência.
+- Criar ranking por quantidade de NFs.
+- Mostrar última movimentação/envio sem chamar indevidamente de "última venda" quando a fonte não prova data fiscal de venda.
+
+Implementado/evoluído:
+- Auditoria administrativa de nomes e NFs.
+- Ranking de NFs por nome/cidade com filtros de período/destino.
+- Últimas NFs e datas de envio.
+- Detalhamento financeiro por NF, com deduplicação monetária e sinalização de conflitos.
+- Depois, o usuário pediu substituir "Ver notas deste cliente" pela mesma visão financeira da tela "Valores Totais".
+- Commit 8a82e6fb implementou seis indicadores e visões Ano/Mês/Transportadora equivalentes a Valores Totais.
+- Regra: não afirmar "faturamento fiscal" quando os dados representam lançamentos/importações e não escrituração fiscal comprovada.
+- Preservar conflitos/reenvios em vez de somar valores duplicados silenciosamente.
+
+======================================================================
+8. COTAÇÕES / TRANSPORTES
+======================================================================
+- Área Transportes agrupa Rastreio e Opções de Cotações.
+- Em Opções de Cotações existe/foi solicitado "Adicionar manualmente".
+- Também foi solicitado "Pesquisar via importação".
+- Cotações possuem área separada no Supabase.
+- Tabelas confirmadas: pmobile_cotacoes_destinos e pmobile_cotacoes_importacoes.
+- Houve divergências de locais/destinos em uso; não normalizar/mesclar sem validar cidade/local.
+- Frete Geral 2 e Valores Total foram incorporados à organização de Configurações/financeiro em fases anteriores.
+
+======================================================================
+9. RASTREIO / ENTREGAS / MOTORISTAS
+======================================================================
+- Rastreio foi centralizado no PMobile; PMColetas deixou de ser a fonte principal desse recurso.
+- PMobile passou a usar pmobile_rastreio_listar_v3 em correção de outubro.
+- Campo "Entregue em" foi corrigido/exibido.
+- Dados de rastreio são preservados no Supabase.
+- Tabelas confirmadas: rastreios, rastreio_historico, rastreio_fontes, rastreio_importacoes, pmobile_rastreio_config.
+- rmexpress_entregas também existe no banco atual.
+- Histórico registrou caso em que motorista não via NF em PMEntregas enquanto PMobile mostrava motorista; não assumir que integração cruzada está resolvida sem teste atual.
+- PMEntregas/PMColetas possui prioridade E > P > R > Normal; isso pertence ao projeto especializado e só deve ser trazido ao PMobile se a integração exigir/for autorizada.
+
+======================================================================
+10. IMPORTAÇÃO NF
+======================================================================
+- PR #49 implementou Importação NF bruta.
+- Armazenamento bruto JSONB/histórico e visualização inicial foram criados sem misturar com inventário.
+- Tabelas atuais: nf_importacoes e nf_importacao_linhas.
+- Schema de Rastreio evoluiu separadamente.
+- Não misturar importação de NF com importação de catálogo/estoque.
+- Preservar histórico de importações e rastreabilidade.
+
+======================================================================
+11. MICROSOFT GRAPH / EXCEL EMPRESARIAL
+======================================================================
+- Configurações recebeu Importador V3 Microsoft Graph.
+- OAuth PKCE foi planejado para OneDrive pessoal/empresarial.
+- Validação Android completa não foi comprovada no histórico recuperado.
+- Restrição permanente do usuário: planilha continua no Excel instalado no PC empresarial.
+- Não instalar programas no PC da empresa.
+- Não depender de permissões adicionais da TI para o fluxo principal.
+- Graph não elimina necessidade de Client ID.
+- Alternativas de sincronização não podem substituir silenciosamente o processo empresarial aprovado.
+
+======================================================================
+12. OTA / ANDROID
+======================================================================
+- OTA do PMobile atualiza camada web HTML/CSS/JS e possui publicação automática, manifesto, SHA-256, staging e recuperação de versão anterior.
+- Recursos Android nativos (launcher/icon, manifest, código nativo) não são corrigidos por OTA web; exigem APK.
+- Histórico de 11/11: minSdk 24, target/compile SDK 36.
+- Houve configuração de preview com applicationId com.pmobile.preview e principal com.pmobile.app.
+- Regra do proprietário: mudanças reais devem chegar ao aplicativo principal; preview/teste não pode ser confundido com produção.
+- Pipeline principal foi posteriormente direcionado para com.pmobile.app preservando assinatura original e elevando versão.
+- APK principal 1.08 é a referência mais recente observada para alteração nativa do ícone.
+- Última OTA web observada: 0.0.445.
+- Em 19/11, OTA web 0.0.430 foi publicada após correção de sincronização; build principal falhou por Maven HTTP 429, sem evidência de erro funcional da correção.
+- Não declarar APK instalado só porque CI/build passou.
+- Manter paridade entre raiz web e fallback Android www.
+- Cache/versionamento dos assets deve ser invalidado quando necessário.
+
+======================================================================
+13. SINCRONIZAÇÃO / OFFLINE
+======================================================================
+- Supabase é fonte central.
+- IndexedDB/offline existe como continuidade, não como fonte soberana paralela.
+- Indicador "Tudo sincronizado" já foi considerado enganoso quando conferências/contagens não estavam verificadas.
+- Correção mudou semântica para "Sem pendências locais" quando apropriado.
+- Não declarar sincronização completa sem confirmar filas/contagens/conferências.
+- Importação destrutiva deve ser evitada; staging + RPC/transação é abordagem histórica.
+- IDs locais inventados não devem substituir IDs oficiais do Supabase.
+- Módulos locais devem tolerar falhas sem derrubar PMobile/Dogo.
+
+======================================================================
+14. CONFIGURAÇÕES / UI
+======================================================================
+- Configurações adotou grade de módulos (modelo 2 aprovado).
+- Histórico incluiu cinco módulos em duas colunas e Conta em largura completa; layout deve continuar responsivo.
+- Ciano Industrial foi aprovado em fase anterior; hoje Monocromático é padrão global, com três skins selecionáveis por ADMIN.
+- Configurações reúne funções administrativas sem espalhar botões soltos.
+- Alterações globais de CSS precisam ser testadas em todas as telas, especialmente 390/430 px e breakpoints menores.
+- Não quebrar componentes nativos já aprovados ao padronizar visual.
+
+======================================================================
+15. ARQUITETURA E MODERNIZAÇÃO
+======================================================================
+- Stack atual/histórica é web + Android/Capacitor e Supabase.
+- Modernização para TypeScript/React/Capacitor foi recomendada como evolução gradual, NÃO como decisão de reescrita já autorizada.
+- Kotlin deve ficar para recursos Android nativos quando necessário.
+- Não reescrever o PMobile inteiro apenas por preferência tecnológica.
+- Modularização de Dados locais já reduziu risco; preservar contratos.
+- pmobile-bridge é repositório auxiliar e deve ser auditado antes de qualquer mudança de integração.
+
+======================================================================
+16. SEGURANÇA / PONTOS CEGOS
+======================================================================
+- Todas as tabelas public consultadas reportam RLS=true, mas policies e funções SECURITY DEFINER ainda precisam auditoria específica antes de afirmar fechamento completo.
+- PR #47 antiga registra que em 20/10 o app ainda dependia de acesso público sem autenticação formal em partes; estado atual evoluiu e não deve ser inferido a partir daquele snapshot.
+- Não mesclar PR #47 automaticamente: ela está muito atrás da main e pode reintroduzir arquitetura antiga.
+- Microsoft Graph PKCE precisa validação real se for retomado.
+- APK principal/assinatura/OTA nativa devem ser verificados no artefato real antes de afirmar instalação/compatibilidade.
+- Mudanças de tema já causaram regressão de layout; toda alteração visual global exige regressão.
+- Clientes: nomes parecidos e valores duplicados/conflitantes exigem tratamento conservador.
+- Financeiro: dados operacionais não equivalem automaticamente a faturamento fiscal.
+- Sincronização: status visual não prova consistência remota.
+- PMobile/PMEntregas/PMRomaneios compartilham domínios, mas não devem ter tabelas/regras alteradas em cascata sem auditoria.
+
+======================================================================
+17. DECISÕES HISTÓRICAS/SUBSTITUÍDAS
+======================================================================
+- Ciano Industrial foi tema aprovado, mas o estado posterior define Monocromático como padrão global; ciano permanece uma skin.
+- Identidade de launcher CBA/caminhão foi substituída posteriormente por ícone PMOBILE monocromático fixo.
+- "Última venda" foi refinado para última data de envio/movimentação quando não existe prova fiscal da venda.
+- "Ver notas deste cliente" foi substituído por informações financeiras equivalentes a Valores Totais.
+- Rastreio saiu do PMColetas e foi centralizado no PMobile.
+- OTA chegou a ficar fora de uma caça BugHunter temporária; isso não significa que OTA esteja desativivada hoje.
+- Preview com.pmobile.preview não é o aplicativo principal; produção é com.pmobile.app.
+- Proposta TypeScript/React é recomendação arquitetural, não migração concluída.
+
+======================================================================
+18. PRÓXIMA RETOMADA SEGURA
+======================================================================
+1. Usar este arquivo + GitHub + Supabase como base, não depender de chats.
+2. Antes de nova implementação, verificar main atual e OTA mais recente.
+3. Auditar PR #47 e provavelmente encerrar/reconciliar, não mesclar às cegas.
+4. Verificar pmobile-bridge quando tarefa envolver Excel/Graph/sincronização.
+5. Para Supabase, preservar dados e RLS; auditar policies/RPCs antes de segurança estrutural.
+6. Manter OTA web para HTML/CSS/JS; APK apenas para mudança nativa.
+7. Retestar visual nas três skins após CSS global.
+8. Retestar Clientes/financeiro com nomes parecidos, cidade, NFs duplicadas/reenvios/conflitos.
+9. Retestar Rastreio/Entregas e visibilidade de NF/motorista entre apps antes de mudanças cruzadas.
+10. Registrar mudanças relevantes neste arquivo e em documentação persistente no Supabase/GitHub.
+
+======================================================================
+19. REGRA DE INDEPENDÊNCIA DOS CHATS
+======================================================================
+A partir desta auditoria, nenhuma decisão essencial do PMobile deve existir apenas em conversa.
+Toda decisão nova que altere arquitetura, banco, autenticação, UI, tema, identidade, clientes, NF, financeiro, cotações, rastreio, sincronização, OTA, Android ou integrações deve ser registrada no GitHub.
+Quando houver estrutura documental persistente no Supabase, registrar também lá sem alterar dados operacionais.
+Chats podem ser usados como interface de trabalho, mas não como única fonte de verdade.
+
+FIM DO REGISTRO MESTRE.
