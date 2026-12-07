@@ -297,4 +297,24 @@ Toda decisão nova que altere arquitetura, banco, autenticação, UI, tema, iden
 Quando houver estrutura documental persistente no Supabase, registrar também lá sem alterar dados operacionais.
 Chats podem ser usados como interface de trabalho, mas não como única fonte de verdade.
 
+
+======================================================================
+20. ATUALIZAÇÃO 07/12/2026 — DIAGNÓSTICO DE LINHA INVÁLIDA NO RASTREIO
+======================================================================
+- Incidente observado no Android: sincronização OneDrive lia 10.048 linhas, mas o Supabase recusava o lote com "Planilha contem identificadores ou linhas invalidos; base preservada.".
+- Diagnóstico confirmado no banco: base anterior com 9.987 rastreios, linha_origem contínua de 14 a 10000, sem NF/cliente/transportadora vazios e sem linha_origem inválida.
+- Causa estrutural: public.pmobile_rastreio_preflight_sincronizacao exige linha_origem válida, Nota Fiscal, cliente e transportadora; a camada web não informava qual linha do lote novo violava essa regra.
+- Correção integrada pelo PR #83.
+- Commit funcional integrado: d5505703cf5d7ff831d1c39f9ea7c55711f8b285.
+- rastreioimportacao.js e www/rastreioimportacao.js agora validam antes da RPC os mesmos identificadores obrigatórios e informam a linha real e o(s) campo(s) inválido(s), incluindo linha repetida.
+- Exemplo do novo diagnóstico: "Linha 10037: Transportadora vazia".
+- A validação limita a quantidade exibida e informa quantas inconsistências adicionais existem; a base anterior continua preservada e nenhuma gravação parcial é permitida.
+- O fluxo de importação manual tolerante não foi alterado.
+- Teste novo: tests/rastreio-sync-diagnostico.test.cjs cobre linha válida, transportadora vazia, NF/cliente vazios, linha repetida e garante diagnóstico antes de pmobile_rastreio_sincronizar_fonte_v2.
+- Preflight oficial da OTA executou node --test tests/*.test.cjs e foi aprovado.
+- OTA web 0.0.446 publicada em 07/12/2026 pelo fluxo oficial.
+- Manifesto: nativeMinVersion 1.05, mandatory=false, pacote 699610 bytes, SHA-256 0edee13940f95a6f1038cb8966fca44f20d03305c02658c52905fabe1b921661.
+- Commit automático do manifesto: 13b0f6dfaba6766d8b2da73e424cfe01e6673abb.
+- Próximo teste físico: abrir Importação de rastreios no Android e acionar "Sincronizar agora". Se ainda houver linha inválida na planilha, a própria tela deve apontar o número exato e o campo faltante; corrigir a planilha e repetir sem limpar a base.
+
 FIM DO REGISTRO MESTRE.
