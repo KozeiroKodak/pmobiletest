@@ -879,6 +879,17 @@ async function sincronizarOneDriveRastreio(forcar = false) {
         const lotePreparado = prepararLinhasRastreioParaEnvio(0, dadosImportacaoRastreio.linhas.length, true);
         const totalAnterior = Number(estadoAnterior?.totalLinhas || 0);
         const totalNovo = lotePreparado.resultado.length;
+        const diagnosticoIdentificadores =
+            diagnosticarIdentificadoresSincronizacaoRastreio(lotePreparado.resultado);
+
+        if (diagnosticoIdentificadores.totalInvalidas > 0) {
+            throw new Error(
+                "Planilha inválida: " +
+                formatarDiagnosticoIdentificadoresRastreio(diagnosticoIdentificadores) +
+                ". Base anterior preservada."
+            );
+        }
+
         if (!totalNovo) {
             throw new Error("A planilha não contém lançamentos válidos. A base anterior foi preservada.");
         }
@@ -1586,6 +1597,59 @@ function prepararLinhasRastreioParaEnvio(inicio = 0, fim = null, coletarAvisos =
 
     return { resultado, erros, totalErros };
 }
+function diagnosticarIdentificadoresSincronizacaoRastreio(linhasPreparadas, limiteDetalhes = 12) {
+    const invalidas = [];
+    const linhasVistas = new Set();
+    const itens = Array.isArray(linhasPreparadas) ? linhasPreparadas : [];
+
+    for (const item of itens) {
+        const linha = Number(item?.linha_origem);
+        const problemas = [];
+
+        if (!Number.isInteger(linha) || linha < 1) {
+            problemas.push("número de linha inválido");
+        } else if (linhasVistas.has(linha)) {
+            problemas.push("linha repetida");
+        } else {
+            linhasVistas.add(linha);
+        }
+
+        if (!String(item?.notas_fiscais ?? "").trim()) problemas.push("Nota Fiscal vazia");
+        if (!String(item?.cliente ?? "").trim()) problemas.push("Cliente vazio");
+        if (!String(item?.transportadora ?? "").trim()) problemas.push("Transportadora vazia");
+
+        if (problemas.length) {
+            invalidas.push({
+                linha: Number.isInteger(linha) && linha >= 1 ? linha : null,
+                problemas
+            });
+        }
+    }
+
+    const detalhes = invalidas.slice(0, Math.max(1, Number(limiteDetalhes) || 12));
+    return {
+        totalInvalidas: invalidas.length,
+        invalidas,
+        detalhes,
+        restantes: Math.max(0, invalidas.length - detalhes.length)
+    };
+}
+
+function formatarDiagnosticoIdentificadoresRastreio(diagnostico) {
+    if (!diagnostico?.totalInvalidas) return "";
+
+    const detalhes = diagnostico.detalhes.map(item => {
+        const rotuloLinha = item.linha == null ? "Linha inválida" : "Linha " + item.linha;
+        return rotuloLinha + ": " + item.problemas.join(", ");
+    });
+
+    if (diagnostico.restantes > 0) {
+        detalhes.push("+" + diagnostico.restantes + " linha(s) inválida(s) adicional(is)");
+    }
+
+    return detalhes.join(" · ");
+}
+
 function renderizarPreviaImportacaoRastreio() {
     const area = document.getElementById("rastreioImportacaoPrevia");
     if (!area || !dadosImportacaoRastreio) return;
