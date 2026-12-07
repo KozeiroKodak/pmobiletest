@@ -1,10 +1,10 @@
 {
-  "webVersion": "0.0.445",
+  "webVersion": "0.0.446",
   "nativeMinVersion": "1.05",
-  "package": "https://github.com/KozeiroKodak/pmobiletest/releases/download/ota-web-0.0.445/pmobile-web-0.0.445.zip",
-  "sha256": "c574b8f228b852eab4109f7dd4d7c48139812126e2b27dbd0e36b1dbc530c0db",
+  "package": "https://github.com/KozeiroKodak/pmobiletest/releases/download/ota-web-0.0.446/pmobile-web-0.0.446.zip",
+  "sha256": "0edee13940f95a6f1038cb8966fca44f20d03305c02658c52905fabe1b921661",
   "mandatory": false,
-  "sizeBytes": 699067,
-  "publishedAt": "2026-11-30T22:16:28.249793+00:00",
-  "releaseNotes": "PMobile — correção emergencial de layout no Início (após OTA 0.0.444).\n- Causa comprovada: cba-theme.css concentrava a regra display:flex/flex-direction:column da identificação; quando Monocromático ou Ciano desabilitavam essa folha, o nome e o selo de sessão ficavam na mesma linha e quebravam o layout.\n- Restauração da estrutura vertical no CSS próprio da tela de boas-vindas (inicio-modelo9.css), independente de qual das três skins está ativa.\n- Nome de usuário longo quebra em linhas separadas; selo de sessão fica abaixo do nome, sem sobreposição; botão Iniciar, manutenção de login e troca de usuário permanecem centralizados.\n- Arquivo www espelhado para Android, query string do CSS alterado para 0.0.445 para impedir uso do cache anterior.\n- Imagem pessoal do usuário, foto de fundo, logo CBA DIESEL LOGÍSTICA e suas cores aprovadas não foram modificadas. Nenhuma lógica de login, Supabase, sincronização, rastreio ou financeiro foi alterada.\n- Regressão automática em Chrome nas skins mono, cyan e cba e larguras 360/390/430 verifica posições e não sobreposição entre nome, selo, botão e controles."
+  "sizeBytes": 699610,
+  "publishedAt": "2026-12-07T16:49:00.457659+00:00",
+  "releaseNotes": "PMobile — diagnóstico exato de linhas inválidas na sincronização OneDrive.\n\n- Antes de chamar o RPC de sincronização, o PMobile valida os mesmos identificadores obrigatórios exigidos pelo Supabase: linha de origem, Nota Fiscal, cliente e transportadora.\n- Quando houver inconsistência, o erro agora informa a linha real da planilha e o campo inválido, por exemplo: \"Linha 10037: Transportadora vazia\".\n- Linhas de origem repetidas também são apontadas antes do envio.\n- O diagnóstico limita a mensagem visível e informa quantas linhas inválidas adicionais existem, evitando travar a interface em arquivos grandes.\n- A base anterior continua preservada; nenhuma linha inválida é gravada parcialmente.\n- O fluxo manual tolerante não foi alterado.\n- Incluído teste de regressão para transportadora vazia, NF/cliente vazios, linha repetida e ordem de validação antes do RPC."
 }
