@@ -317,4 +317,19 @@ Chats podem ser usados como interface de trabalho, mas não como única fonte de
 - Commit automático do manifesto: 13b0f6dfaba6766d8b2da73e424cfe01e6673abb.
 - Próximo teste físico: abrir Importação de rastreios no Android e acionar "Sincronizar agora". Se ainda houver linha inválida na planilha, a própria tela deve apontar o número exato e o campo faltante; corrigir a planilha e repetir sem limpar a base.
 
+======================================================================
+20. ATUALIZAÇÃO 07/12/2026 — DIAGNÓSTICO DE LINHA INVÁLIDA NO RASTREIO
+======================================================================
+- Incidente: sincronização OneDrive leu 10.048 registros e a RPC abortou com mensagem genérica de identificadores/linhas inválidos.
+- Base anterior conferida: 9.987 rastreios, linhas 14–10000, sem NF/cliente/transportadora vazios e sem linha_origem inválida.
+- Causa do diagnóstico ruim: pmobile_rastreio_preflight_sincronizacao usava EXISTS e descartava qual linha/campo falhou.
+- Supabase produção recebeu migration 20261207164922 pmobile_rastreio_diagnosticar_linha_invalida.
+- A validação continua bloqueante e preserva a base; agora informa a primeira linha inválida e os campos: linha_origem, nota_fiscal, cliente e/ou transportadora.
+- linha_origem não numérica também passa a ser diagnosticada, em vez de falhar por cast antes da mensagem útil.
+- Linhas duplicadas passam a informar a linha repetida.
+- Teste controlado validou o diagnóstico: linha 10001 com transportadora vazia foi identificada como "transportadora".
+- Nenhuma regra de integridade foi relaxada e nenhum rastreio foi alterado/apagado.
+- Não requer OTA/APK: a mudança é exclusivamente na RPC do Supabase; a UI já exibe a mensagem retornada pela RPC.
+- SQL de referência atualizado em sql/rastreio_linhas_moveis.sql.
+
 FIM DO REGISTRO MESTRE.
