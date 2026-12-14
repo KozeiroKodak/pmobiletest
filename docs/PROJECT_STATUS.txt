@@ -332,4 +332,6 @@ Chats podem ser usados como interface de trabalho, mas não como única fonte de
 - Não requer OTA/APK: a mudança é exclusivamente na RPC do Supabase; a UI já exibe a mensagem retornada pela RPC.
 - SQL de referência atualizado em sql/rastreio_linhas_moveis.sql.
 
+Governança v1 • Codex PR #86 • base a44b30884761e1063da3b4e87b2235de84b74d4b • AGENTS.md, docs/PIM.md e controle PIM global. Testes sintéticos de conflito, redução, remoção de asserção e alteração comum passaram. Sem alteração de runtime ou OTA. SHA e CI na PR.
+
 FIM DO REGISTRO MESTRE.
