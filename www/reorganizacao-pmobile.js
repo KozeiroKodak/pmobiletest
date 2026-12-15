@@ -35,6 +35,17 @@
      const primeiro=hub.querySelector(".configuracoes-grupo");
      if(primeiro)primeiro.insertAdjacentElement("afterend",grupo);else hub.appendChild(grupo);
    }
+   const ferramentas=$("pmConfigFerramentas")?.querySelector(".configuracoes-grade");
+   if(ferramentas&&!$("pmPecasObsoletas")){
+     const link=document.createElement("a");
+     link.id="pmPecasObsoletas";link.className="configuracoes-card";
+     link.href="pecas-obsoletas.html";
+     const ic=document.createElement("span");ic.className="configuracoes-icone";ic.textContent="📦";ic.setAttribute("aria-hidden","true");
+     const texto=document.createElement("span");texto.className="configuracoes-textos";
+     const nome=document.createElement("strong");nome.textContent="Peças Obsoletas";
+     const sub=document.createElement("small");sub.textContent="Estoque e períodos sem movimentação";
+     texto.append(nome,sub);link.append(ic,texto);ferramentas.append(link);
+   }
    const card=$("menuTransportes");
    const conteudo=$("conteudoPrincipal");
    if(card && conteudo && !$("transportes")){
