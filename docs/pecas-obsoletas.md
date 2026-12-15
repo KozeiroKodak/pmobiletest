@@ -37,3 +37,6 @@ Reserva ChatGPT, base 91fe9e332b5aa2836540aadd39deced6610d6a45. Escopo módulo p
 
 ## Seletor pesquisável
 Reserva ChatGPT, base 9eecb2476d658900992ee607ce517a503ebe6a33. Escopo HTML/CSS/UI de peças, espelhos www, navegação de overlay em script.js se necessária, testes e checkpoint. Preservar filtro e snapshot.
+
+## Correção de geometria do seletor
+Reserva ChatGPT, base 6418a5fab9ba7e0317fd6db6f6d46a5f19eaddfb. CSS local e www, teste de regressão, checkpoint. Dropdown fora do fluxo, alinhamento superior dos filtros.

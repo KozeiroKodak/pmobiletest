@@ -11,3 +11,7 @@ main{width:100%;max-width:1280px}header a{flex:0 0 44px}header>div,nav button>sp
 .po-transfer-filters{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);margin-top:12px}@media(min-width:701px){.po-transfer-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .po-supplier{display:grid;gap:6px;min-width:0;align-content:start}.po-supplier button{text-align:left;overflow-wrap:anywhere;width:100%}#supplierPanel{display:grid;gap:8px;padding:10px;border:1px solid var(--borda);border-radius:12px;background:var(--fundo-painel)}#supplierList{display:grid;gap:4px;max-height:min(260px,35vh);overflow:auto;overscroll-behavior:contain}
+
+/* Dropdown fora do fluxo: abrir não altera a geometria dos filtros. */
+.filters{align-items:start;overflow:visible}.filters>label{align-content:start}.filters>label>input,.filters>label>select,#supplierToggle{height:44px;min-height:44px}.po-supplier{position:relative}.po-supplier #supplierToggle{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#supplierPanel{position:absolute;top:100%;left:0;right:0;z-index:20;margin-top:4px;box-shadow:0 8px 24px #0005}#supplierList{grid-auto-rows:max-content;max-height:min(260px,30vh)}
+@media(min-width:701px){.filters{grid-template-columns:minmax(0,2fr) minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr)}}
