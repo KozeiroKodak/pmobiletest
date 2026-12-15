@@ -340,4 +340,6 @@ Governança v1 • Codex PR #86 • base a44b30884761e1063da3b4e87b2235de84b74d4
 - CI aprovado em 62ec733daa7cfb0d36fe29def37bc2d7007f52fd; detalhes em docs/pecas-obsoletas.md.
 - Pendente: validação funcional Android, revisão independente, registro documental Supabase e OTA oficial. Sem merge, sem alteração de produção.
 
+22. 15/12/2026 — PR #98: seletor pesquisável de fornecedor, base 9eecb247. Preserva filtro e snapshot; pesquisa por código/nome sem acentos, retorno fecha seletor primeiro. ChatGPT; CI, revisão e OTA pendentes.
+
 FIM DO REGISTRO MESTRE.
