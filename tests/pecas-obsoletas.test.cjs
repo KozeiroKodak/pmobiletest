@@ -1,0 +1,23 @@
+const test=require("node:test");
+const assert=require("node:assert/strict");
+const {parse,filter}=require("../pecas-obsoletas.js");
+const headers=["Filial","Codigo","Ref.","Descricao","Marca","Estoque","Dias Parados","CONSUMO ANUAL"];
+const xlsx={utils:{sheet_to_json:s=>s.map(r=>r.slice())}};
+const book=rows=>({Sheets:{"ESTOQUE DETALHADO":[headers,...rows]}});
+test("importa e filtra sem alterar registros",()=>{
+ const rows=parse(book([[171,123,"ABC","Filtro","Marca",5,365,0],[101,123,"ABC","Filtro","Marca",2,20,10]]),xlsx);
+ assert.equal(rows.length,2);
+ assert.equal(filter(rows,{months:12,branch:"171",query:"filtro"}).length,1);
+ assert.equal(filter(rows,{months:0}).length,2);
+ assert.equal(rows.length,2);
+});
+test("rejeita planilha e linhas inválidas",()=>{
+ assert.throws(()=>parse({Sheets:{}},xlsx),/Aba/);
+ assert.throws(()=>parse(book([[171,123,"","","",5,-1,0]]),xlsx),/Linha 2/);
+ assert.throws(()=>parse(book([]),xlsx),/sem registros/);
+ assert.throws(()=>filter([],{months:-1}),/Período/);
+});
+test("paridade web e fallback Android",()=>{
+ const fs=require("node:fs"),path=require("node:path");
+ assert.equal(fs.readFileSync(path.join(__dirname,"../pecas-obsoletas.js"),"utf8"),fs.readFileSync(path.join(__dirname,"../www/pecas-obsoletas.js"),"utf8"));
+});
