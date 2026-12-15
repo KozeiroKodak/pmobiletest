@@ -31,6 +31,15 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+      - name: Cache Gradle dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('android/**/*.gradle*', 'android/gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: |
+            gradle-${{ runner.os }}-
       - name: Instalar dependencias
         run: npm ci --no-audit --no-fund
       - name: Sincronizar conteudo Android
@@ -68,9 +77,31 @@ jobs:
           grep -qF 'android:src="@drawable/pmobile_launcher_monochrome"' android/app/src/main/res/mipmap-anydpi/pmobile_launcher.xml
       - name: Testar icone adaptativo
         run: node --test tests/android-launcher-icon.test.cjs
-      - name: Compilar APK principal nao assinado
+      - name: Compilar APK principal não assinado (com retry/backoff para Maven 429)
         working-directory: android
-        run: ./gradlew --no-daemon :app:testDebugUnitTest :app:assembleRelease
+        env:
+          GRADLE_OPTS: "-Dorg.gradle.internal.http.connectionTimeout=120000 -Dorg.gradle.internal.http.socketTimeout=120000"
+        run: |
+          set -euo pipefail
+          max_attempts=3
+          base_delay=30
+          attempt=1
+          while true; do
+            echo "Tentativa $attempt de $max_attempts: Compilando APK principal..."
+            if ./gradlew --no-daemon :app:testDebugUnitTest :app:assembleRelease; then
+              echo "Build bem-sucedido na tentativa $attempt"
+              break
+            fi
+            exit_code=$?
+            if [ $attempt -eq $max_attempts ]; then
+              echo "Todas as $max_attempts tentativas falharam. Último código de saída: $exit_code"
+              exit $exit_code
+            fi
+            delay=$((base_delay * 2 ** (attempt - 1)))
+            echo "Falha na tentativa $attempt (código $exit_code). Aguardando ${delay}s antes de retry..."
+            sleep $delay
+            attempt=$((attempt + 1))
+          done
       - name: Validar identidade do APK principal
         run: |
           set -euo pipefail
