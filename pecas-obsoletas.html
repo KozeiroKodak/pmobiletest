@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Peças Obsoletas</title><link rel="stylesheet" href="pecas-obsoletas.css"></head>
+<body><main><header><a href="index.html" aria-label="Voltar ao PMobile">‹</a><h1>Peças Obsoletas</h1></header>
+<p id="source">Nenhuma planilha importada nesta sessão.</p>
+<section><label>Importar estoque XLSX <input id="file" type="file" accept=".xlsx"></label><p id="status" role="status"></p></section>
+<section><small>Registros no período selecionado</small><output id="count">0</output><small id="unique"></small></section>
+<section class="filters"><label>Pesquisa<input id="query" type="search" placeholder="Código, referência ou descrição"></label><label>Filial<select id="branch"><option value="">Todas as filiais</option></select></label><label>Período<select id="period"><option value="0">Todos os períodos</option></select></label></section>
+<nav id="views"><button data-view="stock">Estoque obsoleto</button><button data-view="transfer">Oportunidades de transferência</button><button data-view="turnover">Análise de giro</button><button data-view="report">Relatórios</button></nav>
+<section><h2 id="heading">Estoque obsoleto</h2><p id="summary"></p><div id="results"></div><button id="more" hidden>Mostrar mais</button></section></main>
+<script src="xlsx.full.min.js"></script><script src="pecas-obsoletas.js"></script><script src="pecas-obsoletas-ui.js"></script></body></html>
