@@ -34,3 +34,6 @@ Reserva ChatGPT, base 1f7214d7a1123688fdfe57804cc4c7ccc6f213ff. Escopo módulo p
 
 ## Filtro fornecedor
 Reserva ChatGPT, base 91fe9e332b5aa2836540aadd39deced6610d6a45. Escopo módulo peças HTML/JS, espelhos e testes. Coluna Fornecedor confirmada na planilha original; snapshots antigos exigem reimportação para preencher fornecedor.
+
+## Seletor pesquisável
+Reserva ChatGPT, base 9eecb2476d658900992ee607ce517a503ebe6a33. Escopo HTML/CSS/UI de peças, espelhos www, navegação de overlay em script.js se necessária, testes e checkpoint. Preservar filtro e snapshot.
