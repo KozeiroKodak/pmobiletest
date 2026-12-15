@@ -20,3 +20,6 @@ Estado: implementação em draft PR #88; PIM global e validação de dados locai
 - b774966: referência extraída de ESTOQUE RESUMO.
 - 0449f93: opção Data inválida aprovada pelo usuário; limite provisório de 100 anos, observação de idade aproximada calculada, sem alterar a planilha. PIM aprovado; segundo gate pendente na consulta.
 - Validação física Android e revisão independente continuam pendentes.
+
+## Reserva visual — ChatGPT
+Base 27f0d7a8495e362b24b09b4b91654e1516f179fe. Escopo: pecas-obsoletas.html/css/ui.js e espelhos www, testes visuais. Sem alterar núcleo, dados, autenticação ou CSS global. Usuário confirmou funcionamento Android da PR88 e aprovou integração visual.
