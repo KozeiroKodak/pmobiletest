@@ -1,6 +1,10 @@
 (function(){
 "use strict";
 const $=id=>document.getElementById(id);
+function autorizado(){try{return parent!==window&&parent.location.origin===location.origin&&parent.usuarioPmobileAtual?.nivel==="ADMIN"&&!!parent.credencialPmobileAtual;}catch(_){return false;}}
+if(!autorizado()){document.body.replaceChildren(document.createTextNode("Acesso restrito. Abra pelo PMobile autenticado."));return;}
+document.querySelector("header a").addEventListener("click",e=>{e.preventDefault();parent.postMessage("pmobile:pecas-fechar",location.origin);});
+const guard=setInterval(()=>{if(!autorizado()){clearInterval(guard);document.body.replaceChildren(document.createTextNode("Sessão encerrada."));}},500);
 try{const skin=localStorage.getItem("pmobile.skin-global-confirmada.v1");document.documentElement.dataset.pmTema=["mono","cyan","cba"].includes(skin)?skin:"mono";}catch(_){document.documentElement.dataset.pmTema="mono";}
 let rows=[],view="stock",limit=100,sequence=0;
 const db=new Promise((resolve,reject)=>{const req=indexedDB.open("pmobile-pecas-obsoletas",1);req.onupgradeneeded=()=>req.result.createObjectStore("snapshot");req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});
