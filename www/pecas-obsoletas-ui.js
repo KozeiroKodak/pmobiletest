@@ -13,7 +13,7 @@ function install(next,name){const options=Array.from(new Set(next.map(r=>r.branc
 const names={stock:"Estoque obsoleto",transfer:"Oportunidades de transferência",turnover:"Análise de giro",report:"Relatórios"};
 for(let m=1;m<=120;m++){const o=document.createElement("option");o.value=String(m);o.textContent=m%12===0?(m/12)+(m===12?" ano":" anos"):m+(m===1?" mês":" meses");$("period").append(o);}
 function render(){
- const selected=PMobilePecasObsoletas.filter(rows,{months:Number($("period").value),branch:$("branch").value,query:$("query").value});
+ const selected=PMobilePecasObsoletas.filter(rows,{months:Number($("period").value),branch:$("branch").value,query:$("query").value,referenceDate:($("source").textContent.match(/Referência: (\d{2}\/\d{2}\/\d{4})/)||[])[1]||""});
  $("count").textContent=selected.length.toLocaleString("pt-BR");$("unique").textContent=new Set(selected.map(r=>r.code)).size+" códigos distintos";
  $("heading").textContent=names[view];$("results").replaceChildren();
  let items=selected.map(r=>[r.code+" — "+r.description,"Filial "+r.branch+" | Ref. "+r.reference+" | Estoque "+r.stock+" | "+r.days+" dias parados | Consumo anual "+r.annual]);

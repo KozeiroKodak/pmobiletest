@@ -19,10 +19,12 @@ function parse(workbook,XLSX){
  if(!result.length) throw new Error("Planilha sem registros");
  return result;
 }
-function filter(rows,{months=0,branch="",query=""}={}){
+function filter(rows,{months=0,branch="",query="",referenceDate=""}={}){
  if(!Number.isInteger(months)||months<0) throw new Error("Período inválido");
+ let threshold=Math.round(months*365.2425/12);
+ if(referenceDate){const m=/^(\d{2})\/(\d{2})\/(\d{4})$/.exec(referenceDate);if(m){const day=+m[1],month=+m[2]-1,year=+m[3];const end=new Date(Date.UTC(year,month,day));if(end.getUTCDate()===day&&end.getUTCMonth()===month){const start=new Date(Date.UTC(year,month-months,1));start.setUTCDate(Math.min(day,new Date(Date.UTC(start.getUTCFullYear(),start.getUTCMonth()+1,0)).getUTCDate()));threshold=(end-start)/86400000;}}}
  const q=String(query).trim().toLocaleLowerCase("pt-BR");
- return rows.filter(r=>(!branch||r.branch===branch)&&r.days>=months*30&&(!q||[r.code,r.reference,r.description].some(v=>v.toLocaleLowerCase("pt-BR").includes(q))));
+ return rows.filter(r=>(!branch||r.branch===branch)&&r.days>=threshold&&(!q||[r.code,r.reference,r.description].some(v=>v.toLocaleLowerCase("pt-BR").includes(q))));
 }
 const api=Object.freeze({parse,filter});
 if(typeof module==="object"&&module.exports) module.exports=api;
