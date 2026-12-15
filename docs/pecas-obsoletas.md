@@ -31,3 +31,6 @@ Escopo adicional autorizado: responsividade CSS isolada, breakpoints 360/380/480
 
 ## Transferências por filial
 Reserva ChatGPT, base 1f7214d7a1123688fdfe57804cc4c7ccc6f213ff. Escopo módulo peças HTML/CSS/JS, espelhos e testes. Origem/destino independentes, cobertura indicativa, sem movimentação automática.
+
+## Filtro fornecedor
+Reserva ChatGPT, base 91fe9e332b5aa2836540aadd39deced6610d6a45. Escopo módulo peças HTML/JS, espelhos e testes. Coluna Fornecedor confirmada na planilha original; snapshots antigos exigem reimportação para preencher fornecedor.
