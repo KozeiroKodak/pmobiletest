@@ -4,13 +4,20 @@ const $=id=>document.getElementById(id);
 function autorizado(){try{return parent!==window&&parent.location.origin===location.origin&&parent.usuarioPmobileAtual?.nivel==="ADMIN"&&!!parent.credencialPmobileAtual;}catch(_){return false;}}
 if(!autorizado()){document.body.replaceChildren(document.createTextNode("Acesso restrito. Abra pelo PMobile autenticado."));return;}
 document.querySelector("header a").addEventListener("click",e=>{e.preventDefault();parent.postMessage("pmobile:pecas-fechar",location.origin);});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!e.defaultPrevented){e.preventDefault();e.stopPropagation();parent.postMessage("pmobile:pecas-fechar",location.origin);}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!e.defaultPrevented){e.preventDefault();e.stopPropagation();if(fecharSeletorFornecedor())return;parent.postMessage("pmobile:pecas-fechar",location.origin);}});
 const guard=setInterval(()=>{if(!autorizado()){clearInterval(guard);document.body.replaceChildren(document.createTextNode("Sessão encerrada."));}},500);
 function aplicarSkin(){if(!autorizado())return;const skin=parent.PMobileTemaGlobal?.obter()||parent.document.documentElement.dataset.pmTema||"mono";const tema=["mono","cyan","cba"].includes(skin)?skin:"mono";document.documentElement.dataset.pmTema=tema;$("pmobileSkinCyan").disabled=tema==="mono";$("pmobileSkinCba").disabled=tema!=="cba";}
 aplicarSkin();parent.addEventListener("pmobile:tema-global-alterado",aplicarSkin);window.addEventListener("pagehide",()=>parent.removeEventListener("pmobile:tema-global-alterado",aplicarSkin));
 let rows=[],view="stock",limit=100,sequence=0;
 const db=new Promise((resolve,reject)=>{const req=indexedDB.open("pmobile-pecas-obsoletas",1);req.onupgradeneeded=()=>req.result.createObjectStore("snapshot");req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});
 async function snapshot(value){const d=await db;if(!autorizado())throw Error("Sessão encerrada");return new Promise((resolve,reject)=>{const t=d.transaction("snapshot",value?"readwrite":"readonly");const s=t.objectStore("snapshot");const q=value?s.put(value,"current"):s.get("current");t.oncomplete=()=>resolve(q.result);t.onabort=t.onerror=()=>reject(t.error||q.error);});}
+function normalizarFornecedor(value){return String(value).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();}
+function fecharSeletorFornecedor(){if($("supplierPanel").hidden)return false;$("supplierPanel").hidden=true;$("supplierToggle").setAttribute("aria-expanded","false");$("supplierToggle").focus();return true;}
+window.PMobileFecharSeletorFornecedor=fecharSeletorFornecedor;
+function atualizarFornecedor(){const select=$("supplier");$("supplierToggle").textContent=(select.selectedOptions[0]?.textContent||"Todos os fornecedores")+" ▾";const query=normalizarFornecedor($("supplierSearch").value);const options=Array.from(select.options).filter(o=>!o.value||normalizarFornecedor(o.textContent).includes(query));$("supplierCount").textContent=(options.length-1)+" fornecedores encontrados";$("supplierList").replaceChildren(...options.map(o=>{const b=document.createElement("button");b.type="button";b.textContent=o.textContent;b.setAttribute("aria-pressed",String(o.value===select.value));b.addEventListener("click",()=>{select.value=o.value;atualizarFornecedor();fecharSeletorFornecedor();limit=100;render();});return b;}));}
+$("supplierToggle").addEventListener("click",()=>{if(fecharSeletorFornecedor())return;$("supplierPanel").hidden=false;$("supplierToggle").setAttribute("aria-expanded","true");$("supplierSearch").value="";atualizarFornecedor();$("supplierSearch").focus();});
+$("supplierSearch").addEventListener("input",atualizarFornecedor);
+document.addEventListener("pointerdown",e=>{if(!e.target.closest(".po-supplier")&&!$("supplierPanel").hidden)fecharSeletorFornecedor();});
 function transferOptions(){
  const branches=Array.from(new Set(rows.map(r=>r.branch))).sort();
  const origin=$("transferOrigin"),dest=$("transferDestination"),oldOrigin=origin.value,oldDest=dest.value;
@@ -20,7 +27,7 @@ function transferOptions(){
  dest.replaceChildren(new Option("Todos os destinos",""),...available.map(b=>new Option("Filial "+b,b)));
  dest.value=available.includes(oldDest)?oldDest:"";
 }
-function install(next,name){const options=Array.from(new Set(next.map(r=>r.branch))).sort().map(b=>new Option(b,b));rows=next;const suppliers=Array.from(new Set(rows.map(r=>r.supplier).filter(Boolean))).sort((a,b)=>a.localeCompare(b,"pt-BR"));const previous=$("supplier").value;$("supplier").replaceChildren(new Option("Todos os fornecedores",""),...suppliers.map(v=>new Option(v,v)));$("supplier").value=suppliers.includes(previous)?previous:"";$("supplierNotice").hidden=!rows.some(r=>r.supplier===undefined);transferOptions();$("branch").replaceChildren(new Option("Todas as filiais",""),...options);$("source").textContent=name;limit=100;render();}
+function install(next,name){const options=Array.from(new Set(next.map(r=>r.branch))).sort().map(b=>new Option(b,b));rows=next;const suppliers=Array.from(new Set(rows.map(r=>r.supplier).filter(Boolean))).sort((a,b)=>a.localeCompare(b,"pt-BR"));const previous=$("supplier").value;$("supplier").replaceChildren(new Option("Todos os fornecedores",""),...suppliers.map(v=>new Option(v,v)));$("supplier").value=suppliers.includes(previous)?previous:"";atualizarFornecedor();$("supplierNotice").hidden=!rows.some(r=>r.supplier===undefined);transferOptions();$("branch").replaceChildren(new Option("Todas as filiais",""),...options);$("source").textContent=name;limit=100;render();}
 const names={stock:"Estoque obsoleto",transfer:"Oportunidades de transferência",turnover:"Análise de giro",report:"Relatórios"};
 for(let m=1;m<=120;m++){if(m>12&&m%12!==0)continue;const o=document.createElement("option");o.value=String(m);o.textContent=m%12===0?(m/12)+(m===12?" ano":" anos"):m+(m===1?" mês":" meses");$("period").append(o);}
 $("period").append(new Option("Data inválida","invalid"));

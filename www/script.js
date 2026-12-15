@@ -97,6 +97,7 @@ function obterTelaSistemaAtual() {
 function fecharOverlayPecasObsoletasPmobile() {
     const frame = document.getElementById("pmPecasObsoletasFrame");
     if (!frame) return false;
+    try { if (frame.contentWindow?.PMobileFecharSeletorFornecedor?.()) return true; } catch (_) {}
     frame.remove();
     document.getElementById("pmPecasObsoletas")?.focus();
     return true;
