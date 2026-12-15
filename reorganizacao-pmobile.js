@@ -39,7 +39,15 @@
    if(ferramentas&&!$("pmPecasObsoletas")){
      const link=document.createElement("a");
      link.id="pmPecasObsoletas";link.className="configuracoes-card";
-     link.href="pecas-obsoletas.html";
+     link.href="#pecas-obsoletas";
+     const permitido=()=>window.usuarioPmobileAtual?.nivel==="ADMIN"&&!!window.credencialPmobileAtual;
+     const fechar=()=>{const frame=$("pmPecasObsoletasFrame");if(frame)frame.remove();};
+     const atualizar=()=>{link.hidden=!permitido();link.style.display=permitido()?"":"none";if(!permitido())fechar();};
+     link.addEventListener("click",e=>{e.preventDefault();if(!permitido()||$("pmPecasObsoletasFrame"))return;const frame=document.createElement("iframe");frame.id="pmPecasObsoletasFrame";frame.title="Peças Obsoletas";frame.style.cssText="position:fixed;inset:0;width:100%;height:100%;border:0;z-index:2147483000;background:#111";frame.src="pecas-obsoletas.html";document.body.append(frame);});
+     window.addEventListener("pmobile:sessao-alterada",atualizar);
+     window.addEventListener("pmobile:tela-alterada",atualizar);
+     window.addEventListener("message",e=>{const frame=$("pmPecasObsoletasFrame");if(frame&&e.source===frame.contentWindow&&e.origin===location.origin&&e.data==="pmobile:pecas-fechar")fechar();});
+     atualizar();
      const ic=document.createElement("span");ic.className="configuracoes-icone";ic.textContent="📦";ic.setAttribute("aria-hidden","true");
      const texto=document.createElement("span");texto.className="configuracoes-textos";
      const nome=document.createElement("strong");nome.textContent="Peças Obsoletas";
