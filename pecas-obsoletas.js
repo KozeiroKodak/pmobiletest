@@ -14,18 +14,18 @@ function parse(workbook,XLSX){
   if(r[idx.Codigo]==null||String(r[idx.Codigo]).trim()==="") continue;
   const days=r[idx["Dias Parados"]], stock=r[idx.Estoque], annual=r[idx["CONSUMO ANUAL"]];
   if(r[idx.Filial]==null||![days,stock,annual].every(v=>typeof v==="number"&&Number.isFinite(v))||days<0) throw new Error("Linha "+(i+2)+" inválida");
-  result.push({branch:String(r[idx.Filial]),code:String(r[idx.Codigo]),reference:String(r[idx["Ref."]]??""),description:String(r[idx.Descricao]??""),brand:String(r[idx.Marca]??""),stock,days,annual});
+  result.push({branch:String(r[idx.Filial]),code:String(r[idx.Codigo]),reference:String(r[idx["Ref."]]??""),description:String(r[idx.Descricao]??""),brand:String(r[idx.Marca]??""),supplier:String(r[headers.indexOf("Fornecedor")]??"").trim(),stock,days,annual});
  }
  if(!result.length) throw new Error("Planilha sem registros");
  return result;
 }
 function invalidDate(r){return r.days>=36525;}
-function filter(rows,{months=0,branch="",query="",referenceDate="",invalidOnly=false}={}){
+function filter(rows,{months=0,branch="",supplier="",query="",referenceDate="",invalidOnly=false}={}){
  if(!Number.isInteger(months)||months<0) throw new Error("Período inválido");
  let threshold=Math.round(months*365.2425/12);
  if(referenceDate){const m=/^(\d{2})\/(\d{2})\/(\d{4})$/.exec(referenceDate);if(m){const day=+m[1],month=+m[2]-1,year=+m[3];const end=new Date(Date.UTC(year,month,day));if(end.getUTCDate()===day&&end.getUTCMonth()===month){const start=new Date(Date.UTC(year,month-months,1));start.setUTCDate(Math.min(day,new Date(Date.UTC(start.getUTCFullYear(),start.getUTCMonth()+1,0)).getUTCDate()));threshold=(end-start)/86400000;}}}
  const q=String(query).trim().toLocaleLowerCase("pt-BR");
- return rows.filter(r=>(!branch||r.branch===branch)&&(invalidOnly?invalidDate(r):!invalidDate(r)&&r.days>=threshold)&&(!q||[r.code,r.reference,r.description].some(v=>v.toLocaleLowerCase("pt-BR").includes(q))));
+ return rows.filter(r=>(!branch||r.branch===branch)&&(!supplier||r.supplier===supplier)&&(invalidOnly?invalidDate(r):!invalidDate(r)&&r.days>=threshold)&&(!q||[r.code,r.reference,r.description].some(v=>v.toLocaleLowerCase("pt-BR").includes(q))));
 }
 function transfers(selected,rows,destination=""){
  const demand=new Map();
