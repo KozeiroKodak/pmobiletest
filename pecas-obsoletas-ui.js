@@ -5,7 +5,8 @@ function autorizado(){try{return parent!==window&&parent.location.origin===locat
 if(!autorizado()){document.body.replaceChildren(document.createTextNode("Acesso restrito. Abra pelo PMobile autenticado."));return;}
 document.querySelector("header a").addEventListener("click",e=>{e.preventDefault();parent.postMessage("pmobile:pecas-fechar",location.origin);});
 const guard=setInterval(()=>{if(!autorizado()){clearInterval(guard);document.body.replaceChildren(document.createTextNode("Sessão encerrada."));}},500);
-try{const skin=localStorage.getItem("pmobile.skin-global-confirmada.v1");document.documentElement.dataset.pmTema=["mono","cyan","cba"].includes(skin)?skin:"mono";}catch(_){document.documentElement.dataset.pmTema="mono";}
+function aplicarSkin(){if(!autorizado())return;const skin=parent.PMobileTemaGlobal?.obter()||parent.document.documentElement.dataset.pmTema||"mono";const tema=["mono","cyan","cba"].includes(skin)?skin:"mono";document.documentElement.dataset.pmTema=tema;$("pmobileSkinCyan").disabled=tema==="mono";$("pmobileSkinCba").disabled=tema!=="cba";}
+aplicarSkin();parent.addEventListener("pmobile:tema-global-alterado",aplicarSkin);window.addEventListener("pagehide",()=>parent.removeEventListener("pmobile:tema-global-alterado",aplicarSkin));
 let rows=[],view="stock",limit=100,sequence=0;
 const db=new Promise((resolve,reject)=>{const req=indexedDB.open("pmobile-pecas-obsoletas",1);req.onupgradeneeded=()=>req.result.createObjectStore("snapshot");req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});
 async function snapshot(value){const d=await db;if(!autorizado())throw Error("Sessão encerrada");return new Promise((resolve,reject)=>{const t=d.transaction("snapshot",value?"readwrite":"readonly");const s=t.objectStore("snapshot");const q=value?s.put(value,"current"):s.get("current");t.oncomplete=()=>resolve(q.result);t.onabort=t.onerror=()=>reject(t.error||q.error);});}
