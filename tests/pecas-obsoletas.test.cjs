@@ -36,3 +36,5 @@ test("limites temporais e pesquisa por referência",()=>{
 });
 
 test("ano civil e fevereiro bissexto",()=>{const rows=[364,365,366].map(days=>({days,code:String(days)}));assert.deepEqual(filter(rows,{months:12,referenceDate:"28/10/2026"}).map(r=>r.days),[365,366]);assert.deepEqual(filter(rows,{months:12,referenceDate:"01/03/2024"}).map(r=>r.days),[366]);});
+
+test("datas anômalas ficam separadas sem modificar o registro",()=>{const rows=[3653,46320].map(days=>({days,code:String(days)}));assert.deepEqual(filter(rows,{months:120}).map(r=>r.days),[3653]);assert.deepEqual(filter(rows,{invalidOnly:true}).map(r=>r.days),[46320]);});
