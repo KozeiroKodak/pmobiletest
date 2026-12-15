@@ -7,3 +7,5 @@ main{width:100%;max-width:1280px}header a{flex:0 0 44px}header>div,nav button>sp
 @media(max-width:380px){main{padding:12px}nav button{gap:8px;padding:10px}}
 @media(max-width:360px){main{padding:10px}section{padding:12px}.po-icon{width:34px;height:34px;flex-basis:34px}}
 
+
+.po-transfer-filters{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);margin-top:12px}@media(min-width:701px){.po-transfer-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
