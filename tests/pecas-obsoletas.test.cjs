@@ -21,3 +21,16 @@ test("paridade web e fallback Android",()=>{
  const fs=require("node:fs"),path=require("node:path");
  assert.equal(fs.readFileSync(path.join(__dirname,"../pecas-obsoletas.js"),"utf8"),fs.readFileSync(path.join(__dirname,"../www/pecas-obsoletas.js"),"utf8"));
 });
+
+test("todos os arquivos do módulo possuem espelho idêntico",()=>{
+ const fs=require("node:fs"),path=require("node:path");
+ for(const name of ["pecas-obsoletas.js","pecas-obsoletas-ui.js","pecas-obsoletas.html","pecas-obsoletas.css","reorganizacao-pmobile.js"]){
+ assert.equal(fs.readFileSync(path.join(__dirname,"../"+name),"utf8"),fs.readFileSync(path.join(__dirname,"../www/"+name),"utf8"),name);
+ }
+});
+test("limites temporais e pesquisa por referência",()=>{
+ const rows=parse(book([[171,123,"ABC","Filtro","Marca",5,29,0],[171,124,"DEF","Filtro","Marca",5,30,0],[101,125,"ABC","Filtro","Marca",5,3600,0]]),xlsx);
+ assert.deepEqual(filter(rows,{months:1}).map(r=>r.code),["124","125"]);
+ assert.deepEqual(filter(rows,{months:120,query:"abc"}).map(r=>r.code),["125"]);
+ assert.equal(filter(rows,{branch:"999"}).length,0);
+});
