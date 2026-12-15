@@ -11,13 +11,13 @@ const db=new Promise((resolve,reject)=>{const req=indexedDB.open("pmobile-pecas-
 async function snapshot(value){const d=await db;if(!autorizado())throw Error("Sessão encerrada");return new Promise((resolve,reject)=>{const t=d.transaction("snapshot",value?"readwrite":"readonly");const s=t.objectStore("snapshot");const q=value?s.put(value,"current"):s.get("current");t.oncomplete=()=>resolve(q.result);t.onabort=t.onerror=()=>reject(t.error||q.error);});}
 function install(next,name){const options=Array.from(new Set(next.map(r=>r.branch))).sort().map(b=>new Option(b,b));rows=next;$("branch").replaceChildren(new Option("Todas as filiais",""),...options);$("source").textContent=name;limit=100;render();}
 const names={stock:"Estoque obsoleto",transfer:"Oportunidades de transferência",turnover:"Análise de giro",report:"Relatórios"};
-for(let m=1;m<=120;m++){const o=document.createElement("option");o.value=String(m);o.textContent=m%12===0?(m/12)+(m===12?" ano":" anos"):m+(m===1?" mês":" meses");$("period").append(o);}
+for(let m=1;m<=120;m++){if(m>12&&m%12!==0)continue;const o=document.createElement("option");o.value=String(m);o.textContent=m%12===0?(m/12)+(m===12?" ano":" anos"):m+(m===1?" mês":" meses");$("period").append(o);}
 $("period").append(new Option("Data inválida","invalid"));
 function render(){
  const selected=PMobilePecasObsoletas.filter(rows,{months:$("period").value==="invalid"?0:Number($("period").value),invalidOnly:$("period").value==="invalid",branch:$("branch").value,query:$("query").value,referenceDate:($("source").textContent.match(/Referência: (\d{2}\/\d{2}\/\d{4})/)||[])[1]||""});
  $("count").textContent=selected.length.toLocaleString("pt-BR");$("unique").textContent=new Set(selected.map(r=>r.code)).size+" códigos distintos";
  $("heading").textContent=names[view];$("results").replaceChildren();
- let items=selected.map(r=>[r.code+" — "+r.description,"Filial "+r.branch+" | Ref. "+r.reference+" | Estoque "+r.stock+" | "+r.days+" dias parados | Consumo anual "+r.annual]);
+ let items=selected.map(r=>[r.code+" — "+r.description,"Filial "+r.branch+" | Ref. "+r.reference+" | Estoque "+r.stock+" | "+r.days+" dias parados | Consumo anual "+r.annual+(PMobilePecasObsoletas.invalidDate(r)?" | Data inválida — aproximadamente "+Math.round(r.days/365.2425)+" anos":"")]);
  if(view==="transfer"){
   const demand=new Map();for(const r of rows)if(r.annual>0){if(!demand.has(r.code))demand.set(r.code,[]);demand.get(r.code).push(r);}
   items=selected.filter(r=>r.stock>0).flatMap(r=>(demand.get(r.code)||[]).filter(d=>d.branch!==r.branch).map(d=>[r.code+" — "+r.description,"Origem "+r.branch+" ("+r.stock+" em estoque) → possível destino "+d.branch+" (consumo anual "+d.annual+"). Verificar necessidade antes de transferir."]));
