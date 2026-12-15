@@ -8,7 +8,7 @@ const guard=setInterval(()=>{if(!autorizado()){clearInterval(guard);document.bod
 try{const skin=localStorage.getItem("pmobile.skin-global-confirmada.v1");document.documentElement.dataset.pmTema=["mono","cyan","cba"].includes(skin)?skin:"mono";}catch(_){document.documentElement.dataset.pmTema="mono";}
 let rows=[],view="stock",limit=100,sequence=0;
 const db=new Promise((resolve,reject)=>{const req=indexedDB.open("pmobile-pecas-obsoletas",1);req.onupgradeneeded=()=>req.result.createObjectStore("snapshot");req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});
-async function snapshot(value){const d=await db;return new Promise((resolve,reject)=>{const t=d.transaction("snapshot",value?"readwrite":"readonly");const s=t.objectStore("snapshot");const q=value?s.put(value,"current"):s.get("current");t.oncomplete=()=>resolve(q.result);t.onabort=t.onerror=()=>reject(t.error||q.error);});}
+async function snapshot(value){const d=await db;if(!autorizado())throw Error("Sessão encerrada");return new Promise((resolve,reject)=>{const t=d.transaction("snapshot",value?"readwrite":"readonly");const s=t.objectStore("snapshot");const q=value?s.put(value,"current"):s.get("current");t.oncomplete=()=>resolve(q.result);t.onabort=t.onerror=()=>reject(t.error||q.error);});}
 function install(next,name){const options=Array.from(new Set(next.map(r=>r.branch))).sort().map(b=>new Option(b,b));rows=next;$("branch").replaceChildren(new Option("Todas as filiais",""),...options);$("source").textContent=name;limit=100;render();}
 const names={stock:"Estoque obsoleto",transfer:"Oportunidades de transferência",turnover:"Análise de giro",report:"Relatórios"};
 for(let m=1;m<=120;m++){const o=document.createElement("option");o.value=String(m);o.textContent=m%12===0?(m/12)+(m===12?" ano":" anos"):m+(m===1?" mês":" meses");$("period").append(o);}
@@ -26,9 +26,9 @@ function render(){
  for(const [title,detail] of items.slice(0,limit)){const a=document.createElement("article"),b=document.createElement("strong"),p=document.createElement("p");b.textContent=title;p.textContent=detail;a.append(b,p);$("results").append(a);}
  $("more").hidden=items.length<=limit;
 }
-$("file").addEventListener("change",async()=>{const f=$("file").files[0];if(!f)return;const id=++sequence;$("status").textContent="Validando planilha…";try{const data=await f.arrayBuffer();const next=PMobilePecasObsoletas.parse(XLSX.read(data,{type:"array"}),XLSX);if(id!==sequence)return;await snapshot({rows:next,name:f.name});if(id!==sequence)return;install(next,f.name);$("status").textContent="Importação concluída: "+rows.length+" registros.";}catch(e){if(id===sequence)$("status").textContent="Importação rejeitada; base anterior preservada. "+e.message;}});
+$("file").addEventListener("change",async()=>{const f=$("file").files[0];if(!f)return;const id=++sequence;$("status").textContent="Validando planilha…";try{const data=await f.arrayBuffer();const next=PMobilePecasObsoletas.parse(XLSX.read(data,{type:"array"}),XLSX);if(id!==sequence||!autorizado())return;await snapshot({rows:next,name:f.name});if(id!==sequence||!autorizado())return;install(next,f.name);$("status").textContent="Importação concluída: "+rows.length+" registros.";}catch(e){if(id===sequence&&autorizado())$("status").textContent="Importação rejeitada; base anterior preservada. "+e.message;}});
 for(const id of ["query","branch","period"])$(id).addEventListener("input",()=>{limit=100;render();});
 $("views").addEventListener("click",e=>{const b=e.target.closest("button[data-view]");if(!b)return;view=b.dataset.view;for(const x of $("views").querySelectorAll("button"))x.setAttribute("aria-pressed",String(x===b));limit=100;render();});
 $("more").addEventListener("click",()=>{limit+=100;render();});render();
-snapshot().then(saved=>{if(saved&&sequence===0)install(saved.rows,saved.name);}).catch(()=>{$("status").textContent="Armazenamento local indisponível.";});
+snapshot().then(saved=>{if(saved&&sequence===0&&autorizado())install(saved.rows,saved.name);}).catch(()=>{if(autorizado())$("status").textContent="Armazenamento local indisponível.";});
 })();
