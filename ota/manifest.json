@@ -1,10 +1,10 @@
 {
-  "webVersion": "0.0.446",
+  "webVersion": "0.0.447",
   "nativeMinVersion": "1.05",
-  "package": "https://github.com/KozeiroKodak/pmobiletest/releases/download/ota-web-0.0.446/pmobile-web-0.0.446.zip",
-  "sha256": "0edee13940f95a6f1038cb8966fca44f20d03305c02658c52905fabe1b921661",
+  "package": "https://github.com/KozeiroKodak/pmobiletest/releases/download/ota-web-0.0.447/pmobile-web-0.0.447.zip",
+  "sha256": "ba8255689f842c910f246145fd37d0b0fbb0a491ffd8172fedc2e2170ab4d069",
   "mandatory": false,
-  "sizeBytes": 699610,
-  "publishedAt": "2026-12-07T16:49:00.457659+00:00",
+  "sizeBytes": 706008,
+  "publishedAt": "2026-12-15T18:12:33.390500+00:00",
   "releaseNotes": "PMobile — diagnóstico exato de linhas inválidas na sincronização OneDrive.\n\n- Antes de chamar o RPC de sincronização, o PMobile valida os mesmos identificadores obrigatórios exigidos pelo Supabase: linha de origem, Nota Fiscal, cliente e transportadora.\n- Quando houver inconsistência, o erro agora informa a linha real da planilha e o campo inválido, por exemplo: \"Linha 10037: Transportadora vazia\".\n- Linhas de origem repetidas também são apontadas antes do envio.\n- O diagnóstico limita a mensagem visível e informa quantas linhas inválidas adicionais existem, evitando travar a interface em arquivos grandes.\n- A base anterior continua preservada; nenhuma linha inválida é gravada parcialmente.\n- O fluxo manual tolerante não foi alterado.\n- Incluído teste de regressão para transportadora vazia, NF/cliente vazios, linha repetida e ordem de validação antes do RPC."
 }
