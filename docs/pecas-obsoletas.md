@@ -1,0 +1,22 @@
+# Peças Obsoletas — reserva PIM
+
+Agente: ChatGPT. Base main: 4d5a13cebecdd6b059075d2c0d763f0ba6f4777a.
+Escopo aprovado: tela independente, importação manual XLSX, pesquisa, filtro por filial e período de inatividade em meses/anos, sem classificação automática. Layout aprovado com indicadores, estoque, transferências sugeridas, giro, importação e relatórios. Nenhuma movimentação automática. Preservar base anterior em falhas.
+Arquivos previstos: pecas-obsoletas.js/css, espelhos www, testes próprios e integração mínima de navegação após verificar conflitos. Não alterar dados ou regras existentes. OTA oficial após gates e revisão. PRs #47 e #87 têm prioridade.
+Estado: implementação em draft PR #88; PIM global e validação de dados locais aprovados no SHA 62ec733daa7cfb0d36fe29def37bc2d7007f52fd. Sem merge ou OTA.
+
+## Implementação e limites
+- Importação manual da aba ESTOQUE DETALHADO; filtros por filial, código, referência, descrição e período (calendário civil pela referência da planilha; média mensal se ausente).
+- IndexedDB exclusivo, substituição transacional após validação; sem sincronização Supabase ou alterações em tabelas existentes.
+- Acesso pelo hub Configurações, iframe de mesma origem, sessão ADMIN exigida no cliente. Não constitui autorização de servidor.
+- Skins mono/cyan/cba via última configuração confirmada localmente.
+- Transferências são sugestões baseadas em consumo anual de outra filial, sem movimentação automática.
+- Testes de núcleo e paridade adicionados. Testes reais Android, revisão independente, fidelidade visual e publicação ainda pendentes.
+- Evidências CI: https://github.com/KozeiroKodak/pmobiletest/actions/runs/49604792162 e https://github.com/KozeiroKodak/pmobiletest/actions/runs/49604791992.
+
+
+## Revisão posterior
+- beaf467: períodos civis e anos bissextos; ambos os gates aprovados.
+- b774966: referência extraída de ESTOQUE RESUMO.
+- 0449f93: opção Data inválida aprovada pelo usuário; limite provisório de 100 anos, observação de idade aproximada calculada, sem alterar a planilha. PIM aprovado; segundo gate pendente na consulta.
+- Validação física Android e revisão independente continuam pendentes.

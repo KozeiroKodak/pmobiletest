@@ -334,4 +334,10 @@ Chats podem ser usados como interface de trabalho, mas não como única fonte de
 
 Governança v1 • Codex PR #86 • base a44b30884761e1063da3b4e87b2235de84b74d4b • AGENTS.md, docs/PIM.md e controle PIM global. Testes sintéticos de conflito, redução, remoção de asserção e alteração comum passaram. Sem alteração de runtime ou OTA. SHA e CI na PR.
 
+21. ATUALIZAÇÃO 15/12/2026 — PEÇAS OBSOLETAS (PR #88 EM DRAFT)
+- Módulo isolado em feat/pecas-obsoletas, base 4d5a13cebecdd6b059075d2c0d763f0ba6f4777a.
+- Importação manual XLSX, filtros, IndexedDB próprio, sugestões de transferência sem movimentação, três skins e acesso ADMIN no cliente.
+- CI aprovado em 62ec733daa7cfb0d36fe29def37bc2d7007f52fd; detalhes em docs/pecas-obsoletas.md.
+- Pendente: validação funcional Android, revisão independente, registro documental Supabase e OTA oficial. Sem merge, sem alteração de produção.
+
 FIM DO REGISTRO MESTRE.
