@@ -23,3 +23,6 @@ Estado: implementação em draft PR #88; PIM global e validação de dados locai
 
 ## Reserva visual — ChatGPT
 Base 27f0d7a8495e362b24b09b4b91654e1516f179fe. Escopo: pecas-obsoletas.html/css/ui.js e espelhos www, testes visuais. Sem alterar núcleo, dados, autenticação ou CSS global. Usuário confirmou funcionamento Android da PR88 e aprovou integração visual.
+
+## BugHunter — navegação
+Reserva ChatGPT, base 775ad31bd7d9771a54b6b2be0a2bbd6dbfb12d33. Escopo script.js, pecas-obsoletas-ui.js, espelhos www e teste de regressão. Voltar Android e ESC devem fechar somente overlay.
