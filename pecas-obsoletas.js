@@ -27,7 +27,12 @@ function filter(rows,{months=0,branch="",query="",referenceDate="",invalidOnly=f
  const q=String(query).trim().toLocaleLowerCase("pt-BR");
  return rows.filter(r=>(!branch||r.branch===branch)&&(invalidOnly?invalidDate(r):!invalidDate(r)&&r.days>=threshold)&&(!q||[r.code,r.reference,r.description].some(v=>v.toLocaleLowerCase("pt-BR").includes(q))));
 }
-const api=Object.freeze({parse,filter,invalidDate});
+function transfers(selected,rows,destination=""){
+ const demand=new Map();
+ for(const r of rows){if(r.annual<=0)continue;if(!demand.has(r.code))demand.set(r.code,[]);demand.get(r.code).push(r);}
+ return selected.filter(r=>r.stock>0&&!invalidDate(r)).flatMap(origin=>(demand.get(origin.code)||[]).filter(d=>d.branch!==origin.branch&&(!destination||d.branch===destination)).map(dest=>({origin,dest,coverage:Math.max(0,dest.stock)/dest.annual*12}))).sort((a,b)=>a.coverage-b.coverage||b.dest.annual-a.dest.annual);
+}
+const api=Object.freeze({parse,filter,invalidDate,transfers});
 if(typeof module==="object"&&module.exports) module.exports=api;
 else root.PMobilePecasObsoletas=api;
 })(typeof globalThis!=="undefined"?globalThis:this);

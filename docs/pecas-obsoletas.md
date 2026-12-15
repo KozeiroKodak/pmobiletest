@@ -28,3 +28,6 @@ Base 27f0d7a8495e362b24b09b4b91654e1516f179fe. Escopo: pecas-obsoletas.html/css/
 Reserva ChatGPT, base 775ad31bd7d9771a54b6b2be0a2bbd6dbfb12d33. Escopo script.js, pecas-obsoletas-ui.js, espelhos www e teste de regressão. Voltar Android e ESC devem fechar somente overlay.
 
 Escopo adicional autorizado: responsividade CSS isolada, breakpoints 360/380/480/700/1024, largura desktop 1280, resultados em duas colunas. Validação visual física pendente.
+
+## Transferências por filial
+Reserva ChatGPT, base 1f7214d7a1123688fdfe57804cc4c7ccc6f213ff. Escopo módulo peças HTML/CSS/JS, espelhos e testes. Origem/destino independentes, cobertura indicativa, sem movimentação automática.

@@ -1,0 +1,3 @@
+const test=require("node:test"),assert=require("node:assert/strict"),{transfers}=require("../pecas-obsoletas.js");
+const row=(branch,stock,annual,days=100)=>({branch,stock,annual,days,code:"A"});
+test("destinos distintos, demanda positiva, ordenação por cobertura",()=>{const a=row("101",100,0),b=row("151",5,120),c=row("131",20,120),d=row("999",0,0);const rows=[a,b,c,d];assert.deepEqual(transfers([a],rows).map(x=>x.dest.branch),["151","131"]);assert.equal(transfers([a],rows,"131")[0].coverage,2);assert.equal(transfers([a],rows,"101").length,0);assert.equal(transfers([row("101",0,0)],rows).length,0);assert.equal(transfers([row("101",100,0,36525)],rows).length,0);});
