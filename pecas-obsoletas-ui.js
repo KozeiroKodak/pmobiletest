@@ -1,0 +1,25 @@
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+let rows=[],view="stock",limit=100,sequence=0;
+const names={stock:"Estoque obsoleto",transfer:"Oportunidades de transferência",turnover:"Análise de giro",report:"Relatórios"};
+for(let m=1;m<=120;m++){const o=document.createElement("option");o.value=String(m);o.textContent=m%12===0?(m/12)+(m===12?" ano":" anos"):m+(m===1?" mês":" meses");$("period").append(o);}
+function render(){
+ const selected=PMobilePecasObsoletas.filter(rows,{months:Number($("period").value),branch:$("branch").value,query:$("query").value});
+ $("count").textContent=selected.length.toLocaleString("pt-BR");$("unique").textContent=new Set(selected.map(r=>r.code)).size+" códigos distintos";
+ $("heading").textContent=names[view];$("results").replaceChildren();
+ let items=selected.map(r=>[r.code+" — "+r.description,"Filial "+r.branch+" | Ref. "+r.reference+" | Estoque "+r.stock+" | "+r.days+" dias parados | Consumo anual "+r.annual]);
+ if(view==="transfer"){
+  const demand=new Map();for(const r of rows)if(r.annual>0){if(!demand.has(r.code))demand.set(r.code,[]);demand.get(r.code).push(r);}
+  items=selected.filter(r=>r.stock>0).flatMap(r=>(demand.get(r.code)||[]).filter(d=>d.branch!==r.branch).map(d=>[r.code+" — "+r.description,"Origem "+r.branch+" ("+r.stock+" em estoque) → possível destino "+d.branch+" (consumo anual "+d.annual+"). Verificar necessidade antes de transferir."]));
+ }else if(view==="turnover"){items=selected.slice().sort((a,b)=>a.annual-b.annual).map(r=>[r.code+" — "+r.description,"Filial "+r.branch+" | Consumo anual "+r.annual+" | Estoque "+r.stock]);}
+ else if(view==="report"){const groups=new Map();for(const r of selected){const k=r.branch+" / "+r.brand;const g=groups.get(k)||[0,0];g[0]++;g[1]+=r.stock;groups.set(k,g);}items=Array.from(groups,([k,g])=>[k,g[0]+" registros | "+g[1]+" unidades em estoque"]);}
+ $("summary").textContent=items.length+" resultados";
+ for(const [title,detail] of items.slice(0,limit)){const a=document.createElement("article"),b=document.createElement("strong"),p=document.createElement("p");b.textContent=title;p.textContent=detail;a.append(b,p);$("results").append(a);}
+ $("more").hidden=items.length<=limit;
+}
+$("file").addEventListener("change",async()=>{const f=$("file").files[0];if(!f)return;const id=++sequence;$("status").textContent="Validando planilha…";try{const data=await f.arrayBuffer();const next=PMobilePecasObsoletas.parse(XLSX.read(data,{type:"array"}),XLSX);if(id!==sequence)return;const options=Array.from(new Set(next.map(r=>r.branch))).sort().map(b=>{const o=document.createElement("option");o.value=b;o.textContent=b;return o;});rows=next;$("branch").replaceChildren(new Option("Todas as filiais",""),...options);$("source").textContent=f.name;$("status").textContent="Importação concluída: "+rows.length+" registros.";limit=100;render();}catch(e){if(id===sequence)$("status").textContent="Importação rejeitada; base anterior preservada. "+e.message;}});
+for(const id of ["query","branch","period"])$(id).addEventListener("input",()=>{limit=100;render();});
+$("views").addEventListener("click",e=>{const b=e.target.closest("button[data-view]");if(!b)return;view=b.dataset.view;for(const x of $("views").querySelectorAll("button"))x.setAttribute("aria-pressed",String(x===b));limit=100;render();});
+$("more").addEventListener("click",()=>{limit+=100;render();});render();
+})();
