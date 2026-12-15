@@ -94,7 +94,16 @@ function obterTelaSistemaAtual() {
 
 }
 
+function fecharOverlayPecasObsoletasPmobile() {
+    const frame = document.getElementById("pmPecasObsoletasFrame");
+    if (!frame) return false;
+    frame.remove();
+    document.getElementById("pmPecasObsoletas")?.focus();
+    return true;
+}
+
 function voltarTelaAnteriorPmobile() {
+    if (fecharOverlayPecasObsoletasPmobile()) return true;
 
     const telaAtual = obterTelaSistemaAtual();
 
@@ -2928,6 +2937,12 @@ document.addEventListener(
             !aplicacao ||
             aplicacao.style.display === "none"
         ) {
+            return;
+        }
+
+        if (!evento.defaultPrevented && fecharOverlayPecasObsoletasPmobile()) {
+            evento.preventDefault();
+            evento.stopPropagation();
             return;
         }
 
