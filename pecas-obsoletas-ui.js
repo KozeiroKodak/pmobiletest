@@ -20,13 +20,13 @@ function transferOptions(){
  dest.replaceChildren(new Option("Todos os destinos",""),...available.map(b=>new Option("Filial "+b,b)));
  dest.value=available.includes(oldDest)?oldDest:"";
 }
-function install(next,name){const options=Array.from(new Set(next.map(r=>r.branch))).sort().map(b=>new Option(b,b));rows=next;transferOptions();$("branch").replaceChildren(new Option("Todas as filiais",""),...options);$("source").textContent=name;limit=100;render();}
+function install(next,name){const options=Array.from(new Set(next.map(r=>r.branch))).sort().map(b=>new Option(b,b));rows=next;const suppliers=Array.from(new Set(rows.map(r=>r.supplier).filter(Boolean))).sort((a,b)=>a.localeCompare(b,"pt-BR"));const previous=$("supplier").value;$("supplier").replaceChildren(new Option("Todos os fornecedores",""),...suppliers.map(v=>new Option(v,v)));$("supplier").value=suppliers.includes(previous)?previous:"";$("supplierNotice").hidden=!rows.some(r=>r.supplier===undefined);transferOptions();$("branch").replaceChildren(new Option("Todas as filiais",""),...options);$("source").textContent=name;limit=100;render();}
 const names={stock:"Estoque obsoleto",transfer:"Oportunidades de transferência",turnover:"Análise de giro",report:"Relatórios"};
 for(let m=1;m<=120;m++){if(m>12&&m%12!==0)continue;const o=document.createElement("option");o.value=String(m);o.textContent=m%12===0?(m/12)+(m===12?" ano":" anos"):m+(m===1?" mês":" meses");$("period").append(o);}
 $("period").append(new Option("Data inválida","invalid"));
 function render(){
  $("transferFilters").hidden=view!=="transfer";$("branchLabel").hidden=view==="transfer";
- const selected=PMobilePecasObsoletas.filter(rows,{months:$("period").value==="invalid"?0:Number($("period").value),invalidOnly:$("period").value==="invalid",branch:view==="transfer"?$("transferOrigin").value:$("branch").value,query:$("query").value,referenceDate:($("source").textContent.match(/Referência: (\d{2}\/\d{2}\/\d{4})/)||[])[1]||""});
+ const selected=PMobilePecasObsoletas.filter(rows,{months:$("period").value==="invalid"?0:Number($("period").value),invalidOnly:$("period").value==="invalid",branch:view==="transfer"?$("transferOrigin").value:$("branch").value,supplier:$("supplier").value,query:$("query").value,referenceDate:($("source").textContent.match(/Referência: (\d{2}\/\d{2}\/\d{4})/)||[])[1]||""});
  $("count").textContent=selected.length.toLocaleString("pt-BR");$("unique").textContent=new Set(selected.map(r=>r.code)).size+" códigos distintos";
  $("heading").textContent=names[view];$("results").replaceChildren();
  let items=selected.map(r=>[r.code+" — "+r.description,"Filial "+r.branch+" | Ref. "+r.reference+" | Estoque "+r.stock+" | "+r.days+" dias parados | Consumo anual "+r.annual+(PMobilePecasObsoletas.invalidDate(r)?" | Data inválida — aproximadamente "+Math.round(r.days/365.2425)+" anos":"")]);
@@ -39,7 +39,7 @@ function render(){
  $("more").hidden=items.length<=limit;
 }
 $("file").addEventListener("change",async()=>{const f=$("file").files[0];if(!f)return;const id=++sequence;$("status").textContent="Validando planilha…";try{const data=await f.arrayBuffer();const workbook=XLSX.read(data,{type:"array"});const next=PMobilePecasObsoletas.parse(workbook,XLSX);const resumo=workbook.Sheets["ESTOQUE RESUMO"];const cells=resumo?XLSX.utils.sheet_to_json(resumo,{header:1,raw:false}).slice(0,5).flat():[];const match=cells.map(String).join(" ").match(/ATUALIZADO\s+EM\s+(\d{2}\/\d{2}\/\d{4})/i);const source=f.name+" | Referência: "+(match?match[1]:"não informada");if(id!==sequence||!autorizado())return;await snapshot({rows:next,name:source});if(id!==sequence||!autorizado())return;install(next,source);$("status").textContent="Importação concluída: "+rows.length+" registros.";}catch(e){if(id===sequence&&autorizado())$("status").textContent="Importação rejeitada; base anterior preservada. "+e.message;}});
-for(const id of ["query","branch","period"])$(id).addEventListener("input",()=>{limit=100;render();});
+for(const id of ["query","branch","period","supplier"])$(id).addEventListener("input",()=>{limit=100;render();});
 $("transferOrigin").addEventListener("change",()=>{transferOptions();limit=100;render();});
 $("transferDestination").addEventListener("change",()=>{limit=100;render();});
 $("views").addEventListener("click",e=>{const b=e.target.closest("button[data-view]");if(!b)return;if(b.dataset.view==="transfer"&&view!=="transfer"&&!$("transferOrigin").value){$("transferOrigin").value=$("branch").value;transferOptions();}view=b.dataset.view;for(const x of $("views").querySelectorAll("button"))x.setAttribute("aria-pressed",String(x===b));limit=100;render();});
