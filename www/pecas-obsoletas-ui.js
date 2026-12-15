@@ -4,6 +4,7 @@ const $=id=>document.getElementById(id);
 function autorizado(){try{return parent!==window&&parent.location.origin===location.origin&&parent.usuarioPmobileAtual?.nivel==="ADMIN"&&!!parent.credencialPmobileAtual;}catch(_){return false;}}
 if(!autorizado()){document.body.replaceChildren(document.createTextNode("Acesso restrito. Abra pelo PMobile autenticado."));return;}
 document.querySelector("header a").addEventListener("click",e=>{e.preventDefault();parent.postMessage("pmobile:pecas-fechar",location.origin);});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!e.defaultPrevented){e.preventDefault();e.stopPropagation();parent.postMessage("pmobile:pecas-fechar",location.origin);}});
 const guard=setInterval(()=>{if(!autorizado()){clearInterval(guard);document.body.replaceChildren(document.createTextNode("Sessão encerrada."));}},500);
 function aplicarSkin(){if(!autorizado())return;const skin=parent.PMobileTemaGlobal?.obter()||parent.document.documentElement.dataset.pmTema||"mono";const tema=["mono","cyan","cba"].includes(skin)?skin:"mono";document.documentElement.dataset.pmTema=tema;$("pmobileSkinCyan").disabled=tema==="mono";$("pmobileSkinCba").disabled=tema!=="cba";}
 aplicarSkin();parent.addEventListener("pmobile:tema-global-alterado",aplicarSkin);window.addEventListener("pagehide",()=>parent.removeEventListener("pmobile:tema-global-alterado",aplicarSkin));
