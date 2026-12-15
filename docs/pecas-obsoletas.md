@@ -6,7 +6,7 @@ Arquivos previstos: pecas-obsoletas.js/css, espelhos www, testes próprios e int
 Estado: implementação em draft PR #88; PIM global e validação de dados locais aprovados no SHA 62ec733daa7cfb0d36fe29def37bc2d7007f52fd. Sem merge ou OTA.
 
 ## Implementação e limites
-- Importação manual da aba ESTOQUE DETALHADO; filtros por filial, código, referência, descrição e período (30 dias por mês, aproximação explícita).
+- Importação manual da aba ESTOQUE DETALHADO; filtros por filial, código, referência, descrição e período (calendário civil pela referência da planilha; média mensal se ausente).
 - IndexedDB exclusivo, substituição transacional após validação; sem sincronização Supabase ou alterações em tabelas existentes.
 - Acesso pelo hub Configurações, iframe de mesma origem, sessão ADMIN exigida no cliente. Não constitui autorização de servidor.
 - Skins mono/cyan/cba via última configuração confirmada localmente.
@@ -14,3 +14,9 @@ Estado: implementação em draft PR #88; PIM global e validação de dados locai
 - Testes de núcleo e paridade adicionados. Testes reais Android, revisão independente, fidelidade visual e publicação ainda pendentes.
 - Evidências CI: https://github.com/KozeiroKodak/pmobiletest/actions/runs/49604792162 e https://github.com/KozeiroKodak/pmobiletest/actions/runs/49604791992.
 
+
+## Revisão posterior
+- beaf467: períodos civis e anos bissextos; ambos os gates aprovados.
+- b774966: referência extraída de ESTOQUE RESUMO.
+- 0449f93: opção Data inválida aprovada pelo usuário; limite provisório de 100 anos, observação de idade aproximada calculada, sem alterar a planilha. PIM aprovado; segundo gate pendente na consulta.
+- Validação física Android e revisão independente continuam pendentes.
