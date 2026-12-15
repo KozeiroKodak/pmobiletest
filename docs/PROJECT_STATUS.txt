@@ -342,4 +342,6 @@ Governança v1 • Codex PR #86 • base a44b30884761e1063da3b4e87b2235de84b74d4
 
 22. 15/12/2026 — PR #98: seletor pesquisável de fornecedor, base 9eecb247. Preserva filtro e snapshot; pesquisa por código/nome sem acentos, retorno fecha seletor primeiro. ChatGPT; CI, revisão e OTA pendentes.
 
+23. 15/12/2026 — PR #100: correção de geometria dos filtros de fornecedor. Base 6418a5fa; CSS raiz/www e teste de regressão em 9096516. Dropdown absoluto, campos 44px, quatro colunas desktop. CI e validação visual pendentes. Sem alteração de dados.
+
 FIM DO REGISTRO MESTRE.
