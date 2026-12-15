@@ -41,13 +41,13 @@ test("ações não aceitam strings arbitrárias nem acesso dinâmico a window",(
 });
 test("núcleo delega o retorno ao contrato e preserva histórico administrativo",()=>{
   const script=read("script.js");
-  const start=script.indexOf("function voltarTelaAnteriorPmobile()");
+  const start=script.indexOf("function fecharOverlayPecasObsoletasPmobile()");
   const end=script.indexOf("const itensMenuSistema =",start);
   assert.ok(start>0&&end>start);
   const fn=script.slice(start,end);
   function navegar(tela,historico,consumir){
     const destinos=[];
-    const sandbox={window:{PMobileModulos:{consumirRetorno:consumir}},
+    const sandbox={document:{getElementById(){return null;}},window:{PMobileModulos:{consumirRetorno:consumir}},
       obterTelaSistemaAtual(){return tela;},
       historicoTelasSistema:historico,
       mostrarTelaSistema(id,menu,restaurar){destinos.push({id,restaurar});}};
