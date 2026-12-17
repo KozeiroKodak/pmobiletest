@@ -1,7 +1,7 @@
 # AUDITORIA INTEGRAL PMOBILE — MISSÃO DE PRODUÇÃO 01
 
-- **MISSION_ID:** 453fb9f1-6590-4071-839c-0910e06dbd87
-- **Data/hora (UTC):** 2026-12-17T02:47Z (conclusão da análise; execução iniciada 2026-12-16 ~23:20 UTC)
+- **MISSION_ID:** 453fb9f1-6590-4071-839c-0910e06dbd87 (original) · 1dfd8ef8-8256-4d9d-829c-24e6ae87cb74 (retomada RESUME_AUTHORIZED)
+- **Data/hora (UTC):** 2026-12-17T02:47Z (análise inicial); complemento da retomada em 2026-12-17 ~03:10Z
 - **SHA auditado:** `f185aa02bd2cca7a7d73de8cbbbf8a1e9c058145` (main, `ota: publica web 0.0.453`)
 - **SHA remoto confirmado:** `git ls-remote origin main` → `f185aa02...` (idêntico ao local)
 - **Branch de trabalho:** `audit/producao-01-integral-20261216` (somente documentação; nenhuma alteração de funcionalidade)
@@ -91,7 +91,7 @@ explícitos) — `sql/pmobile_credenciais_provisorias_admin.sql` e
 | Código morto | **Conforme (declarado)** | Único candidato (`rastreioimportacao.worker.js`) é usado (`rastreioimportacao.js:76`); `package.json.main` aponta arquivo inexistente (ACH-08) |
 | Segurança cliente | **Conforme** | Seção 3 |
 | Credenciais/autenticação (banco) | **Conforme no código; não verificado ao vivo** | SQL revisado; RLS policies ao vivo bloqueado (B2) |
-| Supabase migrations/RLS/índices | **Não conforme (processo)** | `supabase/migrations/` vazio; mudanças de schema aplicadas direto na produção (ACH-05); PROJECT_STATUS §6 audita 26 tabelas com RLS=true em 07/12 (evidência histórica, não revalidada) |
+| Supabase migrations/RLS/índices | **Parcial (ao vivo concluído na retomada — Seção 10)** | 26/26 tabelas RLS=true revalidado ao vivo; 7 políticas (4 tabelas nucleares); 111/111 SECURITY DEFINER com search_path fixo; 11/11 funções documentadas presentes; top migration `20261207164922` existe no banco sem arquivo no repo (ACH-05); policies individuais e auditoria RPC a RPC não executadas (futura) |
 | Responsividade/navegação | **Parcial** | `viewport` presente; testes de layout mobile (modelo9-mobile-layout, home-android-scroll, inicio-skins-regressao); identidade monocromática validada em CI; **não verificado em dispositivo real** |
 | Identidade visual | **Conforme** | CI valida ícone monocromático fixo + logo CBA interno (`android-main-build.yml:57-70`); testes `cba-theme`, `inicio-skins-regressao`, `tema-cobertura-global` |
 | Desempenho | **Não conforme (menor)** | 48 `<script>` síncronos sem defer/async; 25,8k linhas JS na carga inicial (ACH-07) |
@@ -136,7 +136,7 @@ Tratado como bloqueio de credencial, não como não-conformidade de código.
 
 ### ACH-05 — P2 — Migrations de schema não versionadas no repositório
 - **Arquivo:** `supabase/` (apenas 3 SQL avulsos; `supabase/migrations/` **não existe** — 0 arquivos versionados).
-- **Evidência:** `git ls-files 'supabase/migrations/*'` → vazio; PROJECT_STATUS §20 registra "migration 20261207164922" aplicada na produção; `sql/` contém 12 scripts de referência (um com sufixo `_bkp`).
+- **Evidência:** `git ls-files 'supabase/migrations/*'` → vazio; PROJECT_STATUS §20 registra "migration 20261207164922" aplicada na produção; `sql/` contém 12 scripts de referência (um com sufixo `_bkp`). **Retomada (ao vivo):** `supabase_migrations.schema_migrations` em produção tem top `20261207164922, 20261130181110, 20261130162633` — a migration citada existe no banco, mas nenhum arquivo correspondente está versionado no repositório: drift repo↔produção confirmado com precisão.
 - **Causa raiz:** mudanças de schema são aplicadas diretamente no Supabase de produção, sem arquivos de migration versionados.
 - **Impacto:** sem histórico reproduzível de schema, sem rollback por migration, risco de drift produção↔repositório; contraria a regra própria do PROJECT_STATUS ("mudanças de schema devem ser aditivas/migradas com rollback e teste").
 - **Correção proposta:** adotar `supabase/migrations/` versionadas (ferramenta CLI já disponível via wrapper), iniciando pelo estado atual como baseline; não reexecutar nothing.
@@ -186,7 +186,7 @@ Tratado como bloqueio de credencial, não como não-conformidade de código.
 - **Correção proposta:** teste de paridade em CI (futuro, aditivo).
 
 ### ACH-13 — P3 — Documentos de governança citados, inexistentes
-- **Evidência:** `MTP.md`, `QUALITY_GATE.md`, `TOKEN_ECONOMY.md`, `RECOVERY.md`, `MISSION_PROTOCOL.md` não existem no workspace nem no repositório (verificado por glob/grep em 16/12 e reconfirmado nesta missão); o papel de gate é cumprido por `pim-global.yml` + preflight da OTA.
+- **Evidência:** `MTP.md`, `QUALITY_GATE.md`, `TOKEN_ECONOMY.md`, `RECOVERY.md`, `MISSION_PROTOCOL.md` não existem no workspace nem no repositório (verificado por glob/grep em 16/12 e reconfirmado nesta missão); o papel de gate é cumprido por `pim-global.yml` + preflight da OTA. **Retomada:** `git log --all --diff-filter=ADM` por esses padrões → vazio em todos os refs locais: nunca existiram no histórico do repositório.
 - **Correção proposta:** formalizá-los localmente ou declarar PIM + workflows como fonte canônica (evitar citações órfãs em missões).
 
 ### ACH-14 — P3 — Conflito documental PIM global ↔ governança PMobile
@@ -213,8 +213,8 @@ Tratado como bloqueio de credencial, não como não-conformidade de código.
 
 ## 7. Bloqueios (informados, não contornados)
 
-- **B1 — Credencial GitHub inválida:** `gh auth status` → "The token in /home/pmobile/.config/gh/hosts.yml is invalid" (antes do reboot era válida via keyring). Consequência: **push da branch e abertura de PR draft bloqueados**; o relatório foi versionado localmente em branch dedicada, e a reserva PIM via PR draft ficou impossível. A leitura usou a API pública (repo público). *A missão veda alterar credenciais — restauração é ação do proprietário (`gh auth login`).*
-- **B2 — Credencial Supabase indisponível:** `secret-tool lookup service supabase account pmobile` → exit 1, 0 bytes (keyring bloqueado após reboot ou segredo ausente); wrapper `~/.local/bin/supabase-pmobile` sai com código 1. Consequência: auditoria ao vivo de RLS/policies/índices/RPCs em `rxyvllbebtgbfbqoimwe` **bloqueada**. Fallback utilizado: PROJECT_STATUS §6 (auditoria 07/12: 26 tabelas, RLS=true), SQLs de referência e testes. *Não foi criada nem alterada qualquer credencial.*
+- **B1 — Credencial GitHub inválida — RESOLVIDA na retomada (17/12):** supervisor reavaliou GitHub/keyrings/DBus (testes interativos e não interativos via systemd). Verificação direta desta sessão: `gh api user --jq .login` → `KozeiroKodak` (exit 0). Push da branch e PR draft passaram a ser executáveis e foram executados (Seção 10.5). Nenhuma credencial foi alterada por esta missão.
+- **B2 — Credencial Supabase indisponível — RESOLVIDA na retomada (17/12):** `~/.local/bin/supabase-pmobile projects list` → exit 0; projeto `rxyvllbebtgbfbqoimwe` confirmado `ACTIVE_HEALTHY` (us-east-1, Postgres 17.6.1.166). Auditoria ao vivo concluída (Seção 10.2). **Nota de isolamento:** o comando lista todos os projetos da conta e expôs na saída metadados de um projeto IA; nenhum detalhe foi reproduzido neste relatório e nenhuma operação foi dirigida a outro projeto. *Nenhuma credencial foi criada ou alterada em nenhum momento.*
 - **B3 — Documentos de governança ausentes** (ACH-13): conformidade avaliada contra PIM/AGENTS/workflows existentes.
 - **B4 — Verificação em dispositivo Android impossível neste ambiente:** validações físicas (Peças Obsoletas, skins, OTA nativa 1.08) permanecem pendentes conforme PROJECT_STATUS §21.
 
@@ -247,4 +247,45 @@ gh api .../pulls/47/files, .../pulls/87/files      # sem paths em docs/ (sem col
 ```
 
 ---
-*Relatório gerado pela auditoria Produção 01. Nenhuma funcionalidade, schema, merge ou OTA foi alterado nesta missão. Push remoto pendente por B1.*
+
+## 10. Complemento — Retomada `1dfd8ef8` (2026-12-17, RESUME_AUTHORIZED)
+
+### 10.1 Credenciais (B1/B2 resolvidos; nada alterado por esta missão)
+
+- **B1:** `gh api user --jq .login` → `KozeiroKodak` (exit 0).
+- **B2:** `~/.local/bin/supabase-pmobile projects list` → exit 0; `rxyvllbebtgbfbqoimwe` `ACTIVE_HEALTHY`, us-east-1, Postgres 17.6.1.166, criado 2026-09-08.
+- **Isolamento:** `projects list` retorna todos os projetos da conta (metadados de um projeto IA visíveis na saída bruta); nenhuma operação foi dirigida a outro projeto e nenhum detalhe é reproduzido aqui.
+
+### 10.2 Supabase produção — auditoria ao vivo (somente leitura, wrapper oficial, projeto restrito)
+
+| Item | Resultado | Evidência |
+|---|---|---|
+| Tabelas public | **26** (idêntico ao PROJECT_STATUS §6) | `pg_class` (read-only) |
+| RLS | **26/26 ativas** | idem |
+| Policies | **7 no total**: `conferencias` 2, `contagens_manuais` 2, `materiais` 1, `materiais_importacao_temporaria` 2; as outras 22 tabelas têm RLS ativo com 0 policies — arquitetura fail-closed, acesso efetivo via RPCs `SECURITY DEFINER` | `pg_policies` |
+| Funções public | 147; **111 `SECURITY DEFINER`; 0 sem `search_path` fixo** | `pg_proc` (filtro `proconfig`) |
+| SQL documentado ↔ produção | **11/11 funções presentes** (9 distintas em public; `pmobile_foto_credencial_id` e `pmobile_local_autorizar` no schema `private` — por design; falso alarme inicial de drift resolvido) | `pg_proc` + grep local |
+| Migrations | Top: `20261207164922, 20261130181110, 20261130162633`; a migration de 07/12 citada no PROJECT_STATUS **existe no banco e não tem arquivo no repo** (reforça ACH-05) | `supabase_migrations.schema_migrations` |
+| Índices (núcleo) | materiais 10, rastreios 9, contagens_manuais 8, conferencias 6, rmexpress_entregas 4, usuarios 2, pmobile_local_conferencias 2, **pmobile_local_materiais 1** (→ ACH-17) | `pg_indexes` |
+
+**Não verificado (declarado):** correção das 7 policies individualmente e auditoria RPC a RPC das 111 funções `SECURITY DEFINER` — trabalho futuro, coerente com PROJECT_STATUS §16 ("RLS habilitado não prova sozinho que as policies estão corretas").
+
+### 10.3 Novos achados
+
+- **ACH-16 — P3 — RPCs administrativas com autenticação interna expostas a `anon`/`authenticated`:** `pmobile_admin_listar_credenciais` e `pmobile_admin_gerar_credenciais` têm `GRANT EXECUTE` a anon/authenticated (by design: credencial admin verificada dentro da função via bcrypt). Impacto: superfície de brute-force de credenciais no nível de RPC; rate-limit não visível no SQL (limites de plataforma Supabase não auditáveis daqui). Correção proposta: confirmar/ativar rate-limit de plataforma e avaliar REVOKE mais estrito. Testes: teste de penetração em staging (nunca em produção).
+- **ACH-17 — P3 — `pmobile_local_materiais` com apenas 1 índice (PK):** filtros por código/descrição no catálogo local podem degradar com volume. Correção proposta (futura, aditiva): índices `codigo`/`descricao` após medição real de volume. Testes: `EXPLAIN ANALYZE` + testes existentes de Dados locais.
+
+### 10.4 Varredura aprofundada de duplicidades e código morto (complementa Seção 2)
+
+- **Duplicidade por SHA-1:** 4 grupos idênticos fora do espelho www — todos pares legítimos de assets Android (`pmobile_launcher.xml`×round, `ic_launcher.xml`×round, `splash.png` entre densidades). **Nenhuma duplicidade de código além do espelho projetado.**
+- **JS órfão:** **0** — todo arquivo JS versionado fora de www/tests/scripts é referenciado em ao menos um outro arquivo do repositório (metodologia: grep do basename em arquivos versionados, excluindo o próprio e o espelho; candidatos ambíguos já validados manualmente, ex. `rastreioimportacao.worker.js` instanciado em `rastreioimportacao.js:76`).
+- **Documentos de governança:** `git log --all --diff-filter=ADM` por MTP/QUALITY_GATE/TOKEN_ECONOMY/RECOVERY/MISSION_PROTOCOL → vazio em todos os refs locais (fecha a evidência do ACH-13).
+
+### 10.5 Publicação das evidências (autorizada na retomada)
+
+- Branch `audit/producao-01-integral-20261216` publicada em `origin` (push após resolução do B1).
+- **PR draft** aberto para reserva PIM (agente, base `main`, SHA e caminhos: somente `docs/auditoria/`). **Sem merge, sem publicação de OTA.**
+- Gate `pim-global` (`integridade`) dispara em PR; resultado do check no SHA do head registrado no checkpoint da sessão.
+
+---
+*Relatório gerado pela auditoria Produção 01, concluída com a retomada 1dfd8ef8 (RESUME_AUTHORIZED). Nenhuma funcionalidade, schema, merge ou OTA foi alterado. Nenhuma credencial foi criada ou alterada. Achados totais: 1×P1, 6×P2, 10×P3.*
