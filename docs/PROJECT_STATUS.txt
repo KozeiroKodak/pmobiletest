@@ -1,5 +1,5 @@
 PMOBILE — REGISTRO MESTRE VIVO / CONTINUIDADE SEM DEPENDÊNCIA DOS CHATS
-Auditoria integral consolidada: 07/12/2026
+Auditoria integral consolidada: 07/12/2026; atualização Missões de Produção 01/02: 17/12/2026
 Responsável: ChatGPT
 Fontes reconciliadas: histórico/ramificações de chats PMobile, GitHub KozeiroKodak/pmobiletest, KozeiroKodak/pmobile-bridge e Supabase de produção.
 Política: este arquivo registra o estado corrente, decisões permanentes e histórico necessário para continuar o PMobile mesmo se chats antigos forem excluídos. Atualizar após mudanças relevantes. Não substituir evidência histórica dos commits/PRs/OTA.
@@ -23,9 +23,9 @@ Política: este arquivo registra o estado corrente, decisões permanentes e hist
 ======================================================================
 2. ESTADO ATUAL DO GITHUB
 ======================================================================
-- Último commit observado em main: ed718f8b1c0b8256981617a37786e10e5619b602, 01/12/2026.
-- Esse commit fixa o ícone monocromático aprovado no APK principal 1.08 e inclui regressão/CI específica.
-- Última OTA web observada: 0.0.445, commit 005bbfc8cd4c59f9ec4d6363d5c6e5a08a8ebd33, 30/11/2026.
+- Último commit observado em main: c9533ea1affb07006524c32c5c919b84fe8e4c42, 17/12/2026 (merge da PR #102 — relatório da auditoria Produção 01). SHA auditado da Produção 01: f185aa02bd2cca7a7d73de8cbbbf8a1e9c058145, 15/12/2026.
+- Commit ed718f8b1c0b8256981617a37786e10e5619b602 (01/12/2026) fixou o ícone monocromático aprovado no APK principal 1.08 e inclui regressão/CI específica.
+- Última OTA web publicada: 0.0.453, commit f185aa02bd2cca7a7d73de8cbbbf8a1e9c058145, 15/12/2026 (SHA-256 d238136c..., 708893 bytes). OTA 0.0.445: commit 005bbfc8cd4c59f9ec4d6363d5c6e5a08a8ebd33, 30/11/2026.
 - Correção de layout da tela Início em todas as skins: 756f88df..., seguida da OTA 0.0.445.
 - Correção global de temas em módulos CSS: 3d478c9f..., seguida da OTA 0.0.444.
 - Skin global ADMIN, monocromática como padrão: 5308cafc..., seguida da OTA 0.0.443.
@@ -318,7 +318,7 @@ Chats podem ser usados como interface de trabalho, mas não como única fonte de
 - Próximo teste físico: abrir Importação de rastreios no Android e acionar "Sincronizar agora". Se ainda houver linha inválida na planilha, a própria tela deve apontar o número exato e o campo faltante; corrigir a planilha e repetir sem limpar a base.
 
 ======================================================================
-20. ATUALIZAÇÃO 07/12/2026 — DIAGNÓSTICO DE LINHA INVÁLIDA NO RASTREIO
+20.1 ATUALIZAÇÃO 07/12/2026 — DIAGNÓSTICO (continuação; a seção "20." anterior duplicava este registro — correção documental da Produção 02, ACH-06)
 ======================================================================
 - Incidente: sincronização OneDrive leu 10.048 registros e a RPC abortou com mensagem genérica de identificadores/linhas inválidos.
 - Base anterior conferida: 9.987 rastreios, linhas 14–10000, sem NF/cliente/transportadora vazios e sem linha_origem inválida.
@@ -343,5 +343,21 @@ Governança v1 • Codex PR #86 • base a44b30884761e1063da3b4e87b2235de84b74d4
 22. 15/12/2026 — PR #98: seletor pesquisável de fornecedor, base 9eecb247. Preserva filtro e snapshot; pesquisa por código/nome sem acentos, retorno fecha seletor primeiro. ChatGPT; CI, revisão e OTA pendentes.
 
 23. 15/12/2026 — PR #100: correção de geometria dos filtros de fornecedor. Base 6418a5fa; CSS raiz/www e teste de regressão em 9096516. Dropdown absoluto, campos 44px, quatro colunas desktop. CI e validação visual pendentes. Sem alteração de dados.
+
+Status 17/12/2026 (Produção 02): as PRs #88, #98 e #100 acima estão integradas na main (módulo Peças Obsoletas presente na raiz/www; merges de #98 e #100 no histórico; OTAs 0.0.447–0.0.453 publicadas). Os registros permanecem como histórico.
+
+======================================================================
+24. 17/12/2026 — MISSÕES DE PRODUÇÃO 01 E 02 (AUDITORIA INTEGRAL + REMEDIAÇÃO DOCUMENTAL)
+======================================================================
+- Produção 01 (453fb9f1/1dfd8ef8): auditoria integral no SHA f185aa02 (OTA 0.0.453); 397 arquivos inventariados; npm test 246/246 no SHA; paridade raiz↔www 100% verificada; relatório em docs/auditoria/AUDITORIA_INTEGRAL_PRODUCAO_01_2026-12-16.md; PR #102 mesclada (merge commit c9533ea).
+- Achados consolidados: 1×P1 (ACH-01: push direto em main bypassa o gate PIM e a OTA publica automaticamente; sem branch protection/ruleset), 6×P2, 13×P3 (incl. ACH-16/18/19/20 da Produção 02). Matriz P0–P3 em docs/auditoria/AUDITORIA_PRODUCAO_02_2026-12-17.md.
+- Supabase ao vivo (somente leitura): 26/26 tabelas com RLS ativo; 7 policies (conferencias 2, contagens_manuais 2, materiais 1, materiais_importacao_temporaria 2); 119 funções SECURITY DEFINER (111 public + 8 private), search_path fixo 119/119; matriz individual em docs/auditoria/FUNCOES_SECURITY_DEFINER_MATRIZ_2026-12-17.md.
+- Migrations: 86 versões registradas em produção (20260912020439..20261207164922) sem arquivos versionados no repositório; os únicos arquivos de migration no git estão na branch da PR #47 (versões 20261020140000/20261020141000, ausentes do schema_migrations de produção). ACH-05 reforçado; baseline futuro somente com autorização.
+- Governança restaurada em docs/governance/: MTP.md e QUALITY_GATE.md (adaptados de referência Eleanor, somente leitura) e TOKEN_ECONOMY.md, RECOVERY.md, MISSION_PROTOCOL.md (reconstruídos de fontes próprias do PMobile; inexistentes na Eleanor).
+- OTA/release-notes.md corrigido (ACH-03): changelog real 0.0.447–0.0.453 reconstruído do git; README.md criado (ACH-09).
+- Divergência nativa registrada (ACH-04): build.gradle 1.08/127 vs ota/native-manifest.json 1.07/126; OTA nativa 1.08 pendente de autorização.
+- Firebase (FCM) integrado via secret no CI (android-main-build.yml) com validação de package_name com.pmobile.app — integração não documentada neste registro até a Produção 02.
+- Branch de preparo (não aplicada em produção): fix/remediacao-producao-02 — índices pmobile_local_materiais (ACH-17), hardening de exposição de RPC (ACH-18/19), referência recuperada pmobile_admin_listar_credenciais_v2 (ACH-20), testes de segurança não destrutivos, metadados package.json (ACH-08).
+- Bloqueios B1 (token GitHub inválido após reboot) e B2 (segredo Supabase/keyring vazio) resolvidos pelo supervisor em 17/12 e revalidados; nenhuma credencial foi criada/alterada pelas missões.
 
 FIM DO REGISTRO MESTRE.
