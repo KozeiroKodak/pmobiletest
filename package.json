@@ -1,8 +1,8 @@
 {
   "name": "pmobile-android",
   "version": "1.0.0",
-  "description": "//.///",
-  "main": "bancoimportacao.js",
+  "description": "PMobile — aplicativo de inventário, conferência e logística da CBA DIESEL LOGÍSTICA (web + Android/Capacitor + Supabase)",
+  "main": "script.js",
   "scripts": {
     "sync:android": "node scripts/sync-www.mjs",
     "test": "node --test"
